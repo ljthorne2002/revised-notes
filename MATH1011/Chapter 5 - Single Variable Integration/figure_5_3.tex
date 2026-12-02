@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+    \filldraw[draw opacity = 0, fill = blue, fill opacity = 0.3] (2,0)--(4,0)--(4,4)--(2,2);
+    \filldraw[fill = orange, fill opacity = 0.3, draw opacity = 0] (2,0)--(2,3)--(4,3)--(4,0); 
+    
+    \draw [->] (-0.3,0)--(5,0) node [at end, below right] {$x$};
+    \draw [->] (0,-0.3)--(0,5) node [at end, above left] {$y$};
+    \draw [domain = 0:5, blue, thick] plot (\x,\x) node [black, above left] {$y=x$};
+    \draw [red] (2,0)--(2,2) node [midway, left, black] {$a$};
+    \draw [red] (4,0)--(4,4) node [midway, right, black] {$b$};
+    \draw [|<->|] (2,-0.5)--(4,-0.5) node [midway, below] {$b-a$};
+
+    \draw [dashed, red] (3,0)--(3,3) node [at start, below, black] {$c$};
+    \draw [draw opacity = 0, fill = red] (3,3) circle (1pt);
+    \draw [dashed, red] (2,3)--(4,3);
+    \draw [dashed, red] (2,3)--(2,2);
+\end{tikzpicture}

@@ -1,0 +1,626 @@
+%Chapter 2
+
+\chapter{Limits, Continuity, and Derivatives}
+\section{Limits of Functions of {$n$} Variables}
+\emph{``If the values of $f(x,y)$ lie arbitrarily close to a fixed real number $L$ for all
+points $(x,y)$ sufficiently close to a point $(x_0,y_0)$, we say that $f$ approaches the
+limit $L$ as $(x,y)$ approaches $(x_0,y_0)$. This is similar to the informal definition
+for the limit of a function of a single variable. Notice, however, that if $(x_0,y_0)$
+lies in the interior of $f$'s domain, $(x,y)$ can approach $(x_0,y_0)$ from any
+direction."\\
+Thomas' Calculus, p. 976}\\
+\\
+Consider the following conditions;
+\begin{align*}
+        &\mathbb{R}^n \quad , \quad n\ge2\\
+        &\textbf{a}=(a_1, a_2, \cdots , a_n)\\
+        &\textbf{x}=(x_1, x_2, \cdots, x_n) \in \mathbb{R}
+\end{align*}
+The \textbf{distance} between these points, {$\textbf{a}$} and {$\textbf{x}$}, is given by
+\begin{align*}
+    d(\textbf{a},\textbf{x}) = |\textbf{a} - \textbf{x}|
+    = \sqrt{(a_1-x_1)^2 + (a_2-x_2)^2 + \cdots + (a_n-x_n)^2}
+\end{align*}
+Given {$r>0$}, the \textbf{open ball} with centre at {$\textbf{a}$} and radius
+{$r$} is defined by
+\begin{equation}
+    B_r(\textbf{a}) = \{\textbf{x}\in\mathbb{R}:d(\textbf{a,x})<r\}
+\end{equation}
+If there exists a point {$\textbf{x} \in A$} arbitrarily close to {$\textbf{a}$},
+a point {$\textbf{a} \in \mathbb{R}^n$} is called a \textbf{limit point} of {$A$}.\\
+\\
+A point {$\textbf{a} \in \mathbb{R}^n$} is called an \textbf{interior point} of
+{$A$} if there exists {$r>0$} such that {$B_r(\textbf{a}) \subseteq A$}.\\
+\\
+The precise definition of a limit of a function in the {$n$} dimensional space
+{$\mathbb{R}^n$} is the same as that of two dimensions, applied to all 
+relevant dimensions of the function.\\
+\\
+That is, we say that a function {$f(x,y)$} approaches the \textbf{limit} {$L$} as
+{$(x,y)$} approaches {$(x_0 , y_0)$}, and write
+\begin{equation}
+    \lim_{(x,y)\to(x_0,y_0)} f(x,y)=L
+\end{equation}
+if, for every number $\varepsilon > 0$, there exists a corresponding number {$\delta >0$}
+such that for all {$(x,y)$} in the domain of {$f$},\\
+\begin{center}
+    $|f(x,y)-L|<\varepsilon$ \qquad whenever, \qquad $0<\sqrt{(x-x_0)^2 + (y-y_0)^2}<\delta$
+\end{center}
+\section{Continuity of Functions of $n$ Variables}
+\emph{``As with the definition of [the] limit, the definition of continuity applies to boundary points as well as interior points of the domain of $f$. The only requirement is that the point $(x,y)$ remain in the domain at all times."\\
+Thomas' Calculus, p. 979}\\
+\\
+The definition of a continuous function of two variables is,\\
+\begin{center}
+    A function $f(x,y)$ is \textbf{continuous at the point} $(x_0,y_0)$ if
+    \begin{align*}
+        &\textbf{1.}\qquad f\text{ is defined at }(x_0,y_0),\\
+        &\textbf{2.}\qquad \lim_{(x,y)\to(x_0,y_0)}f(x,y)\text{ exists},\\
+        &\textbf{3.}\qquad \lim_{(x,y)\to(x_0,y_0)}f(x,y)=(x_0,y_0).
+    \end{align*}
+    A function is defined as \textbf{continuous} if it is continuous at every point of its domain.
+\end{center}
+So, in general, let $D\subseteq\mathbb{R}^m$ for some $m\ge1$,
+let $\textbf{a}\in D$, and let $f:D\longrightarrow\mathbb{R}^n$ be a vector-valued
+function for some $n\ge1$.\\
+We say that $f$ \textit{is continuous at} $\textbf{a}$ if
+\begin{equation}
+    \lim_{\textbf{x}\to\textbf{a}}f(\textbf{x})=f(\textbf{a}).
+\end{equation}
+\subsection{The Intermediate Value Theorem}
+Let $f:[a,b]\longrightarrow\mathbb{R}$ be a continuous function defined on the finite
+closed interval $[a,b]$.\\\\
+Let $t\in\mathbb{R}$ be between $f(a)$ and $f(b)$, i.e. either $f(a)<t<f(b)$ or
+$f(b)<t<f(a)$.\\\\
+Then there exists $c\in(a,b)$ (not unique in general) so that $f(c)=t$.
+\section{Derivatives of Functions of $n$ Variables}
+\emph{``The calculus of several variables is basically single-variable calculus applied to
+several variables one at a time. When we hold all but one of the independent variables
+of a function constant and differentiate with respect to that one variable, we get a
+`partial' derivative."\\
+Thomas' Calculus, p. 984}\\\\
+In the following section, we will begin to apply this concept to
+functions of more than one variable, exploring the ways in which a multivariable
+function can be manipulated and understood using these `partial' derivatives.\\
+However, before beginning our work with such functions, we must first discuss some key theorems of differentiation of functions of one variable. The following concepts can be carried directly into functions of $n$ variables and thus must be understood completely before manipulating their derivatives.
+\subsection{The Mean Value Theorem}
+Let $f$ be continuous on an interval $[a,b]$ and differentiable on $(a,b)$.
+Then there exists $c \in (a,b)$ such that
+\begin{equation*}
+    f'(c)=\frac{f(b)-f(a)}{b-a}.
+\end{equation*}
+In particular, if $f(a)=f(b)$, then $f'(c)=0$ for some $c \in (a.b)$.\\\\
+This implies the following.
+\subsection{Rolle's Theorem}
+If the function $f$ is differentiable on an interval $I$ and $f'(x)=0$ for all $x \in I$,
+then $f(x)$ is constant on $I$.
+\subsection{Indeterminate Forms and L'Hospital's Rule}
+In the case that we have a limit of the form
+\begin{equation*}
+    \lim_{x \to a}\frac{f(x)}{g(x)}
+\end{equation*}
+where both $f(x) \to 0$ and $g(x) \to 0$ as $x \to a$, this limit is an \textbf{indeterminate form of type} $\dfrac{0}{0}$\\\\
+In the case that both $f(x) \to \pm\infty$ and $g(x) \to \pm\infty$, this limit is an \textbf{indeterminate form of type} $\dfrac{\infty}{\infty}$\\\\
+There are other indeterminate forms, most commonly of type $\infty-\infty$, $0\times\infty$, and powers of zero and infinity. In most cases, it is possible to manipulate the expression using basic algebra to get the limit into a form of type $\dfrac{0}{0}$ or $\dfrac{\infty}{\infty}$.
+\begin{lhospital}
+    Suppose that the functions $f$ and $g$ are differentiable on some open interval containing the number $a$, except possibly at $a$, and suppose that
+    \begin{equation}
+        \lim_{x\to a}f(x)=0=\lim_{x\to a}g(x)\quad \emph{or} \quad \lim_{x\to a}f(x)=\pm\infty=\lim_{x\to a}g(x)
+    \end{equation}
+    so that $\dfrac{f}{g}$ is an indeterminate form of type $\dfrac{0}{0}$ or $\dfrac{\infty}{\infty}$.\\\\
+    Then
+    \begin{equation}
+        \lim_{x \to a}\frac{f(x)}{g(x)}=\lim_{x \to a}\frac{f'(x)}{g'(x)},
+    \end{equation}
+    if the limit in the right hand exists or is infinite.
+\end{lhospital}
+\subsection{Inverse Functions}
+Let $f(x)$ be a function that is both invertible and differentiable (with proper domain and range). Then the inverse $f^{-1}(x)$ is differentiable and
+\begin{equation}
+    (f^{-1})'(x)=\frac{1}{f'(f^{-1}(x))}
+\end{equation}
+for all $x$ such that $f'(f^{-1}(x))\ne0$.\\\\
+Not all functions have an inverse. The inverse can only exist provided that $f$ is \textbf{one-to-one} and that the domains and ranges of the two functions are suitably restricted, so that both functions are \textbf{onto}.\\\\
+More precisely, if $A$ and $B$ are sets of real numbers and $f(x)$ is a function defined in $A$ and taking values in $B$, we say that:
+\begin{align*}
+    \textbf{1.}\qquad &f \text{ is \textbf{one-to-one} if for any distinct } x_1 \ne x_2 \text{ in } A \text{ we have } f(x_1) \ne f(x_2).\\
+    \textbf{2.}\qquad &f \text{ is \textbf{onto} if in the range of }f \text{ is } B, \text{ i.e. for every } y \in B\\&\text{ there exists } x \in A \text{ with } f(x) = y.
+\end{align*}
+If $f(x)$ is continuous on some interval $I$, differentiable in the interior of $I$ and $f(x)>0$ in the interior of $I$, then $f$ is \textbf{strictly increasing} on $I$. Similarly, if all the previously stated conditions hold except now $f(x)<0$ on the interior of $I$, then $f$ is now \textbf{strictly decreasing} on $I$.
+\subsection{Inverse Trigonometric Functions and Their Derivatives}
+Note that, traditionally, the three basic trigonometric functions are \textbf{not} one-to-one.\\\\
+However, if we restrict their domains such that,
+\begin{align*}
+    y &= \sin x\quad,\quad x\in \left[-\frac{\pi}{2},\frac{\pi}{2}\right],\\
+    y &= \cos x\quad,\quad x\in \left[0,\pi\right],\\
+    y &= \tan x\quad,\quad x\in \left(-\frac{\pi}{2},\frac{\pi}{2}\right).
+\end{align*}
+We can solve them for $x$, giving the three basic trigonometric inverse functions,
+\begin{align*}
+    x &= \arcsin y = \sin^{-1} y \quad,\quad y \in \left[-1,1\right],\\
+    x &= \arccos y = \cos^{-1} y \quad,\quad y \in \left[-1,1\right],\\
+    x &= \arctan y = \tan^{-1} y \quad,\quad y \in \left(-\infty,\infty\right).
+\end{align*}
+The derivatives of these inverses are as follows,
+\begin{align*}
+    \frac{d}{dx}(\arcsin x) &= \frac{1}{\sqrt{1-x^2}}\quad \text{for}\quad x\in(-1,1),\\
+    \frac{d}{dx}(\arccos x) &= -\frac{1}{\sqrt{1-x^2}}\quad \text{for}\quad x\in(-1,1),\\
+    \frac{d}{dx}(\arctan x) &= \frac{1}{1+x^2}\quad \text{for all}\quad x\in\mathbb{R}. 
+\end{align*}
+\subsection{On Differentiation and Continuity}
+If $f$ is differentiable at some $a \in I$, then $f$ is continuous at $a$.\\
+Assume $f'(a)$ exists. Then for\\
+\begin{equation*}
+    A(x)=\frac{f(x)-f(a)}{x-a} \quad , \quad x \ne a
+\end{equation*}
+we have $A(x) \to f'(a)$ as $x \to a$. We have
+\begin{equation*}
+    A(x)(x-a)=f(x)-f(a),
+\end{equation*}
+that is
+\begin{equation*}
+    f(x)=f(a)+A(x)(x-a).
+\end{equation*}
+Letting $x \to a$ in the above shows that $f(x) \to f(a)$ as $x \to a$.\\
+Hence $f$ is continuous at $a$.\\\\
+It is important to note, however, that the converse statement of this theorem is not true,
+that is, \textbf{not every continuous function is differentiable}.\\
+\subsection{Differentiation of Vector-Valued Functions}
+The vector function $\textbf{r}(t)=f(t)\textbf{i}+g(t)\textbf{j}+h(t)\textbf{k}$ has a \textbf{derivative (is differentiable) at} $t$ if $f$, $g$, and $h$ have derivatives at $t$. The derivative is the vector function
+\begin{equation}
+    \textbf{r}'(t)=\frac{d\textbf{r}}{dt}=\lim_{\Delta t\to0}\frac{\textbf{r}(t+\Delta t)-\textbf{r}(t)}{\Delta t}=\frac{df}{dt}\textbf{i}+\frac{dg}{dt}\textbf{j}+\frac{dh}{dt}\textbf{k}.
+\end{equation}
+A vector-valued function defined as $\textbf{r}(t)$ is only differentiable if its components are differentiable across the entire domain of the function. The curve traced by the function is then only \textbf{smooth} in the case that the derivatives of its components are continuous and never simultaneously equal to zero.\\\\
+A curve that is comprised of a finite number of continuous, smooth curves is defined as \textbf{piecewise smooth}.\\\\
+If we now consider the function $\textbf{r}(t)$ as defining a particle's position in space, using our definition of the derivative, we can make the following statements about the particle's velocity, speed, acceleration, and direction of motion.\\\\
+If $\textbf{r}$ is the position vector of a particle moving along a smooth curve in space, then
+\begin{equation}
+    \textbf{v}(t)=\frac{d\textbf{r}}{dt}
+\end{equation}
+is the particle's \textbf{velocity vector}, tangent to the curve. At any time $t$, the direction of $\textbf{v}$ is the \textbf{direction of motion}, the magnitude of $\textbf{v}$ is the particle's \textbf{speed}, and the derivative $\textbf{a}=d\textbf{v}/dt$, when it exists, is the particle's \textbf{acceleration vector}. In summary,
+\begin{enumerate}
+    \item Velocity is the time derivative of position:\[\textbf{v}=\frac{d\textbf{r}}{dt}\]
+    \item Speed is the magnitude of velocity:\[\text{Speed}=|\textbf{v}|\]
+    \item Acceleration is the time derivative of velocity:\[\textbf{a}=\frac{d\textbf{v}}{dt}=\frac{d^2\textbf{r}}{dt^2}\]
+    \item The \textbf{Unit Tangent Vector} to $\textbf{r}(t)$ is the direction of motion at $t$:
+        \begin{equation}
+            \textbf{T}=\frac{\textbf{v}}{|\textbf{v}|}=\frac{d\textbf{r}}{ds}
+        \end{equation}
+\end{enumerate}
+In the case of the Unit Tangent Vector described above, the variable $s$ that we are differentiating with respect to, is the \textbf{arc length parameter} for the curve.\\\\
+When differentiating vector-valued functions, it is important to note the following properties for products of vectors, which are not present when calculating the derivatives of single-variable functions.
+\begin{dotrule}
+    Suppose that we have two vectors
+    \begin{align*}
+        \emph{\textbf{u}}&=u_1(t)\emph{\textbf{i}}+u_2(t)\emph{\textbf{j}}+u_3(t)\emph{\textbf{k}}\\
+        \emph{\textbf{v}}&=v_1(t)\emph{\textbf{i}}+v_2(t)\emph{\textbf{j}}+v_3(t)\emph{\textbf{k}}
+    \end{align*}
+    Then, by taking the derivative of the \emph{dot product} of these vectors, we get the following.
+    \begin{equation}
+        \frac{d}{dt}(\emph{\textbf{u}}(t)\cdot\emph{\textbf{v}}(t))
+        =\emph{\textbf{u}}'(t)\cdot\emph{\textbf{v}}(t)+\emph{\textbf{u}}(t)\cdot\emph{\textbf{v}}'(t)
+    \end{equation}
+\end{dotrule}
+\begin{crossrule}
+    Suppose that we have two vectors
+    \begin{align*}
+        \emph{\textbf{u}}&=u_1(t)\emph{\textbf{i}}+u_2(t)\emph{\textbf{j}}+u_3(t)\emph{\textbf{k}}\\
+        \emph{\textbf{v}}&=v_1(t)\emph{\textbf{i}}+v_2(t)\emph{\textbf{j}}+v_3(t)\emph{\textbf{k}}
+    \end{align*}
+    Then, by taking the derivative of the \emph{cross product} of these vectors, we get the following.
+    \begin{equation}
+        \frac{d}{dt}(\emph{\textbf{u}}(t)\times\emph{\textbf{v}}(t))
+        =\emph{\textbf{u}}'(t)\times\emph{\textbf{v}}(t)+\emph{\textbf{u}}(t)\times\emph{\textbf{v}}'(t)
+    \end{equation}
+\end{crossrule}
+In the case of the \textbf{Cross Product Rule} for two vectors, it is key to preserve the order in which the cross product is being performed. That is, if $\textbf{u}$ comes first on the left side of the equation, it must also come first on the right, or the signs will be wrong.\\\\
+All other properties for the derivatives remain the same, that is, the \textit{Constant Function}, \textit{Scalar Multiple}, \textit{Sum}, \textit{Difference}, and \textit{Chain} rules are all the same for vector-valued functions as for functions of one variable.
+\subsubsection{Curvature and the Unit Normal Vector $\textbf{N}$}
+As a particle moves along a smooth curve in the plane, $\textbf{T}=d\textbf{r}/ds$ turns as the curve bends. Since \textbf{T} is a unit vector, its length remains constant and only its direction changes as the particle moves along the curve. The rate at which \textbf{T} turns per unit of length along the curve is called the \textit{curvature}. The traditional symbol for the curvature of a function is the Greek letter $\kappa$.\\\\
+Curvature is defined as the magnitude of the derivative of the Unit Tangent Vector with respect to the Arc Length Parameter of the curve.
+\begin{equation*}
+    \kappa=\left|\frac{d\textbf{T}}{ds}\right|=\frac{1}{|\textbf{v}|}\left|\frac{d\textbf{T}}{dt}\right|\quad,\quad\frac{ds}{dt}=|\textbf{v}|
+\end{equation*}
+Therefore, if $\textbf{r}(t)$ is a smooth curve, then the curvature is
+\begin{equation}
+    \kappa=\frac{1}{|\textbf{v}|}\left|\frac{d\textbf{T}}{dt}\right|
+\end{equation}
+where $\textbf{T}=\textbf{v}/|\textbf{v}|$ is the Unit Tangent Vector.\\\\
+Since \textbf{T} has constant length, the derivative $d\textbf{T}/ds$ is perpendicular to \textbf{T}. Therefore, if we divide $d\textbf{T}/ds$ by its length $\kappa$, we obtain a Unit Vector \textbf{N} perpendicular to \textbf{T}.\\\\
+So, at a point where $\kappa\ne0$, the \textbf{principal unit normal} vector for a smooth curve in the plane is
+\begin{equation}
+    \textbf{N}=\frac{1}{\kappa}\frac{d\textbf{T}}{ds}
+\end{equation}
+See Figure \ref{fig:2_1} for a visual representation of these Unit Vectors in space.\\\\
+To fully understand what is being represented in Figure \ref{fig:2_1}, we must define one more Unit Vector. That is, the Binormal Unit Vector \textbf{B}.
+\begin{equation}
+    \textbf{B}=\textbf{T}\times\textbf{N}
+\end{equation}
+These three Unit Vectors define a moving right-handed vector frame that plays a key role in calculating and understanding the motion of particles in space.
+\subsection{Partial Derivatives}
+Let $z=f(x,y)$ be a function defined in a subset $D$ of $\mathbb{R}^2$, and let $(a,b)$ be an \textbf{interior point} of $D$, that is, there is a whole open disk about $(a,b)$ which is completely contained in $D$.\\\\
+For $x$ near $a$, define $g(x)=f(x,b)$ to be a function of $x$. We define $f_x(a,b)=g'(a)$, if this exists.\\\\
+We can now say that $f_x(a,b)$ is the \textbf{partial derivative} of $f$ with respect to $x$ at $(a,b)$.
+\begin{equation}
+    \left.\frac{\partial z}{\partial x}\right|_{(x,y)=(a,b)}\equiv\frac{\partial f}{\partial x}\equiv f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h}
+\end{equation}
+And the \textbf{partial derivative} of $f$ with respect to $y$ at $(a,b)$ is defined similarly.
+\begin{equation}
+    \left.\frac{\partial z}{\partial y}\right|_{(x,y)=(a,b)}\equiv\frac{\partial f}{\partial y}\equiv f_y(a,b)=\lim_{h\to0}\frac{f(a,b+h)-f(a,b)}{h}
+\end{equation}
+The value of $f_x(x,y)$ at a point is the \textbf{slope of the tangent line to the surface} that is parallel to the $xz$-plane.\\Similarly, the value of $f_y(x,y)$ at the same point is the \textbf{slope of the tangent line to the surface} that is parallel to the $yz$-plane. See Figure \ref{fig:2_2}\\\\
+To find the partial derivative of $f(x,y,z,\cdots,n)$ with respect to any of the variables of $f$, we consider all other variables to be constants and differentiate as normal, now considering $f$ to be a function of \textbf{one variable}. This means that all the rules that applied to differentiation in the single-variable case are now similarly applied to the multi-variable case.\\\\
+For complex functions with a great number of terms, it is easiest to find all of the terms that relate to the variable we are differentiating by, making all others equal to zero. From this point on, we are now dealing with a function of one variable, and differentiation becomes rather simple. Consider the following examples.
+\begin{enumerate}
+    \item $f_1(x,y)=x^3+x^2y^3-2y^3$
+    \begin{align*}
+        \frac{\partial f}{\partial x}&=\frac{d}{dx}f(x,A)\quad\text{where}\quad f(x,A)=x^3+x^2A^3-2A^3\quad\text{and}\quad A=\text{constant}\\
+        &=\frac{d}{dx}(x^3+A^3x^2-2A^3)\\
+        &=3x^2+2A^3x\\
+        \therefore\frac{\partial f}{\partial x}&=3x^2+2xy^3\\\\
+        \frac{\partial f}{\partial y}&=\frac{d}{dy}f(A,y)\quad\text{where}\quad f(A,y)=A^3+A^2y^3-2y^3\quad\text{and}\quad A=\text{constant}\\
+        &=\frac{d}{dy}(A^3+A^2y^3-2y^3)\\
+        &=3y^2A^2-6y^2\\
+        \therefore\frac{\partial f}{\partial y}&=3x^2y^2-6y^2
+    \end{align*}
+    \item $f_2(x,y) = \sin \left(\dfrac{x}{1+y}\right)$
+    \begin{align*}
+        \frac{\partial f}{\partial x}&=\cos\left(\frac{x}{1+y}\right)\frac{\partial}{\partial x}\left(\frac{x}{1+y}\right)\quad,\quad\textbf{Chain Rule}\\
+        \therefore\frac{\partial f}{\partial x}&=\cos\left(\frac{x}{1+y}\right)\frac{1}{1+y}\\\\
+        \frac{\partial f}{\partial y}&=\cos\left(\frac{x}{1+y}\right)\frac{\partial}{\partial y}\left(\frac{x}{1+y}\right)\quad,\quad\textbf{Chain Rule}\\
+        \therefore\frac{\partial f}{\partial y}&=-\frac{x}{(1+y)^2}\cos\left(\frac{x}{1+y}\right)
+    \end{align*}
+    \item $f_3(x,y,z)=\exp{(xy)\ln(z)}$
+    \begin{align*}
+        \frac{\partial f}{\partial x}&=y\exp(xy)\ln(z)\quad,\quad \text{\textbf{Chain Rule} and \textbf{Product Rule}}\\\\
+        \frac{\partial f}{\partial y}&=x\exp(xy)\ln(z)\\\\
+        \frac{\partial f}{\partial z}&=\frac{\exp(xy)}{z}\quad,\quad\textbf{Product Rule}
+    \end{align*}
+    In the above example, it is important to note that, when applying the Product Rule, any term that \textbf{does not} include the variable we are differentiating by will have a derivative equal to \textbf{zero}, so it can be completely ignored in evaluating the derivative.
+    \item $f_4(x,y)=\dfrac{x+y}{x-y}$
+    \begin{align*}
+        \frac{\partial f}{\partial x}&=\frac{(x-y)\dfrac{\partial}{\partial x}(x+y)-(x+y)\dfrac{\partial}{\partial x}(x-y)}{(x-y)^2}\quad,\quad\textbf{Quotient Rule}\\
+        &=\frac{(x-y)-(x+y)}{(x-y)^2}\\
+        &=-\frac{2y}{(x-y)^2}\\\\
+        \frac{\partial f}{\partial y}&=\frac{(x-y)\dfrac{\partial}{\partial y}(x+y)-(x+y)\dfrac{\partial}{\partial x}(x-y)}{(x-y)^2}\quad,\quad\textbf{Quotient Rule}\\
+        &=\frac{2x}{(x-y)^2}
+    \end{align*}
+\end{enumerate}
+\subsubsection{Higher Order Partial Derivatives}
+If $g_1=f_x$ and $g_2=f_y$ are both differentiable, then we have second-order partial derivatives equal to
+\begin{equation*}
+    \frac{\partial g_1}{\partial x}=\frac{\partial^2 f}{\partial x^2}=f_{xx}\qquad,\qquad\frac{\partial g_2}{\partial y}=\frac{\partial^2f}{\partial y^2}=f_{yy}.
+\end{equation*}
+As well as the basic second-order partial derivatives stated above, there are two \textbf{mixed derivatives} of the second-order, which are as follows,
+\begin{equation*}
+    \frac{\partial g_1}{\partial x\partial y}=\frac{\partial^2 f}{\partial x\partial y}=f_{xy}\qquad,\qquad\frac{\partial g_2}{\partial y\partial x}=\frac{\partial^2f}{\partial y\partial x}=f_{yx}.
+\end{equation*}
+So, if the first-order partial derivatives of $f$ are differentiable, there are \textbf{4 possible second-order derivatives}.\\\\
+For some functions that have second-order mixed partial derivatives, i.e.
+\begin{equation*}
+    \frac{\partial^2 f}{\partial x\partial y}\qquad,\qquad\frac{\partial^2f}{\partial y\partial x},
+\end{equation*}
+they can be identical. This is a consequence of Clairut's Theorem.\\
+\begin{clairuts}
+    Let $f(x,y)$ be defined on an open disk $D$ of $\mathbb{R}^2$. If the functions
+    \begin{equation*}
+        \frac{\partial^2 f}{\partial x\partial y}\qquad\text{\emph{and}}\qquad\frac{\partial^2f}{\partial y\partial x}
+    \end{equation*}
+    are both defined and continuous on $D$, then
+    \begin{equation}
+        \frac{\partial^2 f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}
+    \end{equation}
+    on $D$. This is also known as \emph{the equality of mixed partial derivatives}.\\\\
+    \emph{In the case that Clairut's Theorem applies, it does not matter in what order the mixed partial derivative is done.}
+\end{clairuts}
+\subsubsection{Geometric Meaning of Determinants}
+\begin{enumerate}
+    \item Area in the plane\\
+    Let $\textbf{a}=(a_1,a_2)$ and $\textbf{b}=(b_1,b_2)$ be two vectors in the plane $\mathbb{R}^2$, and let $P$ be the parallelogram spanned by \textbf{a} and \textbf{b}. Then
+    \begin{equation}
+        \text{Area}(P)=|\det(A)|,
+    \end{equation}
+    where
+    \begin{equation*}
+        A=\begin{bmatrix}
+            a_1 & b_1\\
+            a_2 & b_2
+        \end{bmatrix}.
+    \end{equation*}
+    See Figure \ref{fig:2_3}
+    \item Volume in space\\
+    Let $\textbf{a}=(a_1,a_2.a_3)$, $\textbf{b}=(b_1,b_2,b_3)$, and $\textbf{c}=(c_1,c_2,c_3)$ be three vectors in space $\mathbb{R}^3$, and let $\Pi$ be the parallelepiped (oblique prism) spanned by \textbf{a}, \textbf{b}, and \textbf{c}. Then
+    \begin{equation}
+        \text{Volume}(\Pi)=|\det(B)|,
+    \end{equation}
+    where
+    \begin{equation*}
+        B=\begin{bmatrix}
+            a_1 & b_1 & c_1\\
+            a_2 & b_2 & c_2\\
+            a_3 & b_3 & c_3
+        \end{bmatrix}.
+    \end{equation*}
+    See Figure \ref{fig:2_4}
+\end{enumerate}
+\subsubsection{Properties of the Cross Product}
+ Suppose that we have two vectors
+\begin{align*}
+    \textbf{u}&=(u_1,u_2,u_3)\\
+    \textbf{v}&=(v_1,v_2,v_3)
+\end{align*}
+Then the simplest way we can define, and then calculate, the Cross Product of the two vectors is to use the formal determinant of a $3\times3$ matrix whose rows are made up of the unit vectors \textbf{i}, \textbf{j} and \textbf{k} and the components of the vectors \textbf{u} and \textbf{v}.\\i.e.
+\begin{align*}
+    \textbf{a}\times\textbf{b}&=
+    \begin{vmatrix}
+        \textbf{i} & \textbf{j} & \textbf{k}\\
+        u_1 & u_2 & u_3\\
+        v_1 & v_2 &v_3
+    \end{vmatrix}\\
+    &=(u_2v_3-u_3v_2)\textbf{i}+(u_3v_1-u_1v_3)\textbf{j}+(u_1v_2-u_2v_1)\textbf{k}\\
+    &=
+    \begin{pmatrix}
+        u_2v_3-u_3v_2\\
+        u_3v_1-u_1v_3\\
+        u_1v_2-u_2v_1
+    \end{pmatrix}
+\end{align*}
+\subsection{Tangent Planes}
+When dealing with functions of one variable, we often want to find the equation of a line tangent to the graph of the function at some point. One reason for doing this is that sometimes it is convenient to use the equation of the tangent line as an approximation to the more complicated equation of the actual function. Similar ideas occur in multi-variable calculus, but the linear approximations are of higher dimensions than one-dimensional tangent lines.\\\\
+Consider a function $f:D\longrightarrow\mathbb{R}$ where the domain $D$ is a subset of $\mathbb{R}^2$, and let $(a,b)$ be an interior point of $D$. Let $S$ be the surface defined by
+\begin{equation*}
+    \{(x,y,f(x,y)):(x,y)\in D \}.
+\end{equation*}
+Suppose the partial derivatives $f_x(a,b)$ and $f_y(a,b)$ exist. Fix $y=b$ and consider the following curve $C_1$ on $S$ defined by
+\begin{equation*}
+    \textbf{r}_1(x)=(x,b,f(x,b)).
+\end{equation*}
+Then $C_1$ is the intersection curve of the surface $S$ with the plane $y=b$.\\\\
+The vector-valued function $\textbf{r}_1(x)$ is differentiable at $a$ and
+\begin{equation*}
+    \textbf{r}_1'(a)=(1,0,f_x(a,b)),
+\end{equation*}
+is a \textit{tangent vector} to $C_1$ at $P=\textbf{r}_1=(a,b,f(a,b)).$\\\\
+\\
+Similarly, the curve $C_2$ defined by
+\begin{equation*}
+    \textbf{r}_2(y)=(a,y,f(a,y)),
+\end{equation*}
+for all $(a,y)$ such that $f(a,y)$ exists, is the intersection of $S$ with the plane $x=a$ and has a \textit{tangent vector}
+\begin{equation*}
+    \textbf{r}_2'(b)=(0,1,f_y(a,b)),
+\end{equation*}
+at $\textbf{r}_2(b)=P$.\\\\
+In conclusion, the vectors
+\begin{equation}
+    \textbf{r}_1'(a)=(1,0,f_x(a,b))\quad\text{and}\quad\textbf{r}_2'(b)=(0,1,f_y(a,b))
+\end{equation}
+are tangent to the surface $S$ at the point $P=(a,b,f(a,b)).$\\\\
+See Figure \ref{fig:2_5}\\\\
+Any non-zero vector orthogonal (perpendicular) to $\Pi$ is called a \textbf{normal vector} to the surface $S$ at the point $P$. That is,
+\begin{equation*}
+    \textbf{n}=\textbf{r}_1'(a)\times\textbf{r}_2'(b)=
+    \begin{pmatrix}
+        -f_x(a,b)\\
+        -f_y(a,b)\\
+        1
+    \end{pmatrix},
+\end{equation*}
+is a \textbf{normal vector} to $S$ at $P$.\\\\
+Since \textbf{n} is orthogonal to $\Pi$, the dot product of \textbf{n} with \textit{any} vector lying in the plane $\Pi$ is zero.\\\\
+So, any vector lying in the tangent plane $\Pi$ can be written as
+\begin{equation} \label{eq:2.21}
+    \textbf{r}-\textbf{r}_0=(x,y,z)-(a,b,f(a,b))=
+    \begin{pmatrix}
+        x-a\\
+        y-b\\
+        z-f(a,b)
+    \end{pmatrix}.
+\end{equation}
+Equation \ref{eq:2.21} must satisfy the following condition in order to hold for all vectors in a tangent plane $\Pi$,
+\begin{equation*}
+    (\textbf{r}-\textbf{r}_0)\cdot\textbf{n}=0.
+\end{equation*}
+Given this condition, the following equation for a tangent plane $\Pi$ can be derived,
+\begin{align} \label{eq:2.22}
+    \begin{pmatrix}
+        x-a\\
+        y-b\\
+        z-f(a,b)
+    \end{pmatrix}
+    \cdot
+    \begin{pmatrix}
+        -f_x(a,b)\\
+        -f_y(a,b)\\
+        1
+    \end{pmatrix} 
+    &= 0\nonumber\\
+    -f_x(a,b)x-f_y(a,b)y+z&=-f_x(a,b)a-f_y(a,b)b+f(a,b)\nonumber\\
+    \Pi:-f_x(a,b)x-f_y(a,b)y+z&=d,
+\end{align}
+for some constant $d$.\\\\
+Now, from Equation \ref{eq:2.22} We can see that \[d=-f_x(a,b)a-f_y(a,b)b+f(a,b),\] this is a consequence of the fact that $P\in\Pi$, that is, the tangent plane must contain the point  $(a,b,f(a,b))$.\\
+\subsection{The Jacobian Matrix}
+If a function $F(x,y)=(u,v)$, we can consider it as a set of two column vectors, that is,
+\begin{equation} \label{eq:2.23}
+    \begin{bmatrix}u\\v\end{bmatrix}=F(x,y)=\begin{bmatrix}f_1(x,y)\\f_2(x,y)\end{bmatrix}    
+\end{equation}
+Thus, if Equation \ref{eq:2.23} is differentiable at a point $\textbf{c}=(a,b)$, we get the following $2\times2$ matrix,
+\begin{equation}
+    DF(\textbf{c})=
+    \begin{bmatrix}
+        \dfrac{\partial f_1}{\partial x}(\textbf{c}) & \dfrac{\partial f_1}{\partial y}(\textbf{c})\\
+        \dfrac{\partial f_2}{\partial x}(\textbf{c}) & \dfrac{\partial f_2}{\partial y}(\textbf{c})
+    \end{bmatrix}
+\end{equation}
+In general, if $F:\mathbb{R}^n\to\mathbb{R}^m$ then $F$ has $m$ coordinate functions and the Jacobian matrix of $F$ is an $m\times n$ matrix of partial derivatives.\\\\
+If $n=m$ then the Jacobian matrix is a square matrix and has a determinant, which is the \textbf{Jacobian} of $F$, written as $\det(DF(\textbf{c}))$.\\\\
+The Jacobian matrix can be especially useful for \textbf{Polar Coordinate} transformations.\\\\
+Let $F(r,\theta)=(r\cos\theta,r\sin\theta)$ for $r\ge0$ and $\theta\in[0,2\pi)$. That is, $F(r,\theta)=(f_1(r,\theta),f_2(r,\theta)$ where $f_1(r,\theta)=r\cos\theta$ and $f_2(r,\theta)=r\sin\theta$.\\\\ 
+Now if\[D=\{(r,\theta):r\in[0,a],\theta\in[0,2\pi)\}\] for some $a>0$, then \[\text{range}(F)=\{(x,y)\in\mathbb{R}^2:x^2+y^2\le a^2\}\] that is, the disc with centre at \textbf{0} and radius $a$.\\\\
+Then for every $\textbf{c}=(r,\theta)$ we have
+\begin{equation} \label{eq:2.25}
+    DF(\textbf{c})=
+    \begin{bmatrix}
+        \dfrac{\partial f_1}{\partial x}(\textbf{c}) & \dfrac{\partial f_1}{\partial y}(\textbf{c})\\
+        \dfrac{\partial f_2}{\partial x}(\textbf{c}) & \dfrac{\partial f_2}{\partial y}(\textbf{c})
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta
+    \end{bmatrix}
+\end{equation}
+Note that, in the case of Equation \ref{eq:2.25}, the determinant is equal to $r$. That is, $\det(DF(\textbf{c}))=r$.\\\\
+\subsection{Chain Rule for Functions of $n$ Variables}
+If $f$ is a scalar-valued function of a variable $x$ and $x$ is in turn a scalar-valued function of $t$, then recall that the chain rule allows us to determine the derivative of $f$ with respect to $t$ without having to explicitly find $f$ as a function of $t$, that is,\[\frac{df}{dt}=\frac{df}{dx}\frac{dx}{dt}.\] This naturally extends to functions of several variables.\\\\
+If we now consider the following function,\[f(x(t),y(t)),\] we can now evaluate the derivative of $f$ using the chain rule and our understanding of the partial derivative of a function.
+\begin{equation}
+    \frac{d}{dt}f(x(t),y(t))=\frac{\partial f}{\partial x}(x(t),y(t))\frac{dx}{dt}(t)+\frac{\partial f}{\partial y}(x(t),y(t))\frac{dy}{dt}(t)
+\end{equation}
+This concept can then be extended further to the function $f(x(s,t),y(s,t))$,
+\begin{align*}
+    \frac{\partial}{\partial s}f(x(s,t),y(s,t))&=\frac{\partial f}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial s}\\\\
+    \frac{\partial}{\partial t}f(x(s,t),y(s,t))&=\frac{\partial f}{\partial x}\frac{\partial x}{\partial t}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial t}
+\end{align*}
+This can be generalised for $f:\mathbb{R}^n\to\mathbb{R}^m$,
+\begin{align*}
+    \frac{\partial}{\partial s}f(x(s,t,\cdots,n),y(s,t,\cdots,n),\cdots,m(s,t,\cdots,n))&=\frac{\partial f}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial s}+\cdots+\frac{\partial f}{\partial m}\frac{\partial m}{\partial s}\\\\
+    \frac{\partial}{\partial t}f(x(s,t,\cdots,n),y(s,t,\cdots,n),\cdots,m(s,t,\cdots,n))&=\frac{\partial f}{\partial x}\frac{\partial x}{\partial t}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial t}+\cdots+\frac{\partial f}{\partial m}\frac{\partial m}{\partial t}\\\\
+    \vdots\\\\
+    \frac{\partial}{\partial n}f(x(s,t,\cdots,n),y(s,t,\cdots,n),\cdots,m(s,t,\cdots,n))&=\frac{\partial f}{\partial x}\frac{\partial x}{\partial n}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial n}+\cdots+\frac{\partial f}{\partial m}\frac{\partial m}{\partial n}\\\\
+\end{align*}
+This can be simplified down and restated in the following way,
+\begin{align}
+    g(t_1,t_2,\cdots,t_n)&=f(x_1(t_1,\cdots,t_n),x_2(t_1,\cdots,t_n),\cdots,x_m(t_1,\cdots,t_n))\nonumber\\
+    \nonumber\\
+    \Rightarrow \frac{\partial g}{\partial t_{\text{i}}}&=\frac{\partial f}{\partial x_1}\frac{\partial x_1}{\partial t_{\text{i}}} + \frac{\partial f}{\partial x_2}\frac{\partial x_2}{\partial t_{\text{i}}} + \cdots + \frac{\partial f}{\partial x_m}\frac{\partial x_m}{\partial t_{\text{i}}}
+\end{align}
+\\
+\section{Directional Derivatives and Gradient Vectors}
+\subsection{Directional Derivatives}
+In general, the rate of change in an arbitrary direction is provided by the \textbf{Directional Derivative}.\\\\
+The directional derivative of $f$ at \textbf{c} in the direction \textbf{v} is defined by\[D_{\textbf{v}}f(\textbf{c})=\lim_{h\to0}\frac{f(\textbf{c}+h\textbf{u})-f(\textbf{c})}{h}\quad,\quad\textbf{u}=\frac{\textbf{v}}{|\textbf{v}|}\] whenever the limit exists.\\\\
+It is possible to define directional derivatives for functions of three or more variables in a similar fashion,\\\\
+Geometrically, $D_\textbf{v}f(\textbf{c})$ is the rate of change of $f$ at \textbf{c} in the direction of \textbf{v}. So if \textbf{v} is parallel to the $x$-axis then the directional derivative is just the partial derivative with respect to $x$. Similarly, if \textbf{v} is parallel to the $y$-axis then the directional derivative is the partial derivative with respect to $y$.
+\subsection{Gradient Vector}
+We can now define the \textbf{Gradient Vector} of $f(x,y)$ at a point $P=(a,b)$ as
+\begin{equation*}
+    \nabla f(x,y)=\left(\frac{\partial f}{\partial x}(P),\frac{\partial f}{\partial y}(P)\right)=\begin{pmatrix}f_x(a,b)\\f_y(a,b)\end{pmatrix}
+\end{equation*}
+So, for a function of three or more variables, the gradient vector at a point $Q=(a,b,\cdots,n)$ can be defined as
+\begin{align} \label{eq:2.28}
+    \nabla f(x_1,x_2,\cdots,x_{\text{i}})&=\left(\frac{\partial f}{\partial x_1}(P),\frac{\partial f}{\partial x_2}(P),\cdots,\frac{\partial f}{\partial x_{\text{i}}}(P)\right)\nonumber\\
+    &=
+    \begin{pmatrix}
+        f_{x_1}(a,b,\cdots,n)\\
+        f_{x_2}(a,b,\cdots,n)\\
+        \vdots\\
+        f_{x_{\text{i}}}(a,b,\cdots,n)
+    \end{pmatrix}
+\end{align}
+With these definitions, we can now redefine the directional derivative as the following dot product,
+\begin{equation} \label{eq:2.29}
+    \begin{aligned}
+        D_{\textbf{v}}f(\textbf{c})&=(\nabla f)_P\cdot\textbf{u}\\
+        &=|\nabla f(\textbf{c})||\textbf{u}|\cos\theta\\
+        &=|\nabla f(\textbf{c})|\cos\theta
+    \end{aligned}
+\end{equation}
+See Figure \ref{fig:2_6}\\\\
+It can then be useful to calculate the gradient vector, not a point, but for all $(x,y)\in D$, in this way we can define a new function $\nabla f(x,y)$,
+\begin{equation}
+    \nabla f(x,y) = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)
+\end{equation}
+This idea can then be expanded, in a similar vein to Equation \ref{eq:2.28}, giving the following general equation for the gradient vector of any function of $n$ variables,
+\begin{equation}
+    \nabla f(x_1,x_2,\cdots,x_{\text{i}})=\left(\frac{\partial f}{\partial x_1},\frac{\partial f}{\partial x_2},\cdots,\frac{\partial f}{\partial x_{\text{i}}}\right)
+\end{equation}
+\subsubsection{Chain Rule in Vector Form}
+We can now clearly define the chain rule for vector-valued functions using this new definition of the gradient vector.\\\\
+Let $f(\textbf{x})$, $\textbf{x}=(x_1,\cdots,x_n)\in\mathbb{R}^n$, be a real-valued function defined and differentiable on a subset $D$ of $\mathbb{R}^n$ and let the vector-valued function $\textbf{r}(t)=(r_1(t),\cdots,r_n(t))$ be differentiable and take values in $D$. Then\[\frac{d}{dt}f(\textbf{r}(t)=\nabla f(\textbf{r}(t))\cdot\textbf{r}'(t).\]
+\subsubsection{Algebra Rules for Gradients}
+\begin{enumerate}
+    \item \textit{Constant Multiple Rule}:\[\nabla(kf)=k\nabla f\quad,\quad\text{for any number }k\]
+    \item \textit{Sum and Difference Rules}:\[\nabla(f \pm g)=\nabla{f}\pm\nabla{g}\]
+    \item \textit{Product Rule}: \[\nabla(fg)=f\nabla(g)+g\nabla(f)\]
+    \item \textit{Quotient Rule}: \[\nabla\left(\frac{f}{g}\right)=\frac{g\nabla(f)-f\nabla(g)}{g^2}\]
+\end{enumerate}
+\subsubsection{Maximum and Minimum Rates of Change}
+Using the definition we provided in Equation \ref{eq:2.29} of the directional derivative as a dot product, we can then state how we can determine the maximum and minimum rates of change in a given direction for a multi-variable function.\\\\
+The maximum value is $|\nabla f(\textbf{c})|$ and occurs in the direction of the gradient, that is, when $\theta=0$. The minimum value is $-|\nabla f(\textbf{c})|$ and occurs in the opposite direction of the gradient, that is, when $\theta=\pi$.\\\\
+So,
+\begin{equation*}
+    \max_{|\textbf{u}|=1}D_\textbf{u}f(\textbf{c})=|\nabla f(\textbf{c})|\qquad\text{and}\qquad\min_{|\textbf{u}|=1}D_\textbf{u}f(\textbf{c})=-|\nabla f(\textbf{c})|
+\end{equation*}
+and are achieved only for,
+\begin{equation*}
+    \textbf{u}=\frac{\nabla f(\textbf{c})}{|\nabla f(\textbf{c})|}\qquad\text{and}\qquad\textbf{u}=-\frac{\nabla f(\textbf{c})}{|\nabla f(\textbf{c})|},
+\end{equation*}
+respectively.\\\\
+Example:
+\begin{align*}
+    T(x,y,z)&=xyz(1-x)(2-y)(3-z)\\
+    &=(x-x^2)(2y-y^2)(3z-z^2)\quad,\quad P=\left(\frac{1}{2},1,1\right)\\\\
+    \nabla T&=\left(\frac{\partial T}{\partial x}, \frac{\partial T}{\partial y}, \frac{\partial T}{\partial z}\right)\\
+    &=\begin{pmatrix}(1-2x)(2y-y^2)(3z-z^2)\\(x-x^2)(2-2y)(3z-z^2)\\(x-x^2)(2y-y^2)(3-2z)\end{pmatrix}\\\\
+    \nabla T(P)&=\nabla T\left(\frac{1}{2},1,1\right)\\&=\left(0,0,\frac{1}{4}\right)\\\\
+    \max_P\nabla T(P)&=\left(0,0,\frac{1}{4}\right)\\
+    \min_P\nabla T(P)&=\left(0,0,-\frac{1}{4}\right)
+\end{align*}
+\subsubsection{Gradient Vector and Level Curves}
+For a level curve $C=\{(x,y)\in D:f(x,y)=k\}$, it turns out that the gradient $\nabla f(x,y)$ of $f$ at any point $(x,y)\in C$ is always perpendicular to $C$. See Figure \ref{fig:2_7}\\\\
+Similarly, let $f(\textbf{x}):D\longrightarrow\mathbb{R}^n$, where $D\subset\mathbb{R}^n$, be a differentiable function of three or more variables. Consider the level surface $S:f(\textbf{x})=k$, and assume $f(\textbf{c})=k$ and $\nabla f(\textbf{c})\ne\textbf{0}$.\\\\
+That is, the gradient $\nabla f(\textbf{c})$ is a normal vector to $S$ at $\textbf{c}$, and the $(n-1)$-dimensional plane containing \textbf{c} and orthogonal to $\nabla f(\textbf{c})$ is the tangent plane to $S$ at \textbf{c}.\\\\
+This gives us an alternative way to find a normal vector to a surface $S$ to the graph $f(x,y):D\longrightarrow\mathbb{R}$.
+
+\section{Figures}
+%Figure (2.1)
+\begin{figure}[H]
+    \centering
+    \input{Chapter 2 - Limits, Continuity, and Derivatives/figure_2_1}
+    \caption{The \textbf{TNB} frame}
+    \label{fig:2_1}
+\end{figure}
+%Figure (2.2)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Chapter 2 - Limits, Continuity, and Derivatives/figure_2_2.png}
+    \caption{Tangent lines at a point on a surface in the plane}
+    \label{fig:2_2}
+\end{figure}
+%Figure (2.3)
+\begin{figure}[H]
+    \centering
+    \input{Chapter 2 - Limits, Continuity, and Derivatives/figure_2_3}
+    \caption{Parallelogram $P$ in the plane}
+    \label{fig:2_3}
+\end{figure}
+%Figure (2.4)
+\begin{figure}[H]
+    \centering
+    \input{Chapter 2 - Limits, Continuity, and Derivatives/figure_2_4}
+    \caption{Oblique prism $\Pi$ in space}
+    \label{fig:2_4}
+\end{figure}
+%Figure (2.5)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Chapter 2 - Limits, Continuity, and Derivatives/figure_2_5.png}
+    \caption{Tangent plane to a surface in the plane}
+    \label{fig:2_5}
+\end{figure}
+%Figure (2.6)
+\begin{figure}[H]
+    \centering
+    \input{Chapter 2 - Limits, Continuity, and Derivatives/figure_2_6}
+    \caption{Angle $\theta$ between $\nabla f(\textbf{c})$ and \textbf{u}}
+    \label{fig:2_6}
+\end{figure}
+%Figure (2.7)
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Chapter 2 - Limits, Continuity, and Derivatives/figure_2_7.png}
+    \caption{The gradient vector related to the level curves}
+    \label{fig:2_7}
+\end{figure}
+\FloatBarrier

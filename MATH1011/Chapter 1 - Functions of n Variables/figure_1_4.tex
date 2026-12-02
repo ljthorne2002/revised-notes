@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale = 3]
+    \coordinate (O) at (0,0);
+    \coordinate (a) at (1,1);
+    \coordinate (b) at (2,2);
+
+    \draw [->] (O) -- (2,0) node [at end, right] {$x$};
+    \draw [->] (O) -- (0,2) node [at end, above] {$y$};
+
+    \draw [blue] (O) to [bend left = 20] (a);
+    \draw [blue] (a) to [bend right = 20] (b) node [above, black] {$y=f(x)$};
+
+    \filldraw[yellow, fill opacity = 0.3, draw opacity = 0] (0,1.2)--(2,1.2)--(2,0.8)--(0,0.8);
+    \filldraw[blue, fill opacity = 0.3, draw opacity = 0] (1.35,0)--(1.35,1.2)--(0.65,1.2)--(0.65,0);
+
+    \draw [red] (0,1.2) -- (2,1.2) node [font = \footnotesize, at start, left, black] {$L+\varepsilon$};
+    \draw [dashed] (0,1) -- (a) node [at start, left] {$L$};
+    \draw [red] (0,0.8) -- (2, 0.8) node [font = \footnotesize, at start, left, black] {$L-\varepsilon$};
+
+    \draw [red, dashed] (1.35,0) -- (1.35,1.2) node [font = \footnotesize, at start, below, black] {$x_0+\delta$};
+    \draw [dashed] (1,0) -- (a) node [at start, below] {$x_0$};
+    \draw [red, dashed] (0.65,0) -- (0.65,0.8) node [font = \footnotesize, at start, below, black] {$x_0-\delta$};
+
+    \filldraw [fill = white] (a) circle (0.5 pt);
+\end{tikzpicture}

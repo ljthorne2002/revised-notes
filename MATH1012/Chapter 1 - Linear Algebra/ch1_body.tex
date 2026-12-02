@@ -1,0 +1,1750 @@
+\chapter{Linear Algebra}
+\section{Systems of Linear Equations}\label{sec:Systems of linear equations}
+A \textbf{linear equation} is an equation whose terms are numbers and variables to the first power. Examples of linear equations are $2x + 3y = 10$ and $2x + 3y = 0$. The second of these
+is what is known as a \textit{homogenous linear equation}, this we can define as an equation in which the terms are set as equal to zero. Equations like $x^2 + 2y = 10$ and $\sin{x}-\sqrt{y}=53$
+are defined as non-linear.\\A solution to any given linear equation is a choice of values that for the variables within it that satisfies the conditions of the equation.
+\begin{align*}
+    2x + 5y &= 10 & (x,y)&=(5,0)\\
+    x_1 + x_2 + x_3 &= 1 & (x_1,x_2,x_3)&=(1,0,0)\\ &&&=(0,1,0)\\ &&&=(0,0,1)
+\end{align*}
+Using these solutions we can visualise linear equations with 2 or 3 variables as sets of points in a 2-dimensional or 3-dimensional space.\\\\
+A \textbf{system of linear equations} (SLE) is a set of linear equations, either homogenous or non-homogenous, with a solution which must satisfy all the equations in the set.
+\begin{equation*}
+    \begin{matrix}
+        x&+&2y&=&4\\
+        x&-&y&=&1
+    \end{matrix}
+\end{equation*}
+An SLE has a solution set $S$ which contains the set of all solutions. In the case of the system provided above, the solution set is $S = \{(2,1)\}$. Any given SLE can be said to have:
+\begin{enumerate}
+    \item No solutions at all, i.e. \textit{inconsistent}
+    \item A \textit{unique} solution
+    \item \textit{Infinitely} many solutions
+\end{enumerate}
+For an SLE with no solutions, it can be shown geometrically that, in 2 and 3-dimensional spaces, there is no intersection point between these equations; i.e. they are parallel.
+From this explanation we can now describe a unique solution to any given SLE as one intersection, either in 2 or 3-dimensions. And so, in the case of infinitely many solutions
+to an SLE, the set of equations within the SLE are equivalent.\\\\
+In the case that we have infinite solutions in 3-dimensions, we can describe the solution set by defining a parametric solution where each coordinate is either a \textit{constant},
+a \textit{free variable}, or a \textit{linear combination} of constants and free variables.
+\begin{example}[Parametric solution to an SLE]
+    \begin{align*}
+        &\left.\begin{matrix}
+            x&+&y&+&z&=&1\\
+            x&+&y&-&z&=&1
+        \end{matrix}\quad\right\}\quad \Rightarrow \quad x+y=1 \quad \text{and} \quad z=0\\\\
+        &\Rightarrow x = x\\
+        &\Rightarrow y = 1 - x\\
+        &\Rightarrow z = 0\\\\
+        &S = \{(x,1-x,0)|x\in\mathbb{R}\}
+    \end{align*}
+    In this case, $x$ is the free variable. We can also take $y$ as the free variable.
+\end{example}
+\subsection{Elementary Row Operations}\label{sec:Elementary row operations}
+For a more general approach to solving SLE's, \textbf{elementary row operations} (ERO's) to change an SLE into a slightly simpler SLE. Elementary row operations change
+the system of linear equations but do not alter the solution set. There are three types of ERO's
+\begin{enumerate}
+    \item Swap two equations
+    \item Multiply an equation by a non-zero number
+    \item Add a multiple of one equation to another
+\end{enumerate}
+In essence, ERO's remove variables from equations until they are as simple as possible. For the SLE in Example 1.1 we can use a more compact notation in order better apply ERO's.
+\begin{example}[Elementary Row Operations]
+    \begin{equation*}
+    \left.\begin{matrix}
+            x&+&y&+&z&=&1\\
+            x&+&y&-&z&=&1
+        \end{matrix}\quad\right\}\quad\longrightarrow\quad
+        \begin{augma}[3]
+            1&1&1&1\\
+            1&1&-1&1
+        \end{augma}
+    \end{equation*}
+    So,
+    \begin{align*}
+        &\begin{augma}[3]
+            1&1&1&1\\
+            1&1&-1&1
+        \end{augma}
+        \left.\begin{array}{c}
+            R_1+R_2\\
+            \\
+        \end{array}\right\}\rightarrow
+        \begin{augma}[3]
+            2&2&0&2\\
+            1&1&-1&1
+        \end{augma}
+        \left.\begin{array}{c}
+            \frac{1}{2}R_1\\
+            \\
+        \end{array}\right\}\rightarrow\\
+        &\begin{augma}[3]
+            1&1&0&1\\
+            1&1&-1&1
+        \end{augma}
+        \left.\begin{array}{c}
+            \\
+            R_2-R_1\\
+        \end{array}\right\}\rightarrow
+        \begin{augma}[3]
+            1&1&0&1\\
+            0&0&-1&0
+        \end{augma}\\\\
+        &\Rightarrow\quad 1x+1y+0z=1 \quad\text{and}\quad 0x+0y+(-1)z=0\\
+        &\therefore\quad x+y=1 \quad\text{and}\quad z=0
+    \end{align*}
+\end{example}
+We perform these ERO's on SLE's in order to reduce the system to \textbf{row echelon form}. A matrix can be said to be in RE form if and only if:
+\begin{enumerate}
+    \item Any rows that are \textit{all-zero} at the bottom.
+    \item The \textit{leading entry} of every other row is further to the right than the leading entry of any previous rows.
+\end{enumerate}\
+The \textbf{leading entry} of any row in a given matrix is defined as the first \textit{non-zero} entry in each row.
+\subsection{Basic and Non-Basic Variables}\label{sec:Basic and non-basic variables}
+We can first define a standard $m \times n$ augmented matrix with $m$ rows and $n$ columns using the following notation.
+\begin{equation*}
+    A = \begin{augma}[3]
+        x_{11} & x_{12} & x_{13} & a_1\\
+        x_{21} & x_{22} & x_{23} & a_2\\
+        x_{31} & x_{32} & x_{33} & a_3
+    \end{augma}
+\end{equation*}
+For this augmented matrix $A$ we have used a standard $3\times3$ matrix structure with the solutions to each of the equations in the SLE sitting to the right
+of the augmentation bar. For ease of understanding, the SLE would look something like this:
+\begin{equation*}
+    \begin{matrix}
+        (x_{11})x_1&+&(x_{12})x_2&+&(x_{13})x_3&=&a_1\\
+        (x_{21})x_1&+&(x_{22})x_2&+&(x_{23})x_3&=&a_2\\
+        (x_{31})x_1&+&(x_{32})x_2&+&(x_{33})x_3&=&a_3
+    \end{matrix}
+\end{equation*}
+Here we can see that the variables within our SLE correspond to the rows of the matrix, the solutions to each of the equations within the SLE correspond to
+the values right of the augmentation bar, and the coefficients of the variables are the entries within the matrix itself.\\\\
+So, when we perform ERO's on a given matrix $A$ and reduce it to RE form, we can change how define the variables within the SLE. That is, they either become
+\textbf{basic} or \textbf{non-basic} variables depending on whether they sit in a \textit{pivot row} or not. A \textbf{pivot row} is a row which contains a
+leading entry.
+\begin{example}[Row Echelon Form] For the $3\times4$ matrix $A$ defined below, we can use ERO's to define our pivot rows and thus define the basic and non-basic variables within the
+    solution set $S$ for the SLE.
+    \begin{align*}
+        A&=\begin{augma}[4]
+            1&0&1&3&2\\
+            2&1&2&0&0\\
+            -1&3&4&0&1
+        \end{augma}\\
+        &=\begin{augma}[4]
+            1&0&1&3&2\\
+            0&1&0&-6&-4\\
+            0&3&5&3&3
+        \end{augma}\begin{array}{c}
+            \\
+            R_2-2R_1\\
+            R_3+R_1
+        \end{array}\\
+        &=\begin{augma}[4]
+            1&0&1&3&2\\
+            0&1&0&-6&-4\\
+            0&0&5&21&15
+        \end{augma}\begin{array}{c}
+            \\
+            \\
+            R_3-3R_2
+        \end{array}
+    \end{align*}
+    From this, we can see that $x_1, x_2, x_3$ are all basic variables, whereas $x_4$ is non-basic as it does not have a pivot. That is, there is no leading entry
+    in the $4^{\text{th}}$ column. If we now define two parameters for all basic and non-basic variables, we can find the solution set for the above matrix.
+    \begin{enumerate}
+        \item All non-basic variables are free variables.
+        \item All basic variables are \textit{linear combinations} of constants and free variables.
+    \end{enumerate}
+    So, we can now solve the following equations for our basic variables, ensuring they fit within the parameter defined above.
+    \begin{equation*}
+        \begin{matrix}
+            x_1&+&0&+&x_3&+&3x_4&=&2&(1)\\
+            0&+&x_2&+&0&-&6x_4&=&-4&(2)\\
+            0&+&0&+&5x_3&+&21x_4&=&15&(3)
+        \end{matrix}
+    \end{equation*}
+    \begin{align*}
+        (3)&\Rightarrow x_3 = 3 - \frac{21}{5}x_4\\
+        (2)&\Rightarrow x_2 = 6x_4 - 4\\
+        (1)&\Rightarrow x_1 = 2 - x_3 - 3x_4 = \frac{6}{5}x_4 - 1
+    \end{align*}
+    Therefore, our parametrically defined solution set $S$ to the SLE defined by the $3\times4$ matrix $A$ is,
+    \begin{equation*}
+        S=\big\{\big(\tfrac{6}{5}x_4 - 1,6x_4 - 4,3 - \tfrac{21}{5}x_4,x_4\big)\big|x_4\in\mathbb{R}\big\}
+    \end{equation*}
+\end{example}
+In order to quickly and effectively reduce any matrix $A$ to RE form, there is a systematic process we can follow. This is the
+process of \textbf{Gaussian elimination}. In the Gaussian elimination, the \textit{pivot position} starts at the top-left
+position of the matrix. We then repeat the following steps to isolate the leading entry and reduce the matrix to RE form:
+\begin{enumerate}
+    \item If the pivot entry is zero then, if possible, \textbf{interchange the pivot row with one of the rows below it}, in order
+    to ensure that the pivot entry is non-zero. This will be possible \textit{unless} the pivot entry and every entry below
+    it are zero, in which case simply move the pivot position one column to the right.
+    \item If the pivot entry is non-zero then, by \textbf{adding a suitable multiple of the pivot row to every row below the pivot row},
+    ensure that every entry \textit{below} the pivot entry is zero. Then move the pivot position one column to the right and down one row.
+    This is the process of \textit{pivoting} around the pivot entry.
+\end{enumerate}
+See Example 1.3 to get an idea for how this works in practice.\\\\
+Now that we have an idea of how to effectively reduce a matrix $A$ to RE form, we can use our definitions for \textit{leading entries},
+\textit{basic} and \textit{non-basic} variables to determine the possible number of solutions to any SLE purely from reading off the
+leading entries in its RE form.
+\begin{enumerate}
+    \item If there is a leading entry in the \textit{augmented column} then the system is \textbf{inconsistent} and has \textit{no solutions}, i.e.
+    $$S=\emptyset$$
+    \item If the SLE is consistent and \textit{all the variables are basic} then there is a single \textbf{unique solution}, i.e.
+    $$S=\{(a_1,a_2,\cdots,a_n)\}$$
+    \item If the SLE is consistent and \textit{some of the variables are non-basic} then there are \textbf{infinite} solutions, i.e.
+    $$S=\{(x_1=b_1x_i+c,x_2=b_2x_i+c,\cdots,x_n=b_nx_i+c,x_i)|x_i\in\mathbb{R}\},x_i\rightarrow\textit{non-basic}$$
+\end{enumerate}
+\subsection{Reduced Row Echelon Form}\label{sec:Reduced row echelon form}
+A matrix is said to be in \textbf{reduced row echelon} (RRE) form if it is RE form and,
+\begin{enumerate}
+    \item The leading entry of each row is equal to one, and
+    \item The leading entry of each row is the only non-zero entry in its column.
+\end{enumerate}
+\begin{example}[Reduced Row Echelon Form] By doing more ERO's, it is possible to make the back-substitution even easier.
+    \begin{align*}
+        A&=\begin{augma}[4]
+                1&0&1&3&2\\
+                0&1&0&-6&-4\\
+                0&0&5&21&15
+            \end{augma}\\
+            &=\begin{augma}[4]
+                1&0&0&-\frac{6}{5}&-1\\
+                0&1&0&-6&-4\\
+                0&0&1&\frac{21}{5}&3
+            \end{augma}\begin{array}{c}
+                R_1-\frac{1}{5}R_3\\
+                \\
+                \frac{1}{5}R_3
+            \end{array}
+    \end{align*}
+\end{example}
+\section{Vector Spaces and Subspaces}\label{sec:Vector spaces and subspaces}
+A \textit{real} vector of \textbf{arity} $n$ is an ordered $n$-tuple of real numbers. \textbf{Arity},
+in this case, refers to the number of components/dimensions that a \textit{real} vector in
+$\mathbb{R}^n$ contains. $\mathbb{R}^n$ is used to denote the set of all $n$-dimensional real vectors.
+Any number of \textit{real} vectors with \textit{equivalent} arity can be summed together under the rules of
+vector addition, i.e.
+\begin{example}[Vector Addition]
+    \begin{align*}
+        \bv{v}_1 &= (1,0,-1)&\bv{v}_3 &= (2,-1,4)\\
+        \bv{v}_2 &= (2,1,3)&\bv{v}_4 &= (4,6)\\
+        \bv{v}_1 + \bv{v}_2 &= (1,0,-1) + (2,1,3)&\bv{v}_3 + \bv{v}_4 &= (2,-1,4) + (4,6)\\
+        &= (3,1,2)&&\ne (6,5,4)
+    \end{align*}
+\end{example}
+The second operation that can performed on any \textit{real} vector $\bv{v}\in\mathbb{R}^n$ is
+\textbf{scalar multiplication},
+\begin{example}[Scalar Multiplication]
+    \begin{align*}
+        \bv{v} &= (1,2,3)\\
+        2\cdot\bv{v} &= (2\cdot 1,2\cdot 2,2\cdot 3)\\
+        &=(2,4,6)
+    \end{align*}
+\end{example}
+So, formally, the two types of operations that can be performed on any \textit{real} vector
+$\bv{v}\in\mathbb{R}^n$ can be defined as follows:
+\begin{enumerate}
+    \item Vector Addition$\quad\to\quad$If $\bv{u}=(u_1,u_2,\cdots,u_n)$ and $\bv{v}=(v_1,v_2,\cdots,v_n)$
+    are vectors in $\mathbb{R}^n$ then $$\bv{u}+\bv{v}=(u_1+v_1,u_2+v_2,\cdots,u_n+v_n)$$
+    \item Scalar Multiplication$\quad\to\quad$If $\bv{v}=(v_1,v_2,\cdots,v_n)$ and $\alpha\in\mathbb{R}$ then
+    $$\alpha\bv{v}=(\alpha v_1,\alpha v_2,\cdots,\alpha v_n)$$
+\end{enumerate}
+\subsection{Subspaces}\label{sec:Subspaces}
+A vector \textbf{subspace} $S\subseteq\mathbb{R}^n$ is a set of vectors that can be shown to satisfy \
+the following three conditions:
+\begin{enumerate}
+    \item[(S1)] $\mathbf{0} \in S$
+    \item[(S2)] $\bv{u}+\bv{v} \in S$ for all vectors $\bv{u},\,\bv{v} \in S$
+    \item[(S3)] $\alpha\cdot\bv{v} \in S$ for all scalars $\alpha\in\mathbb{R}$ and vectors $\bv{v}\in S$
+\end{enumerate}
+We can now determine whether a set $S$ is \textit{closed under an operation}. When the set is found to be
+closed under addition and/or scalar multiplication, this means that applying these operations within
+the set $S$ will produce a result that is still within the set.
+\begin{definition} [Closure under vector operations]
+    For $S\subseteq\mathbb{R}^n$ to be closed under vector addition for all vectors $\bv{u},
+    \,\bv{v}\in S$, the set can be said to be closed under vector addition iff $\bv{u}+\bv{v}
+    \in S$. This must be true for all vectors contained within the set $S$.\\\\
+    For any constant $\alpha\in\mathbb{R}$, the set $S$ can be said to be closed under scalar
+    multiplication iff $\alpha\cdot\bv{v}\in S$. This must be true for all real vectors contained within
+    the set $S$.\\\\
+    It is important to note that if it can be found that the condition for one of the operations is
+    not met for \textit{one vector} within the set then the entire set is said to \textit{not} be
+    closed under the operation. Following from this reasoning, it is clear that it is easier to prove
+    that a set is not closed under one of these operations than it is to prove that it is closed.
+\end{definition}
+\begin{example}[Closure under Vector Addition]
+    \begin{align*}
+        S&=\{(x,2x)\,|\,x\in\mathbb{R}\}&\text{let}\quad\bv{u}&=(x,2x)\\
+        &&\bv{v}&=(y,2y)\\
+        \bv{u}+\bv{v}&=(x+y,2x+2y)&\text{for}\quad a&=x+y\\
+        &=\big(x+y,2(x+y)\big)&\Rightarrow\,\bv{u}+\bv{v}&=(a,2a)
+    \end{align*}
+    So, it is clear that $\bv{u}+\bv{v}\in{S}$ because the resulting vector fits the condition outlined
+    within the set $S$.
+\end{example}
+The above example is a \textbf{symbolic proof} for a set $S$ to be closed under vector addition. A symbolic proof is one where
+symbols are used to represent arbitrary numbers. We can now develop a symbolic proof for whether this same set $S$ is closed under
+scalar multiplication.
+\begin{example}[Closure under Scalar Multiplication]
+    \begin{align*}
+        S&=\{(x,2x)\,|\,x\in\mathbb{R}\}&\text{let}\quad\bv{u}&=(x,2x)\\
+        &&c&\in\mathbb{R}\\
+        c\cdot\bv{u}&=(cx,2cx)&\text{for}\quad c&=1\,\Rightarrow\,c\cdot\bv{u}=(x,2x)\\
+        &=c(x,2x)&c&=2\,\Rightarrow\,c\cdot\bv{u}=(2x,4x)=2(x,2x)\\
+        &&&\;\;\vdots\\
+        &&c&=n\,\Rightarrow\,c\cdot\bv{u}=n(x,2x)
+    \end{align*}
+    So, the set $S$ is closed under scalar multiplication. That is, $\forall\,\text{(for all)}\,c\in\mathbb{R}\,\Rightarrow\,c\cdot\bv{u}\in{S}$.
+\end{example}
+In order to prove that a set $S$ is a subspace of $\mathbb{R}^n$, it must be shown to satisfy all the conditions outlined at the beginning of 1.2.1.
+That is,
+\begin{equation*}
+    S\subseteq\mathbb{R}^n \Longleftrightarrow \mathbf{0},\,\bv{u}+\bv{v},\,c\cdot\bv{u}\in{S}.
+\end{equation*}
+We can use the reasoning provided in the previous two examples to outline a symbolic proof for whether $S$ is a subspace of $\mathbb{R}^n$.
+\begin{example}[Determining if $S$ is a Subspace of $\mathbb{R}^2$]
+    \begin{align*}
+        S&=\{(x,2x)\,|\,x\in\mathbb{R}\}&\text{let}\quad\bv{u}&=(a,2a)\\
+        &&\bv{v}&=(b,2b)\\
+        &&c&\in\mathbb{R}\\
+        \bv{u}+\bv{v}&=(a+b,2a+2b)&\text{for}\quad x&=a+b\\
+        &=\big(a+b,2(a+b)\big)&\Rightarrow\,\bv{u}+\bv{v}&=(x,2x)\\\\
+        c\cdot\bv{u}&=(cx,2cx)&\text{for}\quad c&=1\,\Rightarrow\,c\cdot\bv{u}=(x,2x)\\
+        &=c(x,2x)&c&=2\,\Rightarrow\,c\cdot\bv{u}=(2x,4x)=2(x,2x)\\
+        &&&\;\;\vdots\\
+        &&c&=n\,\Rightarrow\,c\cdot\bv{u}=n(x,2x)\\
+        (x,y)&=\mathbf{0}&\Rightarrow\,(x,2x)&=(0,0)\\
+        &&&=\mathbf{0}
+    \end{align*}
+    So, our set $S$ satisfies all the conditions to be a subspace of $\mathbb{R}^2$. That is,
+    \begin{equation*}
+        \left.
+        \begin{array}{c}
+            \forall\;\bv{u},\,\bv{v}\in{S}\,\Rightarrow\,\bv{u}+\bv{v}\in{S}\\
+            \forall\;c\in\mathbb{R}\,\Rightarrow\,c\cdot\bv{u}\in{S}\\
+            \text{and } \mathbf{0}=(0,0)\in{S}
+        \end{array}
+        \right\}
+        \therefore\;S\subseteq\mathbb{R}^2
+    \end{equation*}
+\end{example}
+\begin{example}[Determining if $S$ is a Subspace of $\mathbb{R}^3$]
+    \begin{gather*}
+        \begin{aligned}
+            f&:x+2y-3z=0&\bv{u}&=(u_1,u_2,u_3)\\ &&\Rightarrow\,f(\bv{u})&=u_1+2u_2-3u_3\\
+            &&\bv{v}&=(v_1,v_2,v_3)\\ &&\Rightarrow\,f(\bv{v})&=v_1+2v_2-3v_3\\
+            &&c&\in\mathbb{R}\\
+            \bv{u}+\bv{v}&=(u_1+2u_2-3u_3)+(v_1+2v_2-3v_3)&\because\,u_1+2u_2-3u_3&=0\\
+            &=0&v_1+2v_2-3v_3&=0\\\\
+            c\cdot\bv{u}&=c(u_1,u_2,u_3)\\
+            &=c(u_1 + 2u_2 - 3u_3)&\because u_1+2u_2-3u_3&=0\\
+            &=0
+        \end{aligned}\\\\
+        \text{So, }\forall\;\bv{u},\,\bv{v}\in{S}\,\Rightarrow\,\bv{u}+\bv{v}\in{S}\text{ and }
+        \forall\;\bv{u}\in{S},\,c\in\mathbb{R}\,\Rightarrow\,c\cdot\bv{u}\in{S}\\
+        \begin{aligned}
+            \because f(0,0,0)=0\Rightarrow\mathbf{0}\in{S}
+        \end{aligned}
+    \end{gather*}
+    So, the solution set $S$ to the function $f:x+2y-3z=0$ is a subspace of $\mathbb{R}^3$.
+\end{example}
+\subsection{Linear Combinations and Spanning Sets}\label{sec:Linear combinations and spanning sets}
+A linear combination of vectors is a new vector that is formed by multiplying a set of vectors by scalar coefficients
+and then taking the sum of the results. So, given a set of vectors $$T=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\}\in\mathbb{R}^n,$$
+then a linear combination of the vectors in $T$ is any vector of the form $$\bv{v}=\alpha_1\bv{v}_1+\alpha_2\bv{v}_2+\cdots+\alpha_n\bv{v}_n=\sum_{i=1}^{n}\alpha_i\bv{v}_i,$$
+where $\alpha_1,\alpha_2,\cdots,\alpha_n\in\mathbb{R}$ are arbitrary scalars. For a more general definition when $T=\{\bv{v},\bv{w}\}$, a linear
+combination of the two vectors $\bv{v}$ and $\bv{w}$ can be written as $$\alpha\bv{v}+\beta\bv{w},$$ where $\alpha,\beta\in\mathbb{R}.$
+\begin{example}[Linear combinations of $\bv{v}$ and $\bv{w}$]
+    \begin{align*}
+        \bv{v}&=(1,0,1)&\bv{w}&=(0,1,1)\\\\
+        (1,1,2)&=1\cdot(1,0,1)+1\cdot(0,1,1)&(0,0,0)&=0\cdot(1,0,1)+0\cdot(0,1,1)\\
+        (1,1,1)&=\alpha\cdot(1,0,1)+\beta\cdot(0,1,1)&(2,2,4)&=\alpha\cdot(1,0,1)+\beta\cdot(0,1,1)\\
+        \Rightarrow 1&=\alpha\cdot{1}+\beta\cdot{0}&\Rightarrow 2&=\alpha\cdot{1}+\beta\cdot{0}\\
+        \Rightarrow 1&=\alpha\cdot{0}+\beta\cdot{1}&\Rightarrow 2&=\alpha\cdot{0}+\beta\cdot{1}\\
+        \Rightarrow 1&=\alpha\cdot{1}+\beta\cdot{1}&\Rightarrow 4&=\alpha\cdot{1}+\beta\cdot{1}
+    \end{align*}
+\end{example}
+Given a set of vectors $T=\{v_1,v_2,\cdots,v_n\}$, then the \textit{span} of $T$ is $$\Span{T}=\setnot{\sum_{i=1}^{n}\alpha_1\bv{v}_i}{\alpha_i\in\mathbb{R}},$$
+that is, the span of $T$ is the set of linear combinations of the vectors in $T$.
+\begin{example}[Determining whether a vector is in $\Span{T}$ for a given $T$]
+    Is $(1,0,1)$ in $\Span{T}$ for $T=\{(1,2,3),(2,3,4)\}$? In order to determine this, we must show that there exists $\alpha,\beta$ s.t.
+    \begin{align*}
+        (1,0,1)&=\alpha(1,2,3)+\beta(2,3,4)\\\\
+        1&=\alpha+2\beta\\
+        0&=2\alpha+3\beta\\
+        1&=3\alpha+4\beta
+    \end{align*}
+    This SLE can be solved to determine the values of $\alpha$ and $\beta$ that satisfy the condition in order to show that
+    $(1,0,1)$ is in the span of $T$.
+    So,
+    \begin{align*}
+        \begin{augma}[2]
+            1&2&1\\
+            2&3&0\\
+            3&4&1
+        \end{augma}
+    \end{align*}
+    It is now trivial to determine that this system is inconsistent and thus there is no solution for $\alpha,\beta$
+    that puts $(1,0,1)$ in the span of $T$.
+\end{example}
+It is important to note that $S=\Span{T}$, this is \textbf{not} a spanning set of $T$. The set $S$ is the entire
+subspace made up of all the possible linear combinations of the vectors in $T$. The \textit{spanning set} is the set
+of vectors $T$, and we say that $T$ spans $S$, that is $T$ is a spanning set of $S$. Using these definitions, we can
+explain the two types of questions that you can expect regarding spanning sets.
+\begin{enumerate}
+    \item Find the \textit{span} of $T$: Given $T$, find $S=\Span{T}$
+    \item Find a \textit{spanning set} of $S$: Given $S=\Span{T}$, find $T$
+\end{enumerate}
+It is important to note that if $T=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\}$ then $\Span{T}$ is a \textit{subspace}
+of $T$.\\\\
+In the case that a set of vectors is $S$ is given in parametric form, then there is an easy way to find the spanning set $T$,
+\begin{example}[Finding the spanning set $T$ for a set $S$ given in parametric form]
+    \begin{align*}
+        S&=\{(x,2x,z,-z)\mid x,z\in\mathbb{R}\}\\
+        S&=\{x(1,2,0,0)+z(0,0,1,-1)\mid x,z\in\mathbb{R}\}\\
+        T&=\{(1,2,0,0),(0,0,1,-1)\}
+    \end{align*}
+\end{example}
+A set of vectors can be said to be linearly dependent if one of them is a linear combination of the others. Opposite
+to this, a set of vectors is linearly independent if no vector within the set can be found to be a linear combination
+of the vectors within the set. This must be checked for all vectors within the set in order to prove that a set is
+linearly independent. However, if only one vector in a set can be found to be a linear combination of others, than this
+proves dependence.
+\begin{theorem}[Linear Independence Test]
+    For some set $T=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\} \in \mathbb{R}^n$ is linearly independent if and only if the
+    SLE \begin{equation}\sum_{i=1}^{n}\alpha_i\bv{v}_i=0\end{equation} in the unknowns $\alpha_1,\alpha_2,\cdots,\alpha_n$ has a unique solution
+    $$\alpha_1=\alpha_2=\cdots=\alpha_n=0$$.
+\end{theorem}
+\begin{example}[Determing the linear independence of a given set $T$]
+    \begin{align*}
+        T&=\{(1,0,0),(0,1,1),(1,1,2)\}\\\mathbf{0}&=\alpha_1(1,0,0)+\alpha_2(0,1,1)+\alpha_3(1,1,2)\\\\
+        \Rightarrow A&=\begin{augma}[3]
+            1&0&1&0\\
+            0&1&1&0\\
+            0&1&2&0
+        \end{augma}\\
+        &=\begin{augma}[3]
+            1&0&1&0\\
+            0&1&1&0\\
+            0&0&1&0
+        \end{augma}\begin{array}{c}
+            \\
+            \\
+            R_3-R_2
+        \end{array}
+    \end{align*}
+    Therefore, the coefficients of the vectors to determine whether the set is linearly independent are equal to zero. Thus,
+    Eq. 1.1 equals zero.
+\end{example}
+An important property of a linearly independent set $T$ is that, a subset or superset of $T$ is also linearly independent.
+This means that if a set $T$ is linearly independent and has $n$ component vectors, then the subset of $T$ containing
+$n-k$ components, where $k\in\{1,2,\cdots,n-1\}$, is also linearly independent.\\\\
+For a linearly independent set $T$ with $n$ components, a superset of $T$ containing $n+k$ components, where $k\in[0,\infty]$,
+is also linearly independent. This will only hold for component vectors that are not a linear combination of vectors already
+contained within the set $T$, that is the new superset must still pass the test for linear independence.
+\subsection{Bases}\label{sec:Bases}
+A basis for some set $S\subseteq\mathbb{R}^n$ is a linearly independent spanning set $B$. That is, a basis is a set of vectors
+$B\subset\mathbb{R}^n$ such that \begin{enumerate}
+    \item $S=\Span{B}$
+    \item $B=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\}$ and $\sum_{i=1}^{n}\alpha_i\bv{v}_i=0$
+\end{enumerate}
+A basis of some subspace $S\subseteq\mathbb{R}^n$ is a minimal spanning set for $S$. Given a basis $B$
+such that $S=\Span{B}$, you can determine whether a vector $\bv{v}$ is in $S$. However, $B$ does not list
+the vectors in $S$.\\\\
+Consider the $n$-dimensional space $\mathbb{R}^n$, what is the simplest basis for $\mathbb{R}^n$?
+\begin{equation}
+    \begin{aligned}
+        \mathbf{e}_1 &= (1,0,\cdots,0)\\
+        \mathbf{e}_2 &= (0,1,\cdots,0)\\
+        &\vdots\\
+        \mathbf{e}_n &= (0,0,\cdots,1)
+    \end{aligned}
+\end{equation}
+This is the standard basis and can be applied to any $n$-dimensional space in order to describe its component vectors. In
+standard 3-dimensional mathematics, this standard basis aligns with the unit vectors $\hat{\imath},\hat{\jmath},\hat{k}$. Meaning
+that this notation for the unit vectors can be interchanged with that of the standard basis
+$E_3=[\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3]$, where $E_n$ denotes the standard basis in $n$-dimensions
+and is the same as the identity matrix $I_n$. That is,
+\begin{equation}
+    E_n=\begin{bmatrix}
+        \mathbf{e}_1&\mathbf{e}_2&\cdots&\mathbf{e}_n
+    \end{bmatrix}
+    =\begin{bmatrix}
+        1&0&\cdots&0\\
+        0&1&\cdots&0\\
+        \vdots&\vdots&\ddots&\vdots\\
+        0&0&\cdots&1
+    \end{bmatrix}
+    =I_n
+\end{equation}
+\begin{example}[Determining the basis $B$ for a set $S$ given a list of test bases]
+    Let $S$ be the solution space to $x+y+z=0$. Which of the following are bases for $S$?
+    \begin{enumerate}
+        \item[] $B_1=\{(1,0,-1),(-1,1,0),(0,1,-1)\}$
+        \item[] $B_2=\{(-1,2,-1),(-1,0,1)\}$
+        \item[] $B_3=\{(1,1,1)(-1,-2,3)\}$
+        \item[] $B_4=\{(-4,2,2)\}$
+    \end{enumerate}
+    If we now consider each possible basis in turn, we can determine which best fits the solution space $S$. $B_1$ consists
+    of three component vectors and while each one fits the solution space, we can show that it is not linearly independent,
+    $\bv{v}_3=\bv{v}_1+\bv{v}_2$. For $B_3$, while $\bv{v}_2$ satisfies the conditions of the solution space, it is clear
+    that $\bv{v}_1$ does not. Now, $B_4$ is too small to span the solution space of a plane in $\mathbb{R}^3$. So, we're left
+    with $B_2$, the components of this basis satisfy the function of our solution space $S$, as well as having sufficient dimensionality
+    to define a plane in $\mathbb{R}^3$.
+\end{example}
+We can now start to define some more properties of subspaces, namely dimension. A subspace in $\mathbb{R}^n$ will usually have
+infinitely many bases, however every basis $B$ for a subspace $S\in\mathbb{R}^n$ will contain the same number of vectors. This is
+called the \textbf{dimension} of the subspace $S$.
+\begin{definition}[Dimension of a subspace $S$]
+    The dimension of a subspace $S\in\mathbb{R}^n$, denoted by $\dim(S)$, is the number of vectors in a basis $B$ for $S$. That is,
+    a line in $\mathbb{R}^2$ has dimension equal to one. However, the whole of $\mathbb{R}^2$ has dimension equal to \textit{two}.
+\end{definition}
+In order to find the basis for some solution space that is defined by a homogenous SLE, the following steps can be performed:
+\begin{enumerate}
+    \item Reduce matrix to RE form
+    \item Identify basic and non-basic variables
+    \item Express solution space in parametric form
+    \item Extract one basis vector for each parameter
+\end{enumerate}
+\begin{example}[Find a basis $B$ for the SLE]
+    \begin{align*}
+        f_1&:a+b+2c+d-e=0\\
+        f_2&:2a+2b+5c+d-2e=0
+    \end{align*}
+    \begin{align*}
+        A&=\begin{augma}[5]
+            1&1&2&1&-1&0\\
+            2&2&5&1&-2&0
+        \end{augma}\\
+        &=\begin{augma}[5]
+            1&1&2&1&-1&0\\
+            0&0&1&-1&0&0
+        \end{augma}\begin{array}{c}
+            \\
+            R_2-2R_1
+        \end{array}
+    \end{align*}
+    This means that our free variables are $b,d,\text{and }e$. We can see that from $R_2$ we get $c-d=0\Rightarrow c=d$.
+    And from $R_1$ we get $a=-b-2c-d+e=e-3d-b$. So, our solution space in parametric form is, $$S=\{(e-3d-b,b,d,d,e)\mid b,d,e\in\mathbb{R}\}.$$
+    From this we can show that, $$S=b(-1,1,0,0,0)+d(-3,0,1,1,0)+e(1,0,0,0,1).$$ So, our basis for $S$ is, $$B=\{(-1,1,0,0,0),(-3,0,1,1,0),(1,0,0,0,1)\}.$$
+    We can now show that, $$\dim(B)=3$$
+\end{example}
+Note that, a homogenous SLE always has at least one solution. There is one \textit{free} parameter for each \textit{non-basic} variable.
+Back-substitution gives the solution set where each coordinate is a non-basic variable or \textit{linear combination} of non-basic
+variables. And, separating out the contribution of each of the non-basic variables directly determines the basis for the solution
+set.\\\\
+The most important property of a basis is, if $B=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\}$ is a basis for a subspace $S$ then,
+for any vector $\bv{v}\in{S}$, there is a \textit{unique} linear combination $$\bv{v}=\alpha_1\bv{v}_1+\alpha_2\bv{v}_2+\cdots+\alpha_n\bv{v}_n.$$
+There is only one choice for $\alpha_1,\alpha_2,\cdots,\alpha_n$.\\\\
+If $B=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_m\}$ is a basis for an $m$-dimensional vector space $S$. For $\bv{v}\in{S}$ there is a
+unique linear combination $$\bv{v}=\alpha_1\bv{v}_1+\alpha_2\bv{v}_2,\cdots,\alpha_m\bv{v}_m.$$ The coefficients $\alpha_1,\alpha_2,\cdots,\alpha_m$ are
+the \textit{coordinates} of the vector with respect to the basis $B$, that is,
+\begin{equation}
+    [\bv{v}]_B=\begin{bmatrix}
+        \alpha_1\\\alpha_2\\\vdots\\\alpha_m
+    \end{bmatrix}
+\end{equation}
+\section{Matrices and Determinants}\label{sec:Matrices and determinants}
+In matrix algebra there are four basic operations that allow to manipulate matrices of any size.
+\begin{definition}[Matrix algebra operations]\leavevmode
+    \begin{enumerate}
+        \item Matrix addition: Let $A=(a_{ij})$ and $B=(b_{ij})$ be two $m\times{n}$ matrices. Then their sum $C=A+B$ is the $m\times{n}$ defined by
+        \begin{equation}
+            c_{ij}=a_{ij}+b_{ij}.
+        \end{equation}
+        Key properties include:
+        \begin{enumerate}[label=(\alph*)]
+            \item $A+B=B+A$
+            \item $A+(B+C)=(A+B)+C=A+B+C$
+        \end{enumerate}\leavevmode
+        \item Matrix multiplication: Let $A=(a_{ij})$ be an $m\times{p}$ matrix, and $B=(b_{ij})$ be a $p\times{n}$ matrix. Then their product $C=AB$
+        is the $m\times{n}$ matrix defined by
+        \begin{equation}
+            c_{ij}=\sum_{k=1}^{k=p}a_{ik}b_{kj}.
+        \end{equation}
+        Key properties include:
+        \begin{enumerate}[label=(\alph*)]
+            \item $AB\ne{BA}$
+            \item $A(BC)=(AB)C$
+            \item $A(B+C)=(B+C)A=AB+AC$
+        \end{enumerate}\newpage
+        \item Matrix transposition: Let $A=(a_{ij})$ be an $m\times{n}$ matrix. Then the transpose $C=A^T$ of $A$ is the $n\times{m}$ matrix defined by
+        \begin{equation}
+            c_{ij}=a_{ji}.
+        \end{equation}
+        Key properties include:
+        \begin{enumerate}[label=(\alph*)]
+            \item $(A^T)^T=A$
+            \item $(A+B)^T=A^T+B^T$
+            \item $(AB)^T=B^TA^T$
+        \end{enumerate}\leavevmode
+        \item Scalar multiplication: Let $A=(a_{ij})$ be an $m\times{n}$ matrix, and $\alpha\in\mathbb{R}$ be a scalar. Then the scalar multiple $C=\alpha A$
+        is the $m\times{n}$ matrix defined by
+        \begin{equation}
+            c_{ij}=\alpha a_{ij}.
+        \end{equation}
+        \begin{enumerate}[label=(\alph*)]
+            \item $\alpha(A+B)=\alpha A + \alpha B$
+            \item $(\alpha+\beta)A=\alpha A + \beta A$
+            \item $(\alpha\beta)A=\alpha(\beta A)$
+            \item $(\alpha A)B=\alpha(AB)$ and $A(\alpha B)=\alpha(AB)$
+        \end{enumerate}
+    \end{enumerate}
+\end{definition}
+\begin{example}[Matrix addition]
+    \begin{align*}
+        A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}
+    \end{align*}
+    So,
+    \begin{align*}
+        \Rightarrow A+B&=\begin{bmatrix}1&2\\3&4\end{bmatrix}+\begin{bmatrix}0&1\\1&0\end{bmatrix}\\
+        &=\begin{bmatrix}
+            1+0&2+1\\3+1&4+0
+        \end{bmatrix}\\
+        &=\begin{bmatrix}
+            1&3\\4&4
+        \end{bmatrix}
+    \end{align*}
+\end{example}
+\begin{example}[Matrix multiplication]
+    \begin{align*}
+        A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\\\\
+        \Rightarrow AB&=\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}&\Rightarrow BA&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\begin{bmatrix}1&2\\3&4\end{bmatrix}\\
+        &=\begin{bmatrix}
+            (1\cdot0+2\cdot1)&(1\cdot1+2\cdot0)\\
+            (3\cdot0+4\cdot1)&(3\cdot1+4\cdot0)
+        \end{bmatrix}
+        &&=\begin{bmatrix}
+            (0\cdot1+1\cdot3)&(0\cdot2+1\cdot4)\\
+            (1\cdot1+0\cdot3)&(1\cdot2+0\cdot4)
+        \end{bmatrix}\\
+        &=\begin{bmatrix}
+            2&1\\4&3
+        \end{bmatrix}
+        &&=\begin{bmatrix}
+            3&4\\1&2
+        \end{bmatrix}
+    \end{align*}
+\end{example}
+\begin{example}[Matrix transposition]
+    \begin{align*}
+        A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\\\\
+        \Rightarrow A^T&=\begin{bmatrix}
+            1&3\\2&4
+        \end{bmatrix}
+        &\Rightarrow B^T&=\begin{bmatrix}0&1\\1&0\end{bmatrix}=B
+    \end{align*}
+    In this case, the transpose of $B$ is equal to the original matrix because it is a \textbf{symmetric} square matrix. However, we can see from $A^T$ that
+    matrix transposition swapped the \textbf{row space} of a matrix with its \textbf{column space}.
+\end{example}
+\begin{example}[Scalar multiplication]
+    \begin{align*}
+        A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\\\\
+        \Rightarrow\alpha{A}&=\alpha\begin{bmatrix}1&2\\3&4\end{bmatrix}&\Rightarrow\alpha{B}&=\alpha\begin{bmatrix}0&1\\1&0\end{bmatrix}\\
+        &=\begin{bmatrix}1\alpha&2\alpha\\3\alpha&4\alpha\end{bmatrix}&&=\begin{bmatrix}0\alpha&1\alpha\\1\alpha&0\alpha\end{bmatrix}\\\\
+    \text{Let } \alpha&=2,\\
+        \Rightarrow\alpha{A}&=\begin{bmatrix}2&4\\6&8\end{bmatrix}&\Rightarrow\alpha{B}&=\begin{bmatrix}0&2\\2&0\end{bmatrix}
+    \end{align*}
+\end{example}
+\subsection{SLE's and Matrices}\label{sec:SLEs and matrices}
+Any system of linear equations can be written as a matrix. There is an expression that describes this relationship using a coefficient matrix,
+variable matrix, and a solution matrix. The variable and solution matrices are both $\mxn{m}{1}$ column vectors. The standard form of
+this expression is
+\begin{equation}
+    A\bv{x}=\bv{b},
+\end{equation}
+where $A$ is the coefficient matrix, $\bv{x}$ is the variable vector, and $\bv{b}$ is the output vector.
+\begin{example}[SLE's and matrices]
+    \begin{align*}
+        2x+3y+4z&=5\\3x+2y-z&=2
+    \end{align*}
+    This SLE in matrix form is,
+    \begin{align*}
+        \begin{bmatrix}
+            2&3&4\\3&2&-1
+        \end{bmatrix}
+        \begin{bmatrix}
+            x\\y\\z
+        \end{bmatrix}
+        &=
+        \begin{bmatrix}
+            5\\2
+        \end{bmatrix}.
+    \end{align*}
+    Which gives the following \textbf{augmented matrix},
+    \begin{equation*}
+        \begin{augma}[3]
+            2&3&4&5\\3&2&-1&2
+        \end{augma}
+    \end{equation*}
+\end{example}
+\begin{definition}[Augmented matrix]
+    An augmented matrix is any $\mxn{m}{n}$ matrix that has an \textit{augmentation bar} that separates the coefficients of the SLE from the outputs.
+    That is, any $\mxn{m}{n}$ matrix of the form,
+    \begin{equation}
+        \begin{augma}[4]
+            x_{11}&x_{12}&\cdots&x_{1n}&b_1\\
+            x_{21}&x_{22}&\cdots&x_{2n}&b_2\\
+            \vdots&\vdots&\ddots&\vdots&\vdots\\
+            x_{m1}&x_{m2}&\cdots&x_{mn}&b_m
+        \end{augma}=\begin{augma}[1]
+            A&\bv{b}
+        \end{augma}
+    \end{equation}
+\end{definition}
+\subsection{Subspaces of Matrices}\label{sec:Subspaces of matrices}
+\begin{definition}[Row and column space]
+    Let $A$ be an $m\times{n}$ matrix. Then the \textit{row space} and \textit{column space} are defined as follows:
+    \newlength{\labelw}
+    \settowidth{\labelw}{\textbf{Column space}}
+    \begin{enumerate}[
+        leftmargin=\dimexpr\labelw+18pt\relax,
+        labelwidth=\labelw,
+        align=left
+        ]
+        \item[\textbf{Row space}] The row space of $A$ is the subspace of $\R{n}$ that is spanned by the rows of $A$. In other words,
+        the row space is the subspace consisting of all the linear combinations of the rows of $A$. We denote this by $\rowsp{A}$.
+        \item[\textbf{Column space}] The column space of $A$ is the subspace of $\R{m}$ that is spanned by the columns of $A$. In other words,
+        the column space is the subspace consisting of all the linear combinations of the columns of $A$. We denote this by $\colsp{A}$.
+    \end{enumerate}
+\end{definition}
+\begin{example}[Row space and column space]
+    Let $A$ be the $\mxn{3}{4}$ matrix
+    \begin{equation*}
+        A=\begin{bmatrix}
+            1&0&1&-1\\2&-1&2&0\\1&0&2&1
+        \end{bmatrix}.
+    \end{equation*}
+    Then the row space of $A$ is the subspace of $\R{4}$ defined by $$\rowsp{A}=\Span{\{(1,0,1,-1),(2,-1,2,0),(1,0,2,1)\}},$$
+    while the column space of $A$ is the subspace of $\R{3}$ defined by $$\colsp{A}=\Span{\{(1,2,1),(0,-1,0),(1,2,2),(-1,0,1)\}}.$$
+\end{example}
+As well as the row and column space defined above, matrices also consist of a \textbf{null space}. This null space consists of all the solutions
+to $A\bv{x}=\bv{0}$.
+\begin{definition}[Null space]
+    Let $A$ be an $\mxn{m}{n}$ matrix. The set of vectors
+    \begin{equation}
+        \setnot{\bv{v}\in\R{n}}{A\bv{v}=\bv{0}} \label{eq:Set of vectors in the null space of a matrix}
+    \end{equation}
+    is a subspace of $\R{n}$ called the \textit{null space} of $A$ and denoted by $\nullsp{A}$.
+\end{definition}
+\begin{definition}[Matrix rank]
+    The dimension of the row space (called the \textit{row rank}) is always equal to the rank of the matrix. It can be shown that this is also the case
+    for the column rank, meaning that the row rank and column rank are always equal for any $\mxn{m}{n}$ matrix. For any square $\mxn{n}{n}$ matrix
+    it can be said to be \textit{full rank}.
+\end{definition}
+\begin{example}[Row space, column space, and nullspace]
+    \begin{equation*}
+        A=\begin{bmatrix}
+            1&0&1&1\\1&1&3&2\\2&1&4&3
+        \end{bmatrix}
+    \end{equation*}
+    Is $\bv{x}=(0,-1,1,-1)\in\nullsp{A}$?
+    \begin{align*}
+        \Rightarrow A\bv{x}&=\bv{0}\\
+        &=\begin{bmatrix}
+            1&0&1&1\\1&1&3&2\\2&1&4&3
+        \end{bmatrix}\begin{bmatrix}
+            0\\-1\\1\\-1
+        \end{bmatrix}\\
+        &=\begin{bmatrix}
+            0+0+1-1\\0-1+3-2\\0-2+4-3
+        \end{bmatrix}\\
+        &=\begin{bmatrix}
+            0\\0\\0
+        \end{bmatrix}\\\\
+        \therefore \bv{x}&\in\nullsp{A}
+    \end{align*}
+    Find a basis $B_N$ for $\nullsp{A}$
+    \begin{gather*}
+        \begin{augma}[4]
+            1&0&1&1&0\\1&1&3&2&0\\2&1&4&3&0
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\R_2-R_1\\R_3-2R_1\\
+        \end{array}
+        \begin{augma}[4]
+            1&0&1&1&0\\0&1&2&1&0\\0&1&2&1&0
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\ \\ R_3-R_2
+        \end{array}
+        \begin{augma}[4]
+            1&0&1&1&0\\0&1&2&1&0\\0&0&0&0&0
+        \end{augma}\\\\
+        x_1,x_2\rightarrow\text{basic variables};\quad x_3,x_4\rightarrow\text{free variables}\\
+        \begin{aligned}
+            \Rightarrow x_1&=-x_3-x_4\\
+            x_2&=-2x_3-x_4\\\\
+            \Rightarrow S_N&=\setnot{(-x_3-x_4,-2x_3-x_4,x_3,x_4)}{x_3,x_4\in\mathbb{R}}\\
+            \therefore B_N&=\{(-1,-2,1,0),(-1,-1,0,1)\}\\\\
+            \Rightarrow \operatorname{nullity}(A)&=\dim(\nullsp{A})=2
+        \end{aligned}
+    \end{gather*}
+    Is $\bv{x}=(1,1,1,1)\in\rowsp{A}$?\\\\To solve this we must check if there are $\alpha_1,\alpha_2,\text{and }\alpha_3$ such that,
+    \begin{align*}
+        (1,1,1,1)&=\alpha_1(1,0,1,1)+\alpha_2(1,1,3,2)+\alpha_3(2,1,4,3)\\\\
+        \Rightarrow 1&=\alpha_1+\alpha_2+2\alpha_3\\
+        1&=0+\alpha_2+\alpha_3\\
+        1&=\alpha_1+3\alpha_2+4\alpha_3\\
+        1&=\alpha_1+2\alpha_2+3\alpha_3
+    \end{align*}
+    \begin{gather*}
+        \Rightarrow\begin{augma}[3]
+            1&1&2&1\\0&1&1&1\\1&3&4&1\\1&2&3&1
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\
+            \\
+            R_3-R_1\\
+            R_4-R_1
+        \end{array}
+        \begin{augma}[3]
+            1&1&2&1\\0&1&1&1\\0&2&2&0\\0&1&1&0
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\
+            \\
+            R_3-2R_2\\
+            R_4-R-2
+        \end{array}
+        \begin{augma}[3]
+            1&1&2&1\\0&1&1&1\\0&0&0&-2\\0&0&0&-1
+        \end{augma}\\\\
+        \therefore \bv{x}=(1,1,1,1)\notin\rowsp{A} \\ \because 0+0+0\ne-2 \text{ and } 0+0+0\ne-1
+    \end{gather*}
+    Find a basis $B_R$ for $\rowsp{A}$
+    \begin{gather*}
+        \begin{bmatrix}
+            1&0&1&1\\1&1&3&2\\2&1&4&3
+        \end{bmatrix}\begin{array}{c}
+            \longrightarrow\\R_2-R_1\\R_3-2R_1\\
+        \end{array}
+        \begin{bmatrix}
+            1&0&1&1\\0&1&2&1\\0&1&2&1
+        \end{bmatrix}\begin{array}{c}
+            \longrightarrow\\ \\ R_3-R_2
+        \end{array}
+        \begin{bmatrix}
+            1&0&1&1\\0&1&2&1\\0&0&0&0
+        \end{bmatrix}\\\\
+        \therefore B_R=\{(1,0,1,1),(0,1,2,1)\}\;\Rightarrow\;\dim(\rowsp{A})=2
+    \end{gather*}
+    Find a basis $B_C$ for $\colsp{A}$.\\\\To do this, we can simply just find the basis of the row space of the transpose of the matrix.
+    That is, the basis $B_C$ for $\colsp{A}$ is equivalent to $B_R$ for $\rowsp{A^T}$.
+    \begin{gather*}
+        A^T=\begin{bmatrix}
+            1&1&2\\0&1&1\\1&3&4\\1&2&3
+        \end{bmatrix}\begin{array}{c}
+            \longrightarrow\\ \\ R_3-R_1\\R_4-R_1\\
+        \end{array}\begin{bmatrix}
+            1&1&2\\0&1&1\\0&2&2\\0&1&1
+        \end{bmatrix}\begin{array}{c}
+            \longrightarrow\\ \\ R_3-2R_2\\R_4-R_2\\
+        \end{array}\begin{bmatrix}
+            1&1&2\\0&1&1\\0&0&0\\0&0&0
+        \end{bmatrix}\\\\
+        \Rightarrow(A^T)^T=\begin{bmatrix}
+            1&0&0&0\\1&1&0&0\\2&1&0&0
+        \end{bmatrix}\\\\
+        \therefore B_C=\{(1,1,2),(0,1,1)\}\;\Rightarrow\;\dim(\colsp{A})=2
+    \end{gather*}
+\end{example}
+\begin{theorem}[Rank-Nullity Theorem]
+    For any $\mxn{m}{n}$ matrix $A$, we say that
+    \begin{equation}
+        \operatorname{rank}(A)+\operatorname{nullity}(A)=n, \label{eq:Rank-nullity theorem}
+    \end{equation}
+    where $n$ is the number of columns in $A$.
+\end{theorem}
+Every column in a matrix can be said to be either \textit{basic}, in which case it contributes to the rank.
+Or \textit{non-basic}, in which case it contributes to the nullity.
+\begin{definition}[Inverse matrices]
+    If $A$ is an $\mxn{n}{n}$ matrix and $$AB=I_n,$$ then $$BA = I_n,$$
+    and we call $B$ the \textit{inverse} of $A$, and we say that $A$ is \textit{invertible}.
+\end{definition}
+A general method for finding the inverse an invertible matrix exists and makes use of techniques already discussed. That is, we take the \textbf{identity matrix}
+$I_n$, this is a diagonal matrix with all non-zero entries equal to one, and form an augmented matrix with our starting matrix $A$. In order to get our
+inverse, we perform \textit{Gauss-Jordan} elimination to put $A$ in RRE form, this way it looks like the identity matrix. If this process is successful,
+the matrix on the right-hand side of the augmentation bar will be equal to the inverse matrix of $A$. If this process is unsuccessful, $A$ is not invertible.
+\begin{equation}
+    \begin{gathered}
+        \begin{augma}[1]
+            A&I_n
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\
+            \text{(Gauss-Jordan elimination)}
+        \end{array}
+        \begin{augma}[1]
+            I_n&X
+        \end{augma}\\
+        \Rightarrow X = A^{-1}
+    \end{gathered} \label{eq:Finding matrix inverses}
+\end{equation}
+\begin{theorem}[Matrix invertability]
+    An $\mxn{n}{n}$ matrix is invertible iff $$\operatorname{rank}(A)=n\Longleftrightarrow\operatorname{nullity}(A)=0,$$ and $$\det(A)\ne0$$
+\end{theorem}
+\newpage
+\subsection{Determinants of Matrices}\label{sec:Determinants of matrices}
+The easiest way to calculate the determinant of an $\mxn{n}{n}$ \textit{square} matrix $A$ with $n \le 4$ is by \textbf{cofactor expansion}.
+\begin{definition}[Cofactor expansion]
+    For an $\mxn{n}{n}$ \textit{square} matrix $A$ with $n \le 4$, in order to find the determinant of the matrix we use the following method,
+    \begin{gather*}
+        A=\begin{bmatrix}
+            a_{11}&a_{12}&a_{13}&a_{14}\\a_{21}&a_{22}&a_{23}&a_{24}\\a_{31}&a_{32}&a_{33}&a_{34}\\a_{41}&a_{42}&a_{43}&a_{44}
+        \end{bmatrix}\Rightarrow\det(A)=\begin{vmatrix}
+            a_{11}&a_{12}&a_{13}&a_{14}\\a_{21}&a_{22}&a_{23}&a_{24}\\a_{31}&a_{32}&a_{33}&a_{34}\\a_{41}&a_{42}&a_{43}&a_{44}
+        \end{vmatrix}=|A|\\\\
+        \det(A)=a_{11}\begin{vmatrix}
+            a_{22}&a_{23}&a_{24}\\a_{32}&a_{33}&a_{34}\\a_{42}&a_{43}&a_{44}
+        \end{vmatrix}-a_{12}\begin{vmatrix}
+            a_{21}&a_{23}&a_{24}\\a_{31}&a_{33}&a_{34}\\a_{41}&a_{43}&a_{44}
+        \end{vmatrix}+a_{13}\begin{vmatrix}
+            a_{21}&a_{22}&a_{24}\\a_{31}&a_{32}&a_{34}\\a_{41}&a_{42}&a_{44}
+        \end{vmatrix}-a_{14}\begin{vmatrix}
+            a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\\a_{41}&a_{42}&a_{43}
+        \end{vmatrix}
+    \end{gather*}
+    For each of the smaller $3\times{3}$ matrices, finding the determinant is a relatively easy process. That is, for any $\mxn{3}{3}$ matrix
+    \begin{equation}
+        \begin{vmatrix}
+            a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}
+        \end{vmatrix}=a_{11}(a_{22}a_{33}-a_{23}a_{32})-a_{12}(a_{21}a_{33}-a_{23}a_{31})+a_{13}(a_{21}a_{32}-a_{22}a_{31}) \label{eq:Determinant of a 3x3 matrix}
+    \end{equation}
+\end{definition}
+The following are some properties of the determinant of a matrix,
+\begin{enumerate}
+    \item $|A^T|=A$
+    \item $|\alpha A|=\alpha^n|A|$
+    \item If $A$ has a row of \textit{zeroes}, then $|A|=0$
+    \item If $A$ is an upper or lower \textbf{triangular matrix}, then $\det(A)$ is the product of the entries on the diagonal of the matrix
+    \item $\det(AB)=\det(A)\cdot\det(B)$
+    \item $\det(A^n)=(\det(A))^n$
+    \item $\det(A^{-1})=\dfrac{1}{\det(A)}\;\because\;A\cdot A^{-1}=I\;\Longrightarrow\;\det(A\cdot A^{-1})=\det(I)=1$
+\end{enumerate}
+\begin{definition}[Triangular matrices]
+    If $A$ is an $\mxn{n}{n}$ matrix, it is considered to be upper triangular when,
+    \begin{equation}
+        A=\begin{bmatrix}
+            a_{11}&a_{12}&\cdots&a_{1n}\\
+            0&a_{22}&\cdots&a_{2n}\\
+            \vdots&\vdots&\ddots&\vdots\\
+            0&0&\cdots&a_{nn}
+        \end{bmatrix}. \label{Upper triangular matrix}
+    \end{equation}
+    And is considered lower triangular when,
+    \begin{equation}
+        B=\begin{bmatrix}
+            a_{11}&0&\cdots&0\\
+            a_{21}&a_{22}&\cdots&0\\
+            \vdots&\vdots&\ddots&\vdots\\
+            a_{n1}&a_{n2}&\cdots&a_{nn}
+        \end{bmatrix}. \label{Lower triangular matrix}
+    \end{equation}
+    Note that, $\det(A)=\det(B)=\displaystyle\prod_{i=1}^{n}a_{ii}$
+\end{definition}
+It is perhaps now clear how we can tackle finding the determinant of a square matrix with $n>4$. We use ERO's to reduce our matrix down to RE form.
+However, ERO's do \textit{change the determinant}, but in ways that are predictable and can be accounted for.
+\begin{enumerate}
+    \item If $A'$ is obtained from $A$ by \textit{swapping two rows} then $$\det(A')=-\det(A)$$
+    \item If $A'$ is obtained from $A$ by \textit{multiplying a row} by $\alpha$ then $$\det(A')=\alpha\det(A)$$
+    \item If $A'$ is obtained from $A$ by \textit{adding a multiple of one row to another} then $$\det(A')=\det(A)$$
+\end{enumerate}
+\begin{example}[Determinant of a matrix reduced to RE form]
+    \begin{gather*}
+        \begin{bmatrix}
+            1&2&1\\2&4&3\\3&1&0
+        \end{bmatrix}\begin{array}{c}
+            \longrightarrow\\R_2-2R_1\\R_2-3R_1
+        \end{array}\begin{bmatrix}
+            1&2&1\\0&0&1\\0&-5&-3
+        \end{bmatrix}\begin{array}{c}
+            \longrightarrow\\R_2\leftrightarrow R_3\\R_3\leftrightarrow R_2
+        \end{array}\begin{bmatrix}
+            1&2&1\\0&-5&-3\\0&0&1
+        \end{bmatrix}=A'\\\\
+        \Rightarrow\det(A')=1\cdot-5\cdot{1}=-\det(A)\\
+        \therefore\;\det(A)=5
+    \end{gather*}
+\end{example}
+\section{Linear Transformations}\label{sec:Linear transformations}
+\begin{definition}[Function]
+    Given two sets $A$ and $B$, a function $f:A\longrightarrow B$ is a rule that assigns to each element of $A$ a unique element of $B$.
+    \begin{equation}
+        \begin{aligned}
+            f:A &\longrightarrow B \\ a &\longmapsto b
+        \end{aligned}
+    \end{equation}
+    where $b=f(a)$ is the element of $B$ assigned to $a$, called the image of $a$ under $f$. The set $A$ is called the \textbf{domain} of $f$ and is
+    denoted by $\operatorname{dom}(f)$. The set $B$ is the \textbf{codomain} of $f$. The \textbf{range} of $f$, denoted by $\operatorname{range}(f)$,
+    is the set of all elements of $B$ that are the image of some element of $A$.
+\end{definition}
+\begin{definition}[Linear transformation]
+    A \textit{linear transformation} if a function $f:\R{n}\to\R{m}$ such that
+    \begin{enumerate}
+        \item $f(\bv{u}+\bv{v})=f(\bv{u})+f(\bv{v})\;\forall\;\bv{u},\bv{v}\in\R{n}$
+        \item $f(\alpha\bv{v})=\alpha f(\bv{v})\;\forall\;\bv{v}\in\R{n}\text{ and }\alpha\in\mathbb{R}$
+    \end{enumerate}
+\end{definition}
+A common question regarding linear transformation will ask you to decide whether a given function $f$ is a linear transformation or not. In the case
+that it is not, one \textit{counterexample} is sufficient proof to show that, for example $f(\bv{u}+\bv{v})\ne f(\bv{u})+f(\bv{v})$. If it is a
+linear transformation, you are required to show via a \textit{symbolic proof} that it works for an arbitrary set of vectors.
+\begin{example}[Proofs of linear transformations]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{2}{2}{(x,y)}{(x+y,x+y)}
+        \end{aligned}\\\\
+        \bv{u}=(u_1,u_2)\qquad\bv{v}=(v_1,v_2)\\
+        \bv{u}+\bv{v}=(u_1+v_1,u_2+v_2)\\\\
+        \begin{aligned}
+            f(\bv{u})&=(u_1+u_2,u_1+u_2)&                    \alpha f(\bv{v})&=\alpha(v_1+v_2,v_1+v_2)\\
+            f(\bv{v})&=(v_1+v_2,v_1+v_2)&                                    &=(\alpha v_1+\alpha v_2,\alpha v_1+\alpha v_2)\\
+            f(\bv{u}+\bv{v})&=(u_1+v_1+u_2+v_2,u_1+v_1+u_2+v_2)\\\\
+            f(\bv{u})+f(\bv{v})&=(u_1+u_2,u_1+u_2)+(v_1+v_2,v_1+v_2)&        f(\alpha\bv{v})&=f(\alpha v_1,\alpha v_2)\\
+            &=(u_1+u_2+v_1+v_2,u_1+u_2+v_1+v_2)&                                            &=(\alpha v_1+\alpha v_2,\alpha v_1+\alpha v_2)\\
+            &=f(\bv{u}+\bv{v})&                                                             &=\alpha f(\bv{v})
+        \end{aligned}\\\\
+        \therefore\;f(\bv{u}+\bv{v})=f(\bv{u})+f(\bv{v})\;\forall\;\bv{u},\bv{v}\in\R{2}\\
+        \text{and }\alpha f(\bv{v})=f(\alpha\bv{v})\;\forall\;\bv{v}\in\R{2},\;\alpha\in\mathbb{R}\\
+        \begin{aligned}
+            \text{for }\function{f}{2}{2}{(x,y)}{(x+y,x+y)}
+        \end{aligned}
+    \end{gather*}
+    So, the function $\intextfunc{f}{\R{2}}{\R{2}}{(x,y)}{(x+y,x+y)}$ is a linear transformation in $\R{2}$.\\
+    \begin{gather*}
+        \begin{aligned}
+            \function{g}{2}{2}{(x,y)}{(x^2,y^2)}
+        \end{aligned}\\\\
+        \bv{u}=(u_1,u_2)\qquad\bv{v}=(v_1,v_2)\\
+        \bv{u}+\bv{v}=(u_1+v_1,u_2+v_2)\\\\
+        \begin{aligned}
+            g(\bv{u})&=(u_1^2,u_2^2)&                    \alpha g(\bv{v})&=\alpha(v_1^2,v_2^2)\\
+            g(\bv{v})&=(v_1^2,v_2^2)&                                    &=(\alpha v_1^2,\alpha v_2^2)\\
+            g(\bv{u}+\bv{v})&=((u_1+v_1)^2,(u_2+v_2)^2)\\\\
+            g(\bv{u})+g(\bv{v})&=(u_1^2,u_2^2)+(v_1^2,v_2^2)&        g(\alpha\bv{v})&=g(\alpha v_1,\alpha v_2)\\
+            &=(u_1^2+v_1^2,u_2^2+v_2^2)&                                            &=(\alpha^2v_1^2,\alpha^2v_2^2)\\
+            &\ne g(\bv{u}+\bv{v})&                                                  &\ne\alpha g(\bv{v})
+        \end{aligned}\\\\
+        \therefore\;g(\bv{u}+\bv{v})\ne g(\bv{u})+g(\bv{v})\;\forall\;\bv{u},\bv{v}\in\R{2}\\
+        \text{and }\alpha g(\bv{v})\ne g(\alpha\bv{v})\;\forall\;\bv{v}\in\R{2},\;\alpha\in\mathbb{R}\\
+        \begin{aligned}
+            \text{for }\function{g}{2}{2}{(x,y)}{(x^2,y^2)}
+        \end{aligned}
+    \end{gather*}
+    So, the function $\intextfunc{g}{2}{2}{(x,y)}{(x^2,y^2)}$ is \textit{not} a linear transformation in $\R{2}$.\\
+    \begin{gather*}
+        \begin{aligned}
+            \function{h}{3}{3}{(x,y,z)}{(x,y+z,0)}
+        \end{aligned}\\\\
+        \bv{u}=(u_1,u_2,u_3)\qquad\bv{v}=(v_1,v_2,v_3)\\
+        \bv{u}+\bv{v}=(u_1+v_1,u_2+v_2,u_3+v_3)\\\\
+        \begin{aligned}
+            h(\bv{u})&=(u_1,u_2+u_3,0)&                    \alpha h(\bv{v})&=\alpha(v_1,v_2+v_3,0)\\
+            h(\bv{v})&=(v_1,v_2+v_3,0)&                                    &=(\alpha v_1,\alpha v_2 + \alpha v_3,0)\\
+            h(\bv{u}+\bv{v})&=(u_1+v_1,u_2+v_2+u_3+v_3,0)\\\\
+            h(\bv{u})+h(\bv{v})&=(u_1,u_2+u_3,0)+(v_1,v_2+v_3,0)&    h(\alpha\bv{v})&=h(\alpha v_1,\alpha v_2,\alpha v_3)\\
+            &=(u_1+v_1,u_2+u_3+v_2+v_3,0)&                                          &=(\alpha v_1,\alpha v_2 + \alpha v_3,0)\\
+            &= h(\bv{u}+\bv{v})&                                                    &=\alpha h(\bv{v})
+        \end{aligned}\\\\
+        \therefore\;h(\bv{u}+\bv{v})= h(\bv{u})+h(\bv{v})\;\forall\;\bv{u},\bv{v}\in\R{2}\\
+        \text{and }\alpha h(\bv{v})= h(\alpha\bv{v})\;\forall\;\bv{v}\in\R{2},\;\alpha\in\mathbb{R}\\
+        \begin{aligned}
+            \text{for }\function{h}{3}{3}{(x,y,z)}{(x,y+z,0)}
+        \end{aligned}
+    \end{gather*}
+    So, the function $\intextfunc{h}{3}{3}{(x,y,z)}{(x,y+z,0)}$ is a linear transformation in $\R{3}$.
+\end{example}
+\begin{theorem}[Zero property for linear transformations]
+    If $f:\R{n}\to\R{m}$ is a linear transformation, then
+    \begin{equation}
+        \begin{aligned}
+            f(0)&=f(0\cdot\bv{v})\\
+            &=0\cdot f(\bv{v})\\
+            &=0
+        \end{aligned} \label{eq:Zero property for linear transform}
+    \end{equation}
+\end{theorem}
+\subsection{Kernel of a Function \textit{f}}\label{sec:Kernel of a fucntion}
+\begin{definition}[Kernel of a linear transformation]
+    The kernel of a linear transformation $f:\R{n}\to\R{m}$ is the set $$\ker{(f)}=\setnot{\bv{x}\in\R{n}}{f(\bv{x})=\bv{0}}.$$
+    That is, the \textit{kernel} of $f$ is the vectors in the \textit{domain} $\R{n}$ that are mapped to $\bv{0}$.
+\end{definition}
+\begin{example}[Kernel of a linear transformation]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{2}{2}{(x,y)}{(2x-y,2y-4x)}
+        \end{aligned}\\\\
+        A=\begin{augma}[2]
+            2&-1&0\\-4&2&0
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\R_2+2R_1
+        \end{array}\begin{augma}[2]
+            2&-1&0\\0&0&0
+        \end{augma}\\\\
+        y\to\text{free, } 2x=y \Rightarrow x=\frac{y}{2}\\
+        \therefore\;S=\setnot{\left(\frac{y}{2},y\right)}{y\in\mathbb{R}}=\ker(f)\\
+        \because\;\ker(f)=\setnot{(x,y)\in\R{2}}{f(x,y)=(0,0)}
+    \end{gather*}
+\end{example}
+\begin{definition}[Kernel of $f$ as a subspace]
+    If $f:\R{n}\to\R{m}$ is a linear transformation, then the kernel of $f$ is a \textit{subspace} of $\R{n}$.
+    \begin{equation}
+        \begin{aligned}
+            f(0)&=0\quad\text{so}\quad0\in\ker(f)\\\\
+            \text{Let }\bv{u},\bv{v}&\in\ker(f)\\
+            \text{Then } f(\bv{u})&=0,\;f(\bv{v})=0\\\\
+            f(\bv{u}+\bv{v})&=f(\bv{u})+f(\bv{v})\\
+            &=\bv{0}+\bv{0}\\
+            &=\bv{0}\\\\
+            \text{So }\bv{u}+\bv{v}&\in\ker(f)
+        \end{aligned} \label{eq:Proof of kernal as subspace}
+    \end{equation}
+\end{definition}
+\subsection{Range of a Function \textit{f}}\label{sec:Range of a function}
+\begin{definition}[Range of a function \textit{f}]
+    If $f:\R{n}\to\R{m}$, then the \textit{range} of \textit{f} is the set of vectors
+    \begin{equation}
+        R_f = \setnot{f(u)}{u\in\R{n}}. \label{eq:Range of a function f}
+    \end{equation}
+    This is the set of vectors in the \textit{codomain} of \textit{f}, namely $\R{m}$.
+\end{definition}
+\begin{definition}[Range of \textit{f} as a subspace]
+    If $f:\R{n}\to\R{m}$, then the \textit{range} of \textit{f} is a subspace of $\R{m}$. In order to concretely show that $R_f\subseteq\R{m}$,
+    the range of the function must meet satisfy the conditions of a subspace. That is,
+    \begin{enumerate}
+        \item[(S1)] $\bv{0}\in{R_f}$ since $\bv{0}=f(\bv{0})$
+        \item[(S2)] Let $\bv{u},\bv{v}\in{R_f}$ then $\exists\;\;\bv{u}',\bv{v}'\;\mid\;f(\bv{u}')=\bv{u}\,,\;f(\bv{v}')=\bv{v}$. So,
+        $\bv{u}+\bv{v}=f(\bv{u}')+f(\bv{v}')=f(\bv{u}'+\bv{v}')$. Therefore, $\bv{u}+\bv{v}\in{R_f}$.
+        \item[(S3)] Let $\alpha\in\mathbb{R}$ and $\bv{v}\in{R_f}$ then $\exists\;\;\bv{v}'\;\mid\;f(\bv{v}')=\bv{v}$ for some $\bv{v}'\in\R{n}$.
+        Then $\alpha\bv{v}=\alpha f(\bv{v}')$. So, $\alpha\bv{v}\in{R_f}$.
+    \end{enumerate}
+\end{definition}
+\subsection{Linear Transformations, Bases, and Matrices}\label{sec:Linear transformations bases and matrices}
+\begin{definition}[Determining a linear transformation]
+    A linear transformation is \textit{determined} by its action on a basis of the domain. Suppose that $f:\R{2}\to\R{3}$ is a linear
+    transformation such that,
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{2}{3}{(1,0)}{(1,1,1)}\\(0,1)&\longmapsto(0,0,1)
+        \end{aligned}\\\\
+        \begin{aligned}
+            f(1,1)&=f(1,0)+f(0,1) & f(2,4)&=2f(1,0)+4f(0,1) \\ &=(1,1,2) & &=(2,2,6)
+        \end{aligned}\\\\
+        \begin{aligned}
+            f(x,y)&=xf(1,0)+yf(0,1)\\
+            &=(x,x,x)+(0,0,y)\\
+            &=(x,x,x+y)
+        \end{aligned}
+    \end{gather*}
+    So,
+    \begin{align*}
+       \function{f}{2}{3}{(x,y)}{(x,x,x+y)}
+    \end{align*}
+\end{definition}
+\begin{definition}[Range of linear transformation]
+    The \textit{range} of a linear transformation $f:\R{n}\to\R{m}$ is the \textit{span} of the images of any basis of $\R{n}$.
+\end{definition}
+\begin{example}[Range of a linear transformation \textit{f}]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{2}{2}{(x,y)}{(2x-y,2y-4x)}
+        \end{aligned}\\\\
+        f(x,y)=\begin{bmatrix}2&-1\\-4&2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=A\bv{x}\Rightarrow R_f=\colsp{A}\\\\
+        \therefore\;R_f=\Span{\{[2\;\;-4]^T,[-1\;\;2]^T\}}
+    \end{gather*}
+    We can see from this that our range can be simplified even further as one of our components is a linear combination of the other. That is,
+    $$-\frac{1}{2}\begin{bmatrix}2\\-4\end{bmatrix}=\begin{bmatrix}-1\\2\end{bmatrix}.$$\\So,$$R_f=\Span{\{[1\;\;-2]^T\}}.$$
+    This shows that the range of the linear transformation is a straight line through the origin described by $y=-2x$, this is because every
+    vector in the range can be written as a scalar multiple of the basis vector of the range. So, for some scalar $\alpha\in\mathbb{R},$
+    \begin{align*}
+        \begin{bmatrix}
+            x\\y
+        \end{bmatrix}&=\alpha\begin{bmatrix}
+            1\\-2
+        \end{bmatrix}\\&=\begin{bmatrix}
+            \alpha\\-2\alpha
+        \end{bmatrix}\\
+        \Rightarrow x=\alpha\,&,\;y=-2\alpha
+    \end{align*}
+    So, the equation of the line that spans the range of the linear transformation is
+    \begin{equation*}
+       y=-2x.
+    \end{equation*}
+\end{example}
+The \textit{range} and \textit{kernel} of a linear transformation are \textit{subspaces}, in order to accurately describe, define and interpret
+these subspaces, we must first find a \textit{basis} for each.
+\begin{definition}[Basis for kernel and range]\leavevmode
+    \newlength{\labelk}
+    \settowidth{\labelk}{\textbf{Kernel}}
+    \begin{enumerate}[
+        leftmargin=\dimexpr\labelk+18pt\relax,
+        labelwidth=\labelk,
+        align=left
+        ]
+        \item[\textbf{Range}] If $f:\R{3}\to\R{m}$ is a linear transformation, then every vector in its \textit{range} is a linear combination of
+        $$\{f(1,0,0),f(0,1,0),f(0,0,1)\}.$$ These form a \textit{spanning set} for the range.
+        \item[\textbf{Kernel}] In order to find a basis for the \textit{kernel}, we must solve $f(\bv{v})=\bv{0}.$
+    \end{enumerate}
+\end{definition}
+\begin{example}[Finding a basis for the kernel and range, or image, of a linear transformation]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{3}{2}{(x,y,z)}{(x+y,y+z)}
+        \end{aligned}\\\\
+        \begin{aligned}
+            \ker(f)&:
+            \left.\begin{array}{c}
+                x+y=0\\y+z=0
+            \end{array}\right\}=\begin{augma}[3]
+                1&1&0&0\\0&1&1&0
+            \end{augma}&\because\;z\to\text{free}\Rightarrow y&=-z
+            \\&&x&=-y=z
+            \\&&S_k&=\setnot{(z,-z,z)}{z\in\mathbb{R}}
+            \\&&&=\setnot{z(1,-1,1)}{z\in\mathbb{R}}
+            \\&&\therefore\;B_k&=\{(1,-1,1)\}\\&&\Rightarrow\dim(\ker(f))&=1\\\\
+            \operatorname{im}(f)&:\left.\begin{array}{c}f(1,0,0)=(1,0)\\f(0,1,0)=(1,1)\\f(0,0,1)=(0,1)\end{array}\right\}
+            &\Longrightarrow B_{\operatorname{im}(f)}&=\{(1,0),(1,1),(0,1)\}\\
+            &&\because\;(1,1)&=(1,0)+(0,1)\\
+            &&\Longrightarrow B_{\operatorname{im}(f)}&=\{(1,0),(0,1)\}\\
+            &&\therefore\;\dim(\operatorname{im}(f))&=2
+        \end{aligned}
+    \end{gather*}
+\end{example}
+Now, in order to describe a linear transformation using matrices, we can use the following definition,
+\begin{definition}[Linear transformation as matrix multiplication]
+    Let $A$ be an arbitrary $\mxn{m}{n}$ matrix and define $f:\R{n}\to\R{m}$ by $$f(\bv{v})=A\bv{v}$$ where $\bv{v}$ is
+    an $\mxn{n}{1}$ \textit{column vector}. Then $f$ is a linear transformation such that,
+    \begin{gather}
+        \begin{aligned}
+            A\bv{v}&=f(\bv{v})\\\\
+            \Rightarrow\;\begin{bmatrix}
+                a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}
+                \\\vdots&\vdots&\ddots&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}
+            \end{bmatrix}\begin{bmatrix}
+                v_1\\v_2\\\vdots\\v_n
+            \end{bmatrix}&=\begin{bmatrix}
+                f(v_1)\\f(v_2)\\\vdots\\f(v_n)
+            \end{bmatrix}
+        \end{aligned}\\
+        \intertext{So,}
+        f(\bv{v})=\begin{bmatrix}
+            f(v_1)\\f(v_2)\\\vdots\\f(v_n)
+        \end{bmatrix} \Longrightarrow A=\begin{bmatrix}
+            f(\bv{e}_1)&f(\bv{e}_2)&\cdots&f(\bv{e}_n)
+        \end{bmatrix}
+    \end{gather}
+\end{definition}
+\begin{example}[Linear transformation as matrix multiplication]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{3}{2}{(x,y,z)}{(x+y,y+z)}\\\\
+            \because\;f(\bv{v}) &\Longrightarrow A=\begin{bmatrix}
+                f(\bv{e}_1)&f(\bv{e}_2)&f(\bv{e}_3)
+            \end{bmatrix}
+        \end{aligned}
+        \intertext{So,}
+        A=\begin{bmatrix}
+                1&1&0\\0&1&1
+            \end{bmatrix}
+        \intertext{Check,}
+        \begin{aligned}
+            A\bv{v}&=\begin{bmatrix}
+                1&1&0\\0&1&1
+            \end{bmatrix}\begin{bmatrix}
+                x\\y\\z
+            \end{bmatrix}\\&=\begin{bmatrix}
+                \*{1}{x}+\*{1}{y}+\*{0}{z}\\\*{0}{x}+\*{1}{y}+\*{1}{z}
+            \end{bmatrix}\\&=\begin{bmatrix}
+                x+y\\y+z
+            \end{bmatrix}\\&=f(\bv{v})
+        \end{aligned}
+    \end{gather*}
+\end{example}
+In order to represent a linear transformation as a matrix, we need to specify a \textit{basis} for the domain and codomain. That is, for
+some linear transformation $f:\R{n}\to\R{m}$, we need to specify a basis $B=\{v_1,v_2,\cdots,v_n\}$ for $\R{n}$ and $C=\{w_1,w_2,\cdots,w_m\}$ for
+$\R{m}$. The matrix denoted by $[f]_{CB}$ is an $\mxn{m}{n}$ matrix whose $i$-th column is the $C$-\textit{coordinate vector} of $f(v_i)$.
+\begin{example}[Finding the matrix of a linear transformation]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{2}{2}{(x,y)}{(x+y,x-y)}
+        \end{aligned}\\
+        \text{Let } B=\{(1,1),(2,1)\} \text{ and } C=\{(1,1),(1,0)\}\\\\
+        \begin{aligned}
+            f(B_1)=(2,0)&=\alpha_1(C_1)+\beta_1(C_2)\\
+            &=\*{0}{(1,1)}+\*{2}{(1,0)}\\
+            &=(2,0)\\\\
+            f(B_2)=(3,1)&=\alpha_2(C_1)+\beta_2(C_2)\\
+            &=\*{1}{(1,1)}+\*{2}{(1,0)}\\
+            &=(3,1)
+        \end{aligned}\\\\
+        \Rightarrow\;[f]_{CB}=\begin{bmatrix}
+            \alpha_1&\alpha_2\\\beta_1&\beta_2
+        \end{bmatrix}=\begin{bmatrix}
+            0&1\\1&2
+        \end{bmatrix}
+    \end{gather*}
+\end{example}
+\begin{definition}[Matrix of a linear tranformation]
+    The matrix of a linear transformation $f$, with respect to the basis $B$ of the domain and the basis $C$ of the codomain, is the matrix whose
+    $j$-th column contains the coordinates in the basis $C$ of the image under $f$ of the $j$-th basis vector of $B$.
+    \begin{enumerate}
+        \item[] If we want to emphasise the choice of bases we write $A=A_{CB}$
+        \item[] When both $B$ and $C$ are the standard bases then we refer to the matrix $A$ as the \textit{standard matrix} of $f$.
+    \end{enumerate}
+\end{definition}
+So, if $[f]_{CB}$ is the matrix of the linear transformation $f$, then
+\begin{equation}
+    [f]_{CB}(\bv{v})_B=f(\bv{v})_C. \label{eq:Change of basis for output of a linear transformation}
+\end{equation}
+That is, if we multiply a $B$-\textit{coordinate vector} by the matrix of the linear transformation $[f]_{CB}$,
+we get a $C$-\textit{coordinate vector} as the \textit{output}.
+\begin{example}[Find the matrix of $g$ w.r.t bases $C,\,D$]
+    \begin{gather*}
+        \begin{aligned}
+            \function{g}{2}{2}{(x,y)}{(x+2y,2x+y)}
+        \end{aligned}\\\\
+         C=\{(1,1),(1,0)\}\text{ and }D=\{(1,0),(0,1)\}\\\\
+        \begin{aligned}
+            g(C_1)=g(1,1)&=(3,3)=\*{3}{(1,0)}+\*{3}{(0,1)}\\
+            g(C_2)=g(1,0)&=(1,2)=\*{1}{(1,0)}+\*{2}{(0,1)}
+        \end{aligned}\\\\
+        [g]_{DC}=\begin{bmatrix}
+            3&1\\3&2
+        \end{bmatrix}
+    \end{gather*}
+\end{example}
+If $A=[f]_{SS}$, where $S$ is the standard basis $\{\bv{e}_1,\bv{e}_2,\cdots,\bv{e}_n\}$. Then the range of a linear transformation $f$
+can be found to be $\colsp{A}$, and the kernel of a linear transformation $f$ is the $\nullsp{A}$.
+\begin{definition}[Dimension of the domain and codomain of a linear transformation]\leavevmode
+    \begin{enumerate}
+        \item The number of \textit{rows} of $A$ is the dimension of the \textit{codomain} of $f$
+        \item The number of \textit{columns} of $A$ is the dimension of the \textit{domain} of $f$
+    \end{enumerate}
+\end{definition}
+\begin{theorem}[Rank-nullity theorem continued]
+    If $f:\R{n}\to\R{m}$ is a linear transformation, then
+    \begin{equation}
+        \dim{(\operatorname{range}(f))}+\dim{(\ker{(f)})}=n
+    \end{equation}
+\end{theorem}
+\begin{definition}[Composition of functions]
+    If $f:\R{\ell}\to\R{m}$ and $g:\R{m}\to\R{n}$ then \begin{gather}
+        \begin{aligned}
+            \function{\comp{g}{f}}{\ell}{n}{f(\bv{v})}{g(f(\bv{v}))}
+        \end{aligned}
+    \end{gather}
+\end{definition}
+\begin{example}[Matrix of composition]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{2}{2}{(x,y)}{(x+y,x-y)}
+        \end{aligned}\qquad
+        \begin{aligned}
+            \function{g}{2}{2}{(x,y)}{(x+2y,2x+y)}
+        \end{aligned}\\\\
+        \begin{aligned}
+            \Rightarrow\function{\comp{g}{f}}{2}{2}{(x,y)}{(3x-y,3x+y)}
+        \end{aligned}
+        \intertext{for bases,}
+        \begin{aligned}
+            B&=\{(1,1),(2,1)\}\\C&=\{(1,1),(1,0)\}\\D&=\{(1,0),(0,1)\}
+        \end{aligned}
+        \intertext{we found,}
+        [f]_{CB}=\begin{bmatrix}
+            0&1\\1&2
+            \end{bmatrix}\text{ and }[g]_{DC}=\begin{bmatrix}
+            3&1\\3&2
+        \end{bmatrix}
+        \intertext{so,}
+        [\comp{g}{f}]_{DB}=[g]_{DC}[f]_{CB}=\begin{bmatrix}
+            2&5\\4&7
+        \end{bmatrix}
+    \end{gather*}
+    That is, the matrix of a composition of two linear transformations is the product of the matrices. We can prove that this is
+    the case by following the same steps as normal for any matrix of a linear transformation.
+    \begin{align*}
+        (\comp{g}{f})(B_1)=(\comp{g}{f})(1,1)&=(2,4)=2(1,0)+4(0,1)\\
+        (\comp{g}{f})(B_2)=(\comp{g}{f})(2,1)&=(5,7)=5(1,0)+7(0,1)\\\\
+        [\comp{g}{f}]_{DB}&=\begin{bmatrix}
+            2&5\\4&7
+        \end{bmatrix}
+    \end{align*}
+\end{example}
+Note that, for a matrix of a composition of two linear transformations, the same process outlined in Eq \eqref{eq:Change of basis for output of a linear transformation}
+can be applied and gives the following output,
+\begin{gather}
+    \begin{aligned}
+        [\comp{g}{f}]_{DB}(\bv{v})_B&=[g]_{DC}[f]_{CB}(\bv{v})_B\\
+        &=[g]_{DC}\big[f(\bv{v})\big]_C\\
+        &=\big[g(f(\bv{v}))\big]_D
+    \end{aligned}
+\end{gather}
+\section{Diagonalisation, Eigenvalues and Eigenvectors}\label{sec:Diagonalisation eigenvalues and eigenvectors}
+\subsection{Change of Basis}\label{sec:Change of basis}
+A change of coordinates from one basis to another can be achieved by multiplication of the given coordinate vector by so-called
+\textit{change of coordinates} matrix. There are many choices of basis for $\R{n}$ and sometimes one basis is \textit{more convenient}
+than another. Like in complex numbers for example, where we have $$z=a+bi=r\exp(i\theta).$$ In this case, one side represents the complex
+number in a cartesian coordinate system, with coordinates $(a,b)$, while the other represents it in polar coordinates, written as $(r,\theta)$.
+\begin{gather*}
+    \intertext{Consider two bases for $\R{n}$:}
+    \begin{aligned}
+        B&=\{\bv{u}_1,\bv{u}_2,\cdots,\bv{u}_n\}\\
+        C&=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\}
+    \end{aligned}
+    \intertext{Given $\bv{w}\in\R{n}$ we have}
+    \begin{aligned}
+        \bv{w}&=\alpha_1\bv{u}_1+\alpha_2\bv{u}_2+\cdots+\alpha_n\bv{u}_n\\
+        \bv{w}&=\beta_1\bv{v}_1+\beta_2\bv{v}_2+\cdots+\beta_n\bv{v}_n
+    \end{aligned}
+\end{gather*}
+If you are given $\alpha_1,\alpha_2,\cdots,\alpha_n$, then what are $\beta_1,\beta_2,\cdots,\beta_n$?
+Essentially, we want to find a transition matrix $A$ such that,
+\begin{equation}
+    \begin{aligned}
+        [\bv{w}]_C&=A[\bv{w}]_B\\ \Rightarrow [\bv{w}]_B&=A^{-1}[\bv{w}]_C
+    \end{aligned} \label{eq:Transition matrix for change of basis}
+\end{equation}
+It is obvious that this is a similar process to Eq \eqref{eq:Change of basis for output of a linear transformation}. So, if we have
+$I:\R{n}\to\R{n}$ such that $I\bv{w}=\bv{w}$ is a linear transformation. Then, we have the following
+\begin{equation}
+    \begin{aligned}
+        [\bv{w}]_C&=[I]_{CB}[\bv{w}]_B\\
+        &=P_{CB}[\bv{w}]_B.
+    \end{aligned} \label{eq:Expression for change of basis matrix}
+\end{equation}
+This says that $[I]_{CB}$ takes a $B$-coordinate vector and produces a $C$-coordinate vector; $P_{CB}$ is a more standard notation for the
+\textit{change of basis matrix}. From this it follows that,
+\begin{equation}
+    P_{CB}^{-1}[\bv{w}]_C=[\bv{w}]_B. \label{eq:Inverse change of basis matrix}
+\end{equation}
+\begin{example}[Finding the change of basis matrix]
+    \begin{gather*}
+        \begin{aligned}
+            B&=\{(1,1),(1,-1)\} \\ C&=\{(2,1),(1,0)\}
+        \end{aligned}
+        \intertext{So,}
+        \begin{aligned}
+            B_1=\alpha_1C_1+\alpha_2C_2\Rightarrow(1,1)&=\*{1}{(2,1)}+\*{(-1)}{(1,0)}\\
+            B_2=\beta_1C_1+\beta_2C_2\Rightarrow(1,-1)&=\*{(-1)}{(2,1)}+\*{3}{(1,0)}\\\\
+            P_{CB}&=\begin{bmatrix}
+                \alpha_1&\beta_1\\\alpha_2&\beta_2
+            \end{bmatrix}=\begin{bmatrix}
+                1&-1\\-1&3
+            \end{bmatrix}
+        \end{aligned}
+    \end{gather*}
+\end{example}
+Note that, $P_{BC}$ is a matrix that converts back to the basis $B$ and has the following property,
+\begin{equation}
+    P_{CB}=P_{BC}^{-1}\;\iff\;\*{P_{CB}}{P_{BC}}=I. \label{eq:Identity matrix from change of basis matrices}
+\end{equation}
+By knowing the standard matrix $[f]_{SS}$ of a linear transformation, we can use the properties of matrices to find $[f]_{CB}$. If we know a
+change of basis matrix for a non-standard basis $C$ from the standard basis $S$, as well as a change of basis matrix to the standard basis from
+a non-standard basis $B$,
+\begin{equation}
+    [f]_{CB}=P_{CS}[f]_{SS}P_{SB}. \label{eq:Non-standard matrix from standard matrix of a linear transformation}
+\end{equation}
+We can also show that, for a given input in basis $B$, we get an output of the linear transformation in basis $C$,
+\begin{equation}
+    \begin{aligned}
+        \big(P_{CS}[f]_{SS}P_{SB}\big)[\bv{w}]_B&=\big(P_{CS}[f]_{SS}\big)[\bv{w}]_S\\&=\big(P_{CS}[f(\bv{w})]_S\big)\\&=[f(\bv{w})]_C
+    \end{aligned} \label{eq:Another change of basis for output of a linear transformation}
+\end{equation}
+\begin{example}[Change of basis for a linear transformation]
+    \begin{gather*}
+        \begin{aligned}
+            \function{f}{2}{2}{(x,y)}{(y-3x,2x-2y)}
+        \end{aligned}\\\\
+        \begin{aligned}
+            S&=\{\bv{e}_1,\bv{e}_2\}=\{(1,0),(0,1)\}\,,&               B&=\{(-1,1),(1,2)\}\\
+            f(\bv{e}_1)&=(-3,2)=\*{(-3)}{(1,0)}+\*{2}{(0,1)}\,,&       f(B_1)&=(4,-4)=\*{(-4)}{(-1,1)}+\*{0}{(1,2)}\\
+            f(\bv{e}_2)&=(1,-2)=\*{1}{(1,0)}+\*{(-2)}{(0,1)}\,,&       f(B_2)&=(-1,-2)=\*{0}{(-1,1)}+\*{(-1)}{(1,2)}
+        \end{aligned}
+        \intertext{so,}
+        [f]_{SS}=\begin{bmatrix}
+            -3&2\\1&-2
+        \end{bmatrix}\,,\quad[f]_{BB}=\begin{bmatrix}
+            -4&0\\0&-1
+        \end{bmatrix}
+    \end{gather*}
+\end{example}
+In this example, the basis $B=\{(-1,1),(1,2)\}$ was particularly good because applying the linear transformation
+$\intextfunc{f}{2}{2}{(x,y)}{(y-3x,2x-2y)}$ to the vectors in the basis just scaled them.
+\subsection{Eigenvalues and Eiegenvectors}\label{sec:Eigenvalues and eigenvectors}
+If $A$ is an $\mxn{n}{n}$ matrix, then a \textit{non-zero vector} $\bv{v}\in\R{n}$ is called an \textbf{eigenvector} of $A$ with \textbf{eigenvalue}
+$\lambda\in\mathbb{R}$ if
+\begin{equation}
+    A\bv{v}=\lambda\bv{v}. \label{eq:Eigenvector and eigenvalue condition}
+\end{equation}
+\begin{definition}[Eigenvectors and eigenvalues]
+        Let $A$ be a square matrix. An \textit{eigenvector} of $A$ is a vector $\bv{v}\ne0$ such that $A\bv{v}=\lambda\bv{v}$ for some scalar $\lambda$.
+        An \textit{eigenvalue} of $A$ is a scalar $\lambda$ such that $A\bv{v}=\lambda\bv{v}$ for some vector $\bv{v}\ne0$.
+\end{definition}
+\begin{example}[Finding eigenvalues]
+    \begin{gather*}
+        \intertext{Solve,}
+        \begin{aligned}
+            A\bv{v}=\begin{bmatrix}
+                1&2\\2&1
+            \end{bmatrix}\begin{bmatrix}
+                x\\y
+            \end{bmatrix}=2\begin{bmatrix}
+                x\\y
+            \end{bmatrix}&\Rightarrow\left\{\begin{array}{c}
+                x+2y=2x\\2x+y=2y
+            \end{array}\right.\\\\
+            &\Rightarrow\left\{\begin{array}{c}
+                -x+2y=0\\2x-y=0
+            \end{array}\right.
+        \end{aligned}\\\\
+        \begin{augma}[2]
+            -1&2&0\\2&-1&0
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\
+            R_2+2R_1
+        \end{array}\begin{augma}[2]
+            -1&2&0\\0&3&0
+        \end{augma}
+    \end{gather*}
+    By back substitution we can see that the output vector is a zero vector. Therefore, 2 is not an eigenvalue of $A$
+    because, as stated in Eq \eqref{eq:Eigenvector and eigenvalue condition}, $\bv{v}\ne0$.
+\end{example}
+In order to find all the possible values of $\lambda$ that satisfy this condition we use the following identity,
+\begin{equation}
+    (A-\lambda I)\bv{v}=A_\lambda\bv{v}=\bv{0}. \label{eq:Eigenvector and eigenvalue condition continued}
+\end{equation}
+This is a homogenous system of linear equations for the components of $\bv{v}$, with augmented matrix $\begin{augma}[1]A_\lambda&0\end{augma}$.
+If the matrix $A_\lambda$ was invertible, the solution to this system would just be $\bv{v}=\bv{0}$ but by definition this solution is not allowed,
+thus we require that this matrix be \textit{not invertible.} So, by Theorem 3, we have
+\begin{equation}
+    \varphi_A(\lambda)=\det(A_\lambda)=0. \label{eq:Characteristic equation of the matrix}
+\end{equation}
+This is the \textit{characteristic equation} of the matrix $A$. The output of this equation is a polynomial of degree $n$ in the unknown $\lambda$,
+this is the \textit{characteristic polynomial} of $A$. The solutions to this polynomial are all the possible values of $\lambda$ that satisfy Eq
+\eqref{eq:Eigenvector and eigenvalue condition}.
+\begin{example}[Using the characteristic equation to find eigenvalues]
+    \begin{gather*}
+        A=\begin{bmatrix}1&2\\2&1\end{bmatrix}\,,\quad I=\begin{bmatrix}1&0\\0&1\end{bmatrix}\;
+        \Longrightarrow\;A_\lambda=\begin{bmatrix}1-\lambda&2\\2&1-\lambda\end{bmatrix}\\\\
+        \begin{aligned}
+            \varphi_A(\lambda)&=(1-\lambda)^2-4&      \Longrightarrow\;\lambda&=\frac{2\pm\sqrt{16}}{2}\\
+            &=\lambda^2-2\lambda-3&                 \therefore\;\lambda&=1\pm2
+        \end{aligned}\\
+        \therefore\;\varphi_A(\lambda)=0\text{ only when }\lambda\in\{-1,3\}
+    \end{gather*}
+\end{example}
+For any number $\lambda\in\mathbb{R}$, the solutions to Eq \eqref{eq:Eigenvector and eigenvalue condition} form a subspace. This is the
+\textbf{eigenspace} of $\lambda$ and is denoted by $E_\lambda$.
+\begin{definition}[Eigenspace]
+    Let $\lambda$ be an eigenvalue for $A$. Then the \textit{eigenspace} corresponding to the eigenvalue $\lambda$ is the set
+    \begin{equation}
+        E_\lambda=\setnot{\bv{v}}{A\bv{v}=\lambda\bv{v}}, \label{eq:Eigenspace for some eigenvalue}
+    \end{equation}
+    that is, the set of eigenvectors corresponding to $\lambda$ together with the zero vector. Meaning that the \textit{eigenspace} $E_\lambda$
+    satisfies the three previously outlined conditions for a subspace, listed at the beginning of \S~\ref{sec:Subspaces}.
+\end{definition}
+A standard question regarding eigenvalues, eigenvectors, and eigenspaces will usually consist of the following:\\\\
+Given a matrix $A$, determine its \textit{eigenvalues} and find a basis for each of its \textit{eigenspaces}.
+\begin{enumerate}[label=$\rightarrow$]
+    \item Calculate $\varphi_A(\lambda)=\det(A-\lambda I)$
+    \item Find \textit{eigenvalues}
+    \begin{enumerate}[label=$\circ$]
+        \item Find the zeros $\lambda_1,\lambda_2,\cdots,\lambda_k\;(k \le n)$ of $\varphi_A(\lambda)$
+    \end{enumerate}
+    \item Find \textit{eigenspaces}
+    \begin{enumerate}[label=$\circ$]
+        \item Solve $A_{\lambda_1}\bv{v}=0$ and find basis for $E_{\lambda_1}$
+        \item Solve $A_{\lambda_2}\bv{v}=0$ and find basis for $E_{\lambda_2}$
+        \item $\cdots$
+        \item Solve $A_{\lambda_n}\bv{v}=0$ and find basis for $E_{\lambda_n}$
+    \end{enumerate}
+\end{enumerate}
+\begin{example}[Exam style question regarding eigenvalues and eigenspaces]~\\\\
+    The matrix $$A=\begin{bmatrix}1&3\\4&2\end{bmatrix}$$ has characteristic polynomial $\varphi_A(\lambda)=\lambda^2-3\lambda-10$. Find a basis
+    for each of its eigenspaces.
+    \begin{gather*}
+        \left.\begin{aligned}
+            \varphi_A(\lambda)&=\lambda^2-3\lambda-10\\&=(\lambda+2)(\lambda-5)
+        \end{aligned}\right\}\;
+        \Rightarrow\;\lambda\in\{-2,5\}\;\iff\;\lambda_1=-2\,,\;\lambda_2=5
+        \intertext{for $\lambda_1=-2$}
+        \begin{aligned}
+            \begin{bmatrix}
+                1&3\\4&2
+            \end{bmatrix}\begin{bmatrix}
+                x\\y
+            \end{bmatrix}=-2\begin{bmatrix}
+                x\\y
+            \end{bmatrix}&\Rightarrow\begin{array}{c}
+                x+3y=-2x\\4x+2y=-2y
+            \end{array}\\
+            &\Rightarrow\begin{array}{c}
+                3x+3y=0\\4x+4y=0
+            \end{array}
+        \end{aligned}\\\\
+        \begin{augma}[2]
+            3&3&0\\4&4&0
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\
+            \frac{1}{4}R_2-\frac{1}{3}R_1
+        \end{array}\begin{augma}[2]
+            3&3&0\\0&0&0
+        \end{augma}\;\Rightarrow\;x=y\;\because\;y\text{ is free}
+        \intertext{so,}
+        E_{-2}=\setnot{(y,y)}{y\in\mathbb{R}}
+        \intertext{for $\lambda_2=5$}
+        \begin{aligned}
+            \begin{bmatrix}
+                1&3\\4&2
+            \end{bmatrix}\begin{bmatrix}
+                x\\y
+            \end{bmatrix}=5\begin{bmatrix}
+                x\\y
+            \end{bmatrix}&\Rightarrow\begin{array}{c}
+                x+3y=5x\\4x+2y=5y
+            \end{array}\\
+            &\Rightarrow\begin{array}{c}
+                -4x+3y=0\\4x-3y=0
+            \end{array}
+        \end{aligned}\\\\
+        \begin{augma}[2]
+            -4&3&0\\4&3&0
+        \end{augma}\begin{array}{c}
+            \longrightarrow\\
+            R_2+R_1
+        \end{array}\begin{augma}[2]
+            -4&3&0\\0&0&0
+        \end{augma}\;\Rightarrow\;x=-\frac{3}{4}y\;\because\;y\text{ is free}
+        \intertext{so,}
+        E_{5}=\setnot{\left(-\frac{3}{4}y,y\right)}{y\in\mathbb{R}}
+    \end{gather*}
+\end{example}
+\begin{definition}[Properties of eigenvalues]~\\\\
+    For an $\mxn{n}{n}$ square matrix $A$ with eigenvalues $\lambda_1,\cdots,\lambda_n$, denoted as $\Lambda(A)=\{\lambda_1,\cdots,\lambda_n\},$
+    \begin{enumerate}
+        \item The \textit{sum of the eigenvalues} equals the \textit{trace} of $A$,
+        \begin{equation}
+            \begin{aligned}
+                \lambda_1+\cdots+\lambda_n&=A_{11}+\cdots+A_{nn}\\\sum_{i=1}^{n}\lambda_i&=\sum_{i=1}^{n}A_{ii}
+            \end{aligned} \label{eq:Sum of eigenvalues}
+        \end{equation}
+        \item The \textit{product of the eigenvalues} equals the \textit{determinant} of $A$,
+        \begin{equation}
+            \begin{aligned}
+                \lambda_1\cdots\lambda_n&=\det(A)\\\prod_{i=1}^{n}\lambda_i&=\det(A)
+            \end{aligned} \label{eq:Product of eigenvalues}
+        \end{equation}
+        \item $A$ is \textit{invertible} if and only if zero is not an eigenvalue of $A$, i.e
+        \begin{equation}
+            \exists\;\;A^{-1}\iff\;0\notin\Lambda(A) \label{eq:Invertability condition for eigenvalues}
+        \end{equation}
+        \item If $A^{-1}$ exists, it has eigenvalues equal to $\lambda_1^{-1},\cdots,\lambda_n^{-1}$, i.e
+        \begin{equation}
+            \Lambda(A^{-1})=\left\{\frac{1}{\lambda_1},\cdots,\frac{1}{\lambda_n}\right\} \label{Inverse property for eigenvalues}
+        \end{equation}
+        \item Eigenvalues of the transpose of $A$ are equal to the eigenvalues of $A$, i.e
+        \begin{equation}
+            \Lambda(A^T)=\Lambda(A) \label{Transpose equivalence property for eigenvalues}
+        \end{equation}
+        \item Eigenvalues of $kA$ are equal to each eigenvalue of $A$ multiplied by $k$ for $k\in\mathbb{R}$, i.e
+        \begin{equation}
+            \Lambda(kA)=\{k\lambda_1,\cdots,k\lambda_n\}\,,\;k\in\mathbb{R} \label{eq:Constant multiple propert for eigenvalues}
+        \end{equation}
+        \item Eigenvalues of $A^k$ are equal to each eigenvalue of $A$ raised to the power $k$ for $k\in\mathbb{Z}$, i.e
+        \begin{equation}
+            \Lambda(A^k)=\{\lambda_1^k,\cdots,\lambda_n^k\}\,,\;k\in\mathbb{Z} \label{eq:Power rule for eigenvalues}
+        \end{equation}
+    \end{enumerate}
+\end{definition}
+\begin{theorem}[Cayley-Hamilton Theorem] A $\mxn{n}{n}$ square matrix $A$ satisfies its own \textit{characteristic equation}, that is,
+    if the characteristic equation is $$\varphi_A(\lambda)=\lambda^n+c_{n-1}\lambda^{n-1}+\cdots+c_1\lambda^0+c_0=0.$$ Then substituting
+    the matrix $A$ in place of the scalar variable $\lambda$ gives
+    \begin{equation}
+        \varphi_A(A)=A^n+c_{n-1}A^{n-1}+\cdots+c_1A^0+c_0=0. \label{eq:Cayley-Hamilton Theorem}
+    \end{equation}
+\end{theorem}
+\begin{definition}[Multiplicity of an eigenvalue]
+    Let $\lambda_i$ be an eigenvalue of the matrix $A$. The \textit{geometric} multiplicity of $\lambda_i$ is $\dim(E_{\lambda_i})$, while the
+    \textit{algebraic} multiplicity of $\lambda_i$ is the number of factors $(\lambda_i-\lambda)$ in the factorisation of $\varphi_A(\lambda)$.\\\\
+    Meaning, the algebraic multiplicity of a particular eigenvalue $\lambda_i$ is $n$ if $\varphi_A(\lambda)=\cdots(\lambda_i-\lambda)^n\cdots$, that is
+    \begin{equation}
+        \operatorname{am}(\lambda_i)=n\text{ for }\varphi_A(\lambda)=\cdots(\lambda_i-\lambda)^n\cdots. \label{eq:Algebraic multiplicity of an eigenvalue}
+    \end{equation}
+    And the geometric multiplicity of a particular eigenvalue $\lambda_i$ is the number of free variables found when solving
+    $A_{\lambda_i}\bv{v}=\bv{0}$, that is
+    \begin{equation}
+        \operatorname{gm}(\lambda_i)=\dim(\nullsp{A_{\lambda_i}-\lambda I}). \label{eq:Geometric multiplicity of an eigenvalue}
+    \end{equation}
+    So, it can be shown that for any eigenvalue$$1\le\operatorname{gm}(\lambda_i)\le\operatorname{am}(\lambda_i).$$
+\end{definition}
+\subsection{Diagonalisation}\label{sec:Diagonalisation}
+Let $A$ be an $\mxn{n}{n}$ matrix and suppose there exists a basis $B$ of $\R{n}$ only consisting of eigenvectors of $A$, then there exists
+a diagonal matrix $\Lambda$ and an invertible matrix $P$ such that
+\begin{equation}
+    \Lambda=P^{-1}AP\;\iff\;A=P\Lambda P^{-1}. \label{eq:Eigendecomposition of a matrix}
+\end{equation}
+Where $\Lambda$ is a diagonal matrix consisting of entries corresponding to the eigenvalues $\Lambda(A)$,
+\begin{equation}
+    \Lambda=\begin{bmatrix}
+        \lambda_1&0&\cdots&0\\
+        0&\lambda_2&\cdots&0\\
+        \vdots&\vdots&\ddots&\vdots\\
+        0&0&\cdots&\lambda_n
+    \end{bmatrix}. \label{eq:Diagonal matrix of eigenvalues}
+\end{equation}
+So, from Eq \eqref{eq:Product of eigenvalues}, we can see that
+\begin{equation}
+    \det(\Lambda)=\det(A). \label{eq:Determinant of a diagonal matrix of eigenvalues}
+\end{equation}
+A linear transformation $f:\R{n}\to\R{n}$ is \textit{diagonisable} if there is a basis $B$ for $\R{n}$ such that $[f]_{BB}$ is a
+\textit{diagonal matrix}. A matrix $A$ is called \textit{diagonisable} if the corresponding linear transformation is diagonisable. This happens
+exactly if we can find a basis for $\R{n}$ consisting of eigenvectors for $A$.
+\begin{definition}[Diagonalisability of a matrix]
+    A matrix $A$ is diagonalisable if and only if,
+    \begin{enumerate}
+        \item It has \textit{real} eigenvalues, i.e
+        \begin{equation}
+            \Lambda(A)\in\mathbb{R}\,,\;\Lambda(A)\notin\mathbb{C} \label{eq:First condition for diagonalisability}
+        \end{equation}
+        \item Every eigenvalue has the \textit{maximum possible} geometric multiplicity, i.e
+        \begin{equation}
+            \operatorname{gm}(\lambda_i)=\operatorname{am}(\lambda_i) \label{eq:Second condition for diagonalisability}
+        \end{equation}
+    \end{enumerate}
+\end{definition}
+There exists one special case for which a matrix $A$ is diagonalisable. That is, if the matrix has $n$ \textit{distinct} eigenvalues,
+then it is diagonalisable.
+\begin{definition}[Diagonalisation of a matrix]\leavevmode
+    \begin{enumerate}
+        \item Find the eigenvalues $\Lambda(A)$ and their multiplicities, if there exists some $\lambda_i$\\with
+        $\operatorname{gm}(\lambda_i)<\operatorname{am}(\lambda_i)$, then $A$ is \textit{not diagonalisable}.
+        \item Find a \textit{basis} for each eigenspace $E_{\lambda_i}$
+        \item Put the \textit{basis vectors} into the \textit{columns} of the square matrix $P$
+    \end{enumerate}
+    Then $\Lambda=P^{-1}AP$, where $\Lambda$ is a diagonal matrix of eigenvalues. However, in order for $P$ to be invertible, there must exist
+    $n$ linearly independent eigenvectors. If this is not the case, $A$ is not diagonalisable.
+\end{definition}
+\begin{definition}[Symmetric matrices]
+    A matrix is \textit{symmetric} if $A=A^T$. If $A$ is a symmetric matrix,
+    \begin{enumerate}
+        \item Each eigenvalue of $A$ is \textit{real}, that is $\Lambda(A)\in\mathbb{R}$
+        \item Each eigenvalue has geometric multiplicity equal to algebraic multiplicity, that is\\
+        $\operatorname{gm}(\lambda_i)=\operatorname{am}(\lambda_i)$
+        \item Eigenvectors from distinct eigenspaces are \textit{orthogonal}
+    \end{enumerate}
+    So, symmetric matrices are \textit{diagonalisable}.
+\end{definition}
+\begin{example}[Diagonalisation of a matrix]
+    \begin{gather*}
+        A=\begin{bmatrix}
+            -2&2&-3\\2&1&-6\\-1&-2&0
+        \end{bmatrix}\;\Rightarrow\;P=\begin{bmatrix}
+            -1&-2&3\\-2&1&0\\1&0&1
+            \end{bmatrix}\,,\;P^{-1}=\begin{bmatrix}
+                -\frac{1}{5}&-\frac{2}{5}&\frac{3}{5}\\
+                -\frac{2}{5}&\frac{1}{5}&\frac{6}{5}\\
+                \frac{1}{5}&\frac{2}{5}&\frac{1}{5}
+        \end{bmatrix}\\\\
+        \because\;B=\{(-1,-2,1),(-2,1,0),(3,0,1)\}\\\\
+        \therefore\;\Lambda=P^{-1}AP=\begin{bmatrix}
+            5&0&0\\0&-3&0\\0&0&-3
+        \end{bmatrix}
+    \end{gather*}
+\end{example}

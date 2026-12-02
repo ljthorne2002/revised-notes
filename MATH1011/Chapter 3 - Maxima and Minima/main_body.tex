@@ -1,0 +1,301 @@
+\chapter{Maxima and Minima}
+\section{Single Variable Functions}
+\begin{equation*}
+    \begin{matrix}
+        f(x_1)\le f(x_2) & f(x_1)\ge f(x_2)\\
+        \text{Increasing}&\text{Decreasing}\\\\
+        f(x_1)<f(x_2) & f(x_1)>f(x_2)\\
+        \text{Strictly Increasing}&\text{Strictly Decreasing}
+    \end{matrix}
+    \qquad,\qquad
+    \text{For all $x_1,x_2\in A$ with $x_1<x_2$.}
+\end{equation*}
+\subsection{Conditions for a Function to be Increasing/Decreasing}
+Let $f(x)$ be defined and differentiable on some interval $I$.\\\\If $f'(x)\ge0$ (resp. $f'(x)>0$) for all $x\in I$, then $f$ is increasing (resp. strictly increasing) on $I$.\\\\Similarly, if $f'(x)\le0$ (resp. $f'(x)<0$ for all $x\in I$, then $f$ is decreasing (resp. strictly decreasing) on $I$.\\\\These statements follow from the Mean Value Theorem, stated in \textbf{2.3.1 The Mean Value Theorem}.
+\subsection{Local Extrema}
+If $f:A\to\mathbb{R}$ is differentiable on some interval $A$ and has a local maximum or minimum at $c$ and $c$ is an interior point of $A$, then $f'(c)=0$.\\\\For $c$ in interior of $D$ of $f$ where $f'(c)=0$ or is undefined, we have a \textbf{critical point} of $f$.
+\begin{extremevalue}
+    $f:[a,b]\to\mathbb{R}$ is continuous on the finite closed interval $[a,b]$, $f$ is bounded and has an absolute maximum and minimum in $[a,b]$. That is, there exists $c_1,c_2\in[a,b]$ such that $f(c_1)\le f(x)\le f(c_2)$ for all $x\in[a,b]$.
+\end{extremevalue}
+\subsubsection{Finding Absolute Extrema}
+\begin{enumerate}
+    \item \textit{Find critical points}
+    \item \textit{List the values of $x$ that may yield possible extrema, that is, the end points and critical points}\
+    \item \textit{Evaluate $f$ at each of these points}
+    \item \textit{Check which, out of all evaluated points, is largest and smallest}
+\end{enumerate}
+See Figure \ref{fig:3_1}
+\subsection{Concavity}
+If the second derivative $f''(x)<0$, this implies that the first derivative $f'(x)$ is decreasing either side of a specific point, meaning that the tangent line turns \textbf{clockwise} as $x$ increases. A curve shaped in this way is \textbf{concave down}. \\\\ A similar statement can be made for the \textbf{concave up} case, where $f''(x)>0$, $f'(x)$ is increasing either side of a specific point, meaning that the tangent line turns \textbf{counter-clockwise} as $x$ increases. \\\\ Thus, the sign of the second derivative can help us determine the concavity of a function. \\\\ Finally, if the second derivative $f''(x)$ at some point $c$ satisfies $f''(c)=0$ and also changes sign either side of $c$, then the point $c$ can be classified as an \textbf{inflection point} of $f$. In the case that $c$ is also a critical point, then $f'(c)=0=f''(c)$ and $c$ is called a \textbf{horizontal point of inflection} of $f$. Inflection points are where  a curve changes from concave up to concave down or vice versa. \\\\ The ideas of concavity and inflection points can best be seen on the graph of the function $f=x^3$, where an inflection can be observed at the origin, and different types of concavity are seen either side of the origin. See Figure \ref{fig:3_2} \\\\
+
+These ideas define what is known as the \textbf{Second Derivative Test}. So, if we suppose that a function $f$ is continuous and twice-differentiable near a critical point $c$ where $f'(c)=0$,
+\begin{enumerate}
+    \item If $f''(c)<0$ then $f(c)$ is a \textbf{local maximum} of $f$
+    \item If $f''(c)>0$ then $f(c)$ is a \textbf{local minimum} of $f$
+    \item Note that the second derivative test is \textbf{inconclusive} at points where $f''(c)=0$
+\end{enumerate}
+\subsubsection{Example}
+\[f(x)=x^4-2x^3+1\]
+\begin{align*}
+    f'(x)&=4x^3-6x^2=2x^2(2x-3)\\
+    \text{Let }f'(x)&=0\\
+    &\Rightarrow2x^2(2x-3)=0\\
+    &\Rightarrow x=0\quad,\quad x=\frac{3}{2}\\
+    &\therefore x=\frac{3}{2} \text{ is a local minimum}
+\end{align*}
+If we consider the function $f$ over the closed interval $A=[-1,2]$. The minimum calculated above sits within our interval $A$. Evaluating $f$ at this value gives the following,
+\begin{align*}
+    f\left(\frac{3}{2}\right)&=\frac{81}{16}-2\left(\frac{27}{8}\right)+1\\
+    &=\frac{81-108+16}{16}\\
+    &=-\frac{11}{16}.
+\end{align*}
+Thus, we have the following maximums and minimums,
+\begin{align*}
+    \max_{x \in A}f(x)&=4=f(-1)\\\\
+    \min_{x \in A}f(x)&=-\frac{11}{16}=f\left(\frac{3}{2}\right).
+\end{align*}
+Now, we can classify the points defined by the second derivative test,
+\begin{align*}
+    f''(x)&=12x^2-12x=12x(x-1)\\
+    \text{Let }f''(x)&=0\\
+    &\Rightarrow 12x(x-1)=0\\
+    &\Rightarrow x=0 \quad , \quad x=1\\
+    \text{At } f''(0)&\to\text{no info}\\
+    \text{At } f''\left(\frac{3}{2}\right)&\to\text{local minimum}
+\end{align*}
+Because we can now evaluate the fact that $f''(x)$ changes sign either side of $f(0)$ and $f(1)$, we can state that $f$ has points of inflection at $x=0$ and $x=1$.
+\section{Functions of $n$ Variables}
+\emph{``Continuous functions of two variables assume extreme values on closed, bounded domains. We see in this section that we can narrow the search for these extreme values by examining the functions' first partial derivatives. A function of two variables can assume extreme values only at domain boundary points or at interior domain points where both first partial derivatives are zero or where one or both of the first partial derivatives fails to exist."\\
+Thomas' Calculus p. 1027}\\\\
+Let $D\subseteq\mathbb{R}^n$ for $n\ge2$ and let $f:D\longrightarrow\mathbb{R}$.\\\\
+Given a point $\textbf{c} \in D$, we can say that $f$ has an absolute maximum at \textbf{c} if $f(\textbf{x}) \le f(\textbf{c})$ for all $\textbf{x}\in D$. Similarly we can also say that $f$ has an absolute minimum at \textbf{c} if $f(\textbf{x}) \ge f(\textbf{c})$ for all $\textbf{x}\in D$.\\\\
+For \textbf{local extrema}, we say that $f$ has a local maximum/minimum if there exists an open ball $B$ centred at \textbf{c} such that $f(\textbf{x})\lessgtr f(\textbf{c})$ for all $\textbf{x}\in B\cap D$.\\\\
+This implies that $\nabla f(\textbf{c})=\textbf{0}$ for a local maximum or minimum of $f$ at a point $\textbf{c}\in D$.\\\\
+The point $\textbf{c}\in D$ is a critical point of $f$ iff,
+\begin{enumerate}
+    \item \textbf{c} is an interior point of $D$
+    \item $\nabla f(\textbf{c})$ does not exist or $\nabla f(\textbf{c})=\textbf{0}$
+\end{enumerate}
+In order to accurately evaluate all the critical points that are not on the boundary of the region, the following steps can be followed,
+\begin{enumerate}
+    \item Set the gradient vector $\nabla f(\textbf{c})$ equal to 0
+    \item Solve the resulting system of non-linear equations simultaneously for the independent variables
+    \item Find the critical points where $\nabla f$ does not exist
+\end{enumerate}
+It is important to note that not all critical points will be points of local extrema.\\\\
+Consider the following three functions, in which we have \[\nabla f(x,y)=0\qquad\text{for}\qquad(x,y)=(0,0)\]
+\begin{enumerate}
+    \item \[f(x,y)=x^2+y^2\Longrightarrow\nabla f(x,y)=(2x.2y)\] In this first case, we have $x^2+y^2\ge0^2+0^2=0$, and hence have a local minimum at $(0,0)$. See Figure \ref{fig:3_3_a}
+    \item \[f(x,y)=1-x^2-y^2\Longrightarrow\nabla f(x,y)=(-2x,-2y\] In this second case, we have $1-x^2-y^2\le1-0^2-0^2=1$, and hence have a local maximum at $(0,0)$. See Figure \ref{fig:3_3_b}
+    \item \[f(x,y)=y^2-x^2\Longrightarrow\nabla f(x,y)=(-2x,2y)\] In this third case, we have both directions of increase and decrease near the origin, and so we have a \textit{saddle point}. See Figure \ref{fig:3_3_c}
+\end{enumerate}
+\subsection{Saddle Points}
+A differentiable function $f(x,y)$ has a \textbf{saddle point} at a critical point $(a,b)$ if in every open disk centred at $(a.b)$ there are domain points $(x,y)$ where $f(x,y)>f(a,b)$ and domain points $(x,y)$ where $f(x,y)<f(a,b)$. The corresponding point $(a,b,f(a,b))$ on the surface $z=f(x,y)$ is called a saddle point of the surface. That is, a critical point of $f$ is called a \textbf{saddle point} of $f$ if $f$ has neither a local minimum nor a local maximum at the point. See Figure \ref{fig:3_3_c}
+\subsection{Boundary of a Function of $n$ Variables}
+The boundary $\partial D$ of $D\subseteq\mathbb{R}^n$ is the set of all points $\textbf{c}\in\mathbb{R}^n$ such that every open ball (disk when $n=2$) centred at \textbf{c} contains points of $D$ and not in $D$.\\\\
+A subset $D$ of $\mathbb{R}^n$ is:
+\begin{enumerate}
+    \item \textit{Closed} if all its boundary points are in the subset, that is, if $\partial D \subseteq D$.
+    \item \textit{Open} if none its boundary points are in the subset, that is, if $\partial D \cap D = \emptyset$.
+    \item \textit{Bounded} if it is contained in a disc of finite radius.
+\end{enumerate}
+\subsection{Extreme Value Theorem for Functions of $n$ Variables}
+Let $D$ be a non-empty closed and bounded subset of $\mathbb{R}^n$ and let $f:D\longrightarrow\mathbb{R}$ be a continuous function. Then $f$ is bounded and there exist $\textbf{a} \in D$ and $\textbf{b} \in D$ such that $f(\textbf{a}) \le f(\textbf{x}) \le f(\textbf{b})$ for all $\textbf{x} \in D$.
+\subsection{Finding Absolute Extrema of a Function of $n$ Variables}
+\begin{enumerate}
+    \item Find critical points of $f$ and the values of $f$ at these points.
+    \item Find the maximum and the minimum of the restriction of $f$ to the boundary $\partial D$.
+    \item Compare the values from the above steps; the largest of them gives the absolute maximum, while the smallest gives the absolute minimum.
+\end{enumerate}
+It is important to note that the second step can sometimes be quite challenging. When the boundary is smooth or piecewise smooth the method of \textbf{Lagrange multipliers} is rather useful. This method is covered in \textbf{3.2.6 Optimisation and Lagrange Multipliers}.\\\\
+\subsubsection{Examples}
+\begin{enumerate}
+    \item Find the critical points and the absolute extrema of\[f(x,y)=2x^2+x+y^2-2\text{ on }D=\{(x,y):x^2+y^2\le4\}\]\\
+    \begin{equation*}
+        \left.\begin{matrix}\dfrac{\partial f}{\partial x}=&4x+1\\\\\dfrac{\partial f}{\partial y}=&2y\end{matrix}\right\}=0\quad\Longrightarrow\quad(x,y)=\left(-\frac{1}{4},0\right)
+    \end{equation*}\\\\
+    There are no points in $D$ where $\nabla f(x,y)$ fails to exist, so the only critical point is\[P=(x,y)=\left(-\frac{1}{4},0\right),\]which is in the interior of $D$. Thus, we have \[f(P)=-\frac{17}{8}.\]
+    The boundary $\partial D$ of $D$ is the circle $x^2+y^2=4$. On this set of points we have $y^2=4-x^2$, so\[f(x,y)=2x^2+x+(4-x^2)-2=x^2+x+2,\] on $\partial D$. In this case it important to note that we did not make $f$ a function a  $y$ as this would have made the problem increasingly difficult by involving $\pm\sqrt{4-y^2}$. It is best to approach this step with an open mind in regards to which variable will be substituted.\\\\Now, note that, on $\partial D$ we have $x\in[-2,2]$. So, we now have to find the extreme values of \[g(x)=x^2+x+2\] on the closed interval $I=[-2,2]$.\\\\
+    This part is rather elementary for this particular question as we only have to determine the critical point from $g'(x)=2x+1$, which gives $x=-\dfrac{1}{2}$. Since $g\left(-\dfrac{1}{2}\right)=\dfrac{7}{4}$ and on the end points of the interval we have $g(-2)=4$ and $g(2)=8$, it follows that the absolute maximum of $g(x)$ is $g(2)=8$ and the absolute minimum is $g\left(-\dfrac{1}{2}\right)=\dfrac{7}{4}$.\\\\ These are the extreme values of $f$ on the circle $\partial D$.\\\\
+    Comparing the extreme values of $f$ on $\partial D$ with the value of $f$ at the only critical point $P$, we see that the absolute minimum of $f$ is $-\dfrac{17}{8}=f\left(-\dfrac{1}{4},0\right)$ and its absolute maximum is $8=g(2)=f(2,0)$.\[\therefore\qquad\max_Df(x,y)=8\qquad,\qquad\min_Df(x,y)=-\frac{17}{8}\]
+    \item Find the critical points of\[f(x,y)=(x^2+2y^2)\exp(x)\]\\
+    \begin{equation*}
+        \left.\begin{matrix}\dfrac{\partial f}{\partial x}=&2x\exp(x)+(x^2+2y^2)\exp(x)\\\\\dfrac{\partial f}{\partial y}=&4y\exp(x)\end{matrix}\right\}=0
+    \end{equation*}\\\\
+    From the second equation, $y=0$
+    \begin{align*}
+        &\Rightarrow2x\exp(x)+x^2\exp(x)=0\\
+        &\Rightarrow x(2+x)=0\\
+        &\Rightarrow x=-2,0
+    \end{align*}
+    From this, we have two critical points.
+    \begin{align*}
+        P_1&=(0,0)\\P_2&=(-2,0)
+    \end{align*}
+    \item Find the values of the absolute extrema of \[f(x,y)=x^2-2xy+2y\] on the rectangle \[D=\{(x,y)\in\mathbb{R}^2:0 \le x \le 3,0 \le y \le 2\}\]\\
+    \begin{equation*}
+        \left.\begin{matrix}\dfrac{\partial f}{\partial x}=&2x-2y\\\\\dfrac{\partial f}{\partial y}=&-2x+2\end{matrix}\right\}=0
+    \end{equation*}\\\\
+    From this, it follows that $x=1$ and $y=1$. So there is one critical point at \[P=(1,1)\Longrightarrow f(P)=1.\]
+    \begin{equation*}
+        \begin{matrix}
+            L_1:y=0,0\le x\le3&L_2:x=3,0\le y\le2&L_3:y=2,0\le x\le3&L_4:x=0,0\le y\le2\\
+            f(x,0)=x^2&f(3,y)=9-4y&f(x,2)=(x-2)^2&f(0,y)=2y\\\\
+            \min_{L_1}f=f(0,0)=0&\min_{L_2}f=f(3,2)=1&\min_{L_3}f=f(3,2)=1&\min_{L_4}f=f(0,0)=0\\
+            \max_{L_1}f=f(3,0)=9&\max_{L_2}f=f(3,0)=9&\max_{L_3}f=f(0,2)=4&\max_{L_4}f=f(0,2)=4
+        \end{matrix}
+    \end{equation*}
+    See Figure \ref{fig:3_4}\\
+    Hence,
+    \begin{align*}
+        \max_{\partial D}f&=f(3,0)=9\\
+        \min_{\partial D}f&=f(0,0)=0
+    \end{align*}\
+    Comparing with the critical point $P$ that was calculated above shows that
+    \begin{align*}
+        \max_{\partial D}f&=\max_Df\\\min_{\partial D}f&=\min_Df.
+    \end{align*}
+    Because $f(P)$ is not larger or smaller than either of these values.
+\end{enumerate}
+\subsection{Second Derivatives Test for Functions of $n$ Variables}
+If we consider a real-valued function $f(x,y)$ of two variables defined on a subset $D$ of $\mathbb{R}^2$. If we then take the four second-order partial derivatives $f_{xx},f_{xy},f_{yx} \text{ and } f_{yy}$, remembering that $f_{xx}=f_{yy}$. For any point $\textbf{c}=(a,b) \in D$, we can define the following matrix,
+\begin{equation*}
+D^2f(\textbf{c})=
+\begin{bmatrix}
+    f_{xx}(\textbf{c})&f_{xy}(\textbf{c})\\
+    f_{yx}(\textbf{c})&f_{yy}(\textbf{c})
+\end{bmatrix}
+\end{equation*}
+This is the \textbf{Hessian matrix} of $f$ at $\textbf{c}$. It is sometimes easiest to think of it in it's determinant form, shown below.
+\begin{equation*}
+    f_{xx}(\textbf{c})f_{yy}(\textbf{c})-[f_{xy}(\textbf{c})]^2=f_{xx}(\textbf{c})f_{yy}(\textbf{c})-[f_{yx}(\textbf{c})]^2=
+    \left|\begin{matrix}
+        f_{xx}(\textbf{c})&f_{xy}(\textbf{c})\\
+        f_{yx}(\textbf{c})&f_{yy}(\textbf{c})
+    \end{matrix}\right|.
+\end{equation*}
+From this, we have the following \textbf{Second Derivatives Test} for functions of two variables.\\\\
+Suppose that $f(x,y)$ and its first and second partial derivatives are continuous throughout a disk centred at $\textbf{c}=(a,b) \in D$ and that $f_x(a,b)=f_y(a,b)=0$ (that is, \textbf{c} is a critical point point of $f(x,y)$). Then
+\begin{enumerate}
+    \item $f$ has a \textbf{local maximum} at $\textbf{c}=(a,b)$ if $f_{xx}<0$ and $f_{xx}(\textbf{c})f_{yy}(\textbf{c})-[f_{xy}(\textbf{c})]^2>0$ at \textbf{c}.
+    \item $f$ has a \textbf{local minimum} at $\textbf{c}=(a,b)$ if $f_{xx}>0$ and $f_{xx}(\textbf{c})f_{yy}(\textbf{c})-[f_{xy}(\textbf{c})]^2>0$ at \textbf{c}.
+    \item $f$ has a \textbf{saddle point} at $\textbf{c}=(a,b)$ if $f_{xx}(\textbf{c})f_{yy}(\textbf{c})-[f_{xy}(\textbf{c})]^2<0$ at \textbf{c}.
+    \item The test is \textbf{inconclusive} at $\textbf{c}=(a,b)$ if $f_{xx}(\textbf{c})f_{yy}(\textbf{c})-[f_{xy}(\textbf{c})]^2=0$ at \textbf{c}.
+\end{enumerate}
+\subsection{Optimisation and Lagrange Multipliers}
+First, we will consider a rather elementary optimisation problem.\\\\A farmer has 200 metres of fencing wire with which to construct three sides of a rectangular pen, where an existing long straight wall will form the fourth side. What dimensions will maximise the area of the pen? See Figure \ref{fig:3_5}\\\\We want to maximise $A=f(x,y)=xy$ subject to the constraint $g(x,y)=2x+y=200$.\\\\The traditional approach to such a problem involves finding a function for the area and then using its derivative to determine the critical points. This direct method can sometimes be more complicated and does not always work.\\\\
+We can now begin to consider the approach of optimisation with Lagrange multipliers. Let $f:D\subset\mathbb{R}^n\longrightarrow\mathbb{R}$ and let $S$ be an $(n-1)$-dimensional surface (curve when $n=2$) in $D$. We assume that $S$ is a level surface/curve of a differentiable function $g(\textbf{x})$:\[S:g(\textbf{x})=k.\]Consider the extreme values of $f$ subject to the constraint stated above. That is, we consider the restriction of the function $f$ to the set $S$ and the corresponding local extrema. More precisely, we say that the restriction of $f$ to $S$ has a \textbf{local maximum} (resp. \textbf{minimum}) at $\textbf{c} \in S$ id there exists an open ball $U$ in $\mathbb{R}^n$ such that $f(\textbf{x})\le f(\textbf{c})$ (resp. $f(\textbf{x})\ge f(\textbf{c})$) for all $\textbf{x}\in U\cap S$.
+\begin{lagrange} \label{thm:lagrange}
+    \emph{With one constraint,} let $\textbf{c}$ be an interior point of $D$, $\textbf{c}\in S$, and let $\nabla g(\textbf{c})\ne0$. If $f$ has a local extremum at $\textbf{c}$ subject to the constraint $g(\textbf{x})=k$, then there exists a number $\lambda\in\mathbb{R}$ such that,
+    \begin{equation}
+        \nabla f(\textbf{c})=\lambda\nabla g(\textbf{c}).
+    \end{equation}
+\end{lagrange}
+Where the number $\lambda$ is the \textbf{Lagrange multiplier}. It is important to note that, in the case of more than one constraint, the Lagrange multiplier does not need to be represented by $\lambda$.
+\subsubsection{Examples}
+\begin{enumerate}
+\item Consider the simple example posed at the beginning of this section. Maximise $f(x,y)=xy$ subject to the constraint $g(x,y)=2x+y=200$.
+\begin{equation*}
+    \nabla f(a,b)=\lambda\nabla g(a,b)
+\end{equation*}
+for some $\lambda\in\mathbb{R}$ and $2a+b=200$.\\\\
+Since
+\begin{equation*}
+    \nabla f(x,y)=(y,x)\quad,\quad\nabla g(x,y)=(2,1)
+\end{equation*}
+we get
+\begin{equation*}
+    b=2\lambda\quad,\quad a=\lambda
+\end{equation*}
+and also $2a+b=200$. Solving the system of equations, gives $a=\lambda=50\quad,\quad b=100$.
+\item Find the absolute maximum and minimum of the function
+\begin{equation*}
+    f(x,y)=2x^2+x+y^2-2
+\end{equation*}
+on $D=\{(x,y):x^2+y^2\le4\}.$
+From Example 3.2(i), we know that $f$ has a unique critical point $P=\left(-\dfrac{1}{4},0\right)$ with $f(P)=-\dfrac{17}{8}$. To find $\displaystyle\max_{\partial D}f$ and $\displaystyle\min_{\partial D} f$. Using the alternative method of Lagrange multipliers just covered, we will now need to find the extrema of $f(x,y)=2x^2+x+y^2-2$ subject to the constraint $g(x,y)=x^2+y^2=4$.\\\\If $f$ has a local max/min at $\textbf{c}=(a,b)$ subject to the constraint, then we must have\[\nabla f(a,b)=\lambda\nabla g(a,b)\] for some $\lambda\in\mathbb{R}$ and $a^2+b^2=4$.\\\\Since\[\nabla f(x,y)=(4x+1,2y)\quad,\quad\nabla g(x,y)=(2x,2y),\]this gives
+\begin{equation*}
+    \left\{\begin{aligned}
+        &4a+1=\lambda(2a)\\&2b=\lambda(2b)\\&a^2+b^2=4
+    \end{aligned}\right.
+\end{equation*}
+From the second equation, either $b=0$ or $b\ne0$ and then $\lambda=1$.\\If $b=0$, then the third equation gives $a=\pm2$, and then $f(2,0)=8,f(-2,0)=4$.\\When $\lambda=1$ the first equation gives $a=-\dfrac{1}{2}$ while the third equation implies that $b=\pm\dfrac{\sqrt{15}}{2}$.\\For these $f\left(-\dfrac{1}{2},\pm\dfrac{\sqrt{15}}{2}\right)=\dfrac{7}{4}$.\\\\Hence\[\max_{\partial D}f=f(2,0)=8\]while\[\min_{\partial D}f=f\left(-\dfrac{1}{2},\pm\dfrac{\sqrt{15}}{2}\right)=\frac{7}{4}\]Comparing the values calculated above, we can conclude that\[\max_Df=f(2,0)=8\]and\[\min_Df=f(P)=-\frac{17}{8}\]
+\item Find the rectangular box of maximal volume which can be made from $6m^2$ cardboard.\\\\If $x,y$ and $z$ are the lengths of the sides of the box, then the volume is $xyz$ and the surface area is $2(xy+yz+xz)$.\\So, the problem is to maximise the function\[f(x,y,z)=xyz\]subject to the constraint $2(xy+yz+xz)=6$, that is, $g(x,y,z)=xy+yz+xz=3$. The latter is a level surface of\[g(x,y,z)=xy+yz+xz.\]So, by \ref{thm:lagrange}, we have the following system,
+\begin{equation*}
+    \left\{\begin{aligned}
+        &xy+yz+xz=3\\
+        &yz=\lambda(y+z)\\
+        &zx=\lambda(z+x)\\
+        &xy=\lambda(x+y)
+    \end{aligned}\right.
+\end{equation*}
+Multiplying the second equation by $x$, the third equation by $y$ and the last by $z$, one gets
+\begin{equation*}
+    \left\{\begin{aligned}
+        &xyz=\lambda(xy+xz)\\
+        &xyz=\lambda(yz+yx)\\
+        &xyz=\lambda(zx+zy).
+    \end{aligned}\right.
+\end{equation*}
+Since $\lambda\ne0$ (otherwise $xyz=0$ which contradicts $x,y,z>0$), the first and second equations in our second system imply that $xy+xz=yz+yx$. That is, $xz=yz$ and therefore $x=y$. Similarly, the second and third equations imply $y=z$. Thus, $x=y=z$.\\\\Now the first equation in our first system shows that $3x^2=3$ and therefore $x=1$ (since $x>0$).\\\\Hence the only solution for our first system is $x=y=z=1\quad,\quad\lambda=\dfrac{1}{2}$. Consequently, $\max f(x,y,z)=f(\textbf{1})=1$.\\\\This means that the volume of the box is maximal when the lengths of all sides are equal to 1, thus the box is just a cube.
+\end{enumerate}
+\newpage
+\section{Figures}
+%Figure (3.1)
+\begin{minipage}{0.45\textwidth}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{Chapter 3 - Maxima and Minima/figure_3_1.png}
+        \caption{Increasing and decreasing function $f(x)$}
+        \label{fig:3_1}
+    \end{figure}
+\end{minipage}
+\hfill
+%Figure 3.2
+\begin{minipage}{0.45\textwidth}
+    \begin{figure}[H]
+        \centering
+        \input{Chapter 3 - Maxima and Minima/figure_3_2}
+        \caption{Basic cubic function $x^3$}
+        \label{fig:3_2}
+    \end{figure}
+\end{minipage}
+%Figure 3.3
+\begin{figure}[H]
+\centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Chapter 3 - Maxima and Minima/figure_3_3_a.png}
+        \caption{$x^2+y^2$}
+        \label{fig:3_3_a}
+    \end{subfigure}%
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Chapter 3 - Maxima and Minima/figure_3_3_b.png}
+        \caption{$1-y^2-x^2$}
+        \label{fig:3_3_b}
+    \end{subfigure}%
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Chapter 3 - Maxima and Minima/figure_3_3_c.png}
+        \caption{$y^2-x^2$}
+        \label{fig:3_3_c}
+    \end{subfigure}%
+    \caption{Examples of critical points for functions of 2 variables}
+\end{figure}
+%Figure 3.4
+\begin{figure}[p]
+    \centering
+    \input{Chapter 3 - Maxima and Minima/figure_3_4}
+    \caption{Rectangle $D=\{(x,y)\in\mathbb{R}^2:0 \le x \le 3,0 \le y \le 2\}$}
+    \label{fig:3_4}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Chapter 3 - Maxima and Minima/figure_3_5.png}
+    \caption{Diagram of area $A=f(x,y)$ to be maximised}
+    \label{fig:3_5}
+\end{figure}
+\FloatBarrier

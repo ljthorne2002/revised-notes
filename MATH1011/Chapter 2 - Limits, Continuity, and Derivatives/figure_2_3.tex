@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=5]
+    \coordinate (O) at (0,0,0);
+    \coordinate (a) at (1,0,0);
+    \coordinate (b) at (0,0,-1);
+    \coordinate (c) at (1,0,-1);
+    \coordinate (P) at (0.5,0,-0.5);
+    \draw[->] (O) -- (a) node [at end, right] {$\textbf{a}$};
+    \draw[->] (O) -- (b) node [at end, above] {$\textbf{b}$};
+    \draw[dashed] (a) -- (c);
+    \draw[dashed] (b) -- (c);
+    \draw (P) node {$P$};
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+\begin{tikzpicture}[
+    declare function={f(\x)=\x^2;}, 
+    declare function={g(\x)=sqrt(\x);},
+    scale = 5]
+    
+    %Coordinates
+        \coordinate (O) at (0,0);
+        \coordinate (x) at (1.2,0);
+        \coordinate (y) at (0,1.2);
+        \coordinate (I) at (1,1);
+        
+    %Bounding paths for fill
+        \draw [domain = 0:sqrt(1.2), samples = 100, smooth, draw opacity = 0, name path = f] plot (\x,{f(\x)});
+        \draw [domain = 0:1.2, samples = 100, smooth, draw opacity = 0, name path = g] plot (\x,{g(\x)});
+        \draw [draw opacity = 0, name path = x] (O)--(x);
+
+    %Fill
+        \tikzfillbetween [of = f and x, soft clip = {(0,0) rectangle (1,1)}]{orange!30};
+        \tikzfillbetween [of = g and f, soft clip = {(0,0) rectangle (1,1)}]{blue!30};
+
+    %Functions
+        \draw [domain = 0:sqrt(1.2), samples = 100, smooth, red, thick] plot (\x,{f(\x)});
+        \draw [domain = 0:1.2, samples = 100, smooth, blue, thick] plot (\x,{g(\x)});
+        
+    %Axes
+        \draw [->] (O)--(x) node [at end, below right] {$x$};
+        \draw [->] (O)--(y) node [at end, above left] {$y$};
+
+    %Points
+        \draw [dashed] (I)--(1,0); 
+        
+    %Intersections
+        \draw [fill = black, draw opacity = 0] (I) circle (0.25pt) node [below right, font = \footnotesize] {$(1,1)$};
+        \draw [fill = black, draw opacity = 0] (O) circle (0.25pt) node [below left, font = \footnotesize] {$(0,0)$};
+
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+    \coordinate (O) at (0,0);
+
+    \draw[-stealth] (O) -- (0,5) node [font=\small, left, pos=0.5] {\rotatebox{90}{Position, $x$}};
+    \draw[-stealth] (O) -- (10,0) node [font=\small, below, pos=0.5] {Time, $t$};
+
+    \draw[color=blue] (O) -- (4.5,4.5);
+    \draw[color=blue] (4.5,4.5) -- (9,0);
+
+    \filldraw[black] (O) circle (1pt) node [font=\small, below left] {$x_1$};
+    \filldraw[black] (4.5,4.5) circle (1pt) node [font=\small, above] {$x_2$};
+\end{tikzpicture}

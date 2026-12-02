@@ -1,0 +1,11 @@
+\begin{tikzpicture}[declare function={f(\x)=1-\x^2;},scale=5]
+    \draw[->] (-0.1,0) -- (1.2,0) node [at end, below right] {$x$};
+    \draw[->] (0,-0.1) -- (0,1.2) node [at end, above left] {$y$};
+    \foreach \x in {0,0.05,0.1,...,1} {
+        \draw[fill=red!20] (\x,0) rectangle (\x+0.05,{f(\x+0.05)});
+    }
+    \draw[domain=0:1,samples=100,blue] plot (\x,{f(\x)});
+    \draw[|-|] (0.4,-0.025) -- (0.45,-0.025) node [midway, below, font = \tiny] {$\Delta x$};
+    \draw (1,0) node [below, font=\footnotesize] {1};
+    \draw (0,1) node [left, font=\footnotesize] {1};
+\end{tikzpicture}

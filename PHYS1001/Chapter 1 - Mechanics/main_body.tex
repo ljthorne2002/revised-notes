@@ -1,0 +1,372 @@
+\chapter{Mechanics}
+\section{One-Dimensional Motion}
+\subsection{Average Motion}
+The concept of average motion can be explained using a few basic principles. Average speed,
+which is represented as $\Delta v$, is defined as displacement divided by time. This
+position value is generally shown using $x$ in the case of one-dimensional motion, but in the
+case of average motion it is shown as $\Delta x$, that is, the difference between the final and initial
+position of the object being described with respect to the $x$-axis. So, we have the following
+expression that clearly defines average velocity as
+\begin{equation}\label{eq:average velocity}
+    \bar{v}=\frac{\Delta x}{\Delta t} \qquad \text{(average velocity)}
+\end{equation}
+It is important to now define the difference between \textbf{distance} and \textbf{displacement}.
+If we plot distance with time and show the trip someone would take from a point $x_1$ to $x_2$ and
+then back to $x_1$, as in Figure \ref{fig:position-time graph 1}, we can see that the total
+\textbf{displacement} is equal to zero even if the total distance travelled is not zero. If we now consider
+the average velocity of a trip taken in this way, the result is zero, despite everything that happened
+between leaving and arriving.\\\\
+
+In the world of physics, problems involving position over time, no matter how many dimensions the problem
+is handling, it is important to define the coordinate system being used. In most cases, this is to clearly
+state which direction is positive and which is negative, in order to maintain consistency with signs
+within the problem. The standard coordinate system used is the same as in mathematics, the key point to
+remember about this is that we normally define up and right as positive directions for basic one and 
+two-dimensional problems. The coordinate system that you might use in any given problem is entirely
+arbitrary and need not hold to this standard definition, it is usually best to pick one that is most
+convenient given the conditions of the problem you're handling.\\\\
+
+\begin{example}
+    Speed and Velocity: The cheapest flight from your current position requires you to make a stop in city that is a little
+    out of the way. Your destination is 1583 km away, your connection is 546 km north of the destination
+    city. The connecting flight takes 2.2 h with a 30-min layover, and then a 1.3 h flight to your
+    destination. What is the average velocity and average speed of the trip?\\
+    \begin{align*}
+        \Delta t &= 4.0~\text{h} = 1.44\times10^{4}~\text{s} & \bar{v}&=\frac{\Delta x}{\Delta t}\\
+        \Delta x &= 1583\times10^{3}~\text{m} & &=\frac{1583\times10^{3}}{1.44\times10^{4}}\\
+        &&&=110~\text{m}\cdot\text{s}^{-1}
+    \end{align*}
+    This is the average \textbf{velocity} of the entire trip. The average speed is calculated using the extra
+    1092 km travelled when going to and from the connection. So, the average speed is
+    \begin{align*}
+        \Delta x_{total} &= 1583 + 1092 & \bar{v}_{speed} &= \frac{\Delta x_{total}}{\Delta t}\\
+        &= 2675\times10^{3}~\text{m} & &= \frac{2675\times10^{3}}{1.44\times10^{4}}\\
+        & & &= 190~\text{m}\cdot\text{s}^{-1}
+    \end{align*}
+    We can see in this example that average speed and average velocity are not always the same, their values are
+    dependent on the path taken to reach the destination.  
+\end{example}
+\subsection{Instantaneous Velocity}
+If we now reconsider Eq. \ref{eq:average velocity} and approach it from a perspective of attempting to mathematically
+interpret the way the velocity changes over infinitesimally many small intervals of time, we can express the idea of
+instantaneous velocity as the limit of Eq. \ref{eq:average velocity} as $\Delta t$ goes to zero. So,
+\begin{equation}\label{eq:instantaneous velocity}
+    v=\lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t}=\frac{dx}{dt}\qquad\text{(instantaneous velocity)}
+\end{equation}
+That is, instantaneous velocity is the derivative of position with respect to time. If the position is some function
+of time, then finding the velocity of the object at any given time becomes a simple matter of taking the derivative 
+of the function.
+\begin{example}
+    Instantaneous Velocity: The altitude of a rocket in the first half-minute of its ascent is given by $x(t) = \beta t^2$,
+    where $\beta$ is the constant acceleration of $2.90~\text{m}\cdot\text{s}^{-2}$. Find a general expression for the 
+    instantaneous velocity as a function of time and from it the instantaneous velocity after 20 seconds.
+    \begin{align*}
+        v(t)&=\beta t^2 & v(t)&=\frac{dx}{dt}\\
+        \beta&=5.60~\text{m}\cdot\text{s}^{-2} & &=2\beta t\\
+        t&=15~\text{s} & &=2(5.60)(15)\\
+        & & &=170~\text{m}\cdot\text{s}^{-1}
+    \end{align*}
+\end{example}
+\subsection{Acceleration}
+As seen in Example 1.2, the velocity of an object can be function of time. That is, it is not constant. This quality is called acceleration
+and is defined as the rate at which the velocity changes with respect to time. Just like with velocity we have an expression for average
+acceleration which can then be manipulated to be a general expression for acceleration as a function of time.
+\begin{equation} \label{eq:average acceleration}
+    \bar{a}=\frac{\Delta v}{\Delta t}\qquad\text{(average acceleration)}
+\end{equation}
+By taking the limit of Eq. 1.3 as $\Delta t$ goes to zero, we get the following expression for instantaneous acceleration,
+\begin{equation}\label{eq:instantaneous acceleration}
+    a=\lim_{\Delta t \to 0}\frac{\Delta v}{\Delta t}=\frac{dv}{dt}\qquad\text{(instantaneous acceleration)}
+\end{equation}
+Through some elementary calculus we can now see that position, velocity and acceleration are all mathematically related.
+\begin{equation}
+    a=\frac{dv}{dt}=\frac{d}{dt}\left(\frac{dx}{dt}\right)=\frac{d^2x}{dt^2}
+\end{equation}
+\subsection{Constant Acceleration}
+If we now consider problems in which acceleration is constant, we can start to formulate the basic kinematic equations in their general forms.
+By observing that with constant acceleration the average and instantaneous values are the same, we can make the following statement about velocity
+with respect to time,
+\begin{equation} \label{eq:velocity}
+    v=v_0 + at
+\end{equation}
+We can see from Eq. 1.6, in the case of constant acceleration, the amount that the velocity changes over time is equal the objects 
+initial velocity summed with the product of the time elapsed and the magnitude of the acceleration. Using this statement, and a couple more 
+trivial expressions, we can now use elementary algebra to derive the remaining kinematic equations.
+\begin{align}
+    \bar{a}&=\frac{v-v_0}{t} & \Rightarrow x&=x_0 + \frac{1}{2}(v_0+v_0+at)t\nonumber\\
+    \bar{v}&=\frac{1}{2}(v_0+v) & &=x_0 + v_0t + \frac{1}{2}at^2\label{eq:position}\\
+    &=\frac{x-x_0}{t} & &\nonumber\\
+    t&=\frac{(v-v_0)}{a} & \Rightarrow x-x_0&=\frac{1}{2}\frac{(v_0+v)(v-v_0)}{a}\nonumber\\
+    x&=x_0 + \bar{v}t & 2a(x-x_0)&=v^2-v_0^2\nonumber\\
+    &=x_0+\frac{1}{2}(v_0+v)t & v^2&=v_0^2+2a(x-x_0)\label{velocity square}
+\end{align}
+The equations derived above are the foundation of all kinematics problems where acceleration is constant. The case of acceleration changing over time will
+be discussed in a later section. These foundational equations fully describe motion under constant acceleration, they are not governed by a unique law of
+physics, but rather provide a detailed framework for understanding \textit{one-dimensional motion under constant acceleration}.
+\subsection{The Acceleration of Gravity}
+The best way to understand this concept is through examples showing different approaches to handling problems that deal with objects accelerating due to
+gravity. The first thing to understand problems dealing with gravity is that acceleration due to gravity is constant and is approximately the following value,
+\begin{equation}
+    g=9.8~\text{m}\cdot\text{s}^{-2}.
+\end{equation}
+Given the sign convention of the standard coordinate system, it is important to remember that this value is \textbf{downwards} acceleration when swapping out the arbitrary $a$ in the kinematic equations for acceleration
+due to gravity. Meaning that there will now be a negative in your equations. However, if the question is asking for a \textbf{magnitude}, this sign convention is not necessary.
+\begin{example}
+    Cliff Diving: A diver drops from a 10 m high cliff. At what speed does he enter the water, and how long is he in the air?\\\\ 
+    We take $y_0=10~\text{m}$ and $y=0~\text{m}$ as the waters surface, the question asks for the \textbf{speed} at which the diver enters, this is a magnitude. 
+    So, sign conventions and directionality aren't necessary here. For the sake of completeness we will still take $a=-g$.\\
+    Note that we're lacking a time value here so we will use the following kinematic equation to solve the problem using the given data.\\
+    \begin{equation*}
+        v^2=v_0^2-2g(y-y_0)
+    \end{equation*}
+    \begin{align*}
+        v_0&=0~\text{m}\cdot\text{s}^{-1} & |v|&=\sqrt{-2g(y-y_0)}\\
+        y_0&=10~\text{m} & &=\sqrt{-2(9.8)(0-10)}\\
+        a&=-g & &=\sqrt{2(9.8)(10)}\\
+        & & &=14~\text{m}\cdot\text{s}^{-1}
+    \end{align*}
+    \begin{equation*}
+        t=\frac{v_0-v}{g}=\frac{0-(-14)}{9.8}=1.4~\text{s}
+    \end{equation*}
+\end{example}
+\subsection{When Acceleration isn't Constant}
+In the case that acceleration is not found to be constant and the function of acceleration with respect to time is known, calculus gives us an extremely elegant
+solution for finding a general expression for velocity and position as functions of time.
+\begin{align}
+    v(t)=\int a(t)~dt \label{eq:general velocity}\\
+    x(t)=\int v(t)~dt \label{eq:general position}
+\end{align}
+While these expressions alone won't provide valid equations, knowing the initial conditions (commonly at $t=0$)of the object or system will provide the limits of integration.
+\newpage
+\section{Motion in 2 and 3 Dimensions}
+\subsection{Vectors}
+In the previous section we discussed the concept of \textbf{magnitudes}, this idea can be better understood when placed in the context of \textbf{vector} and \textbf{scalar} quantities.
+A vector is a mathematical quantity that has both magnitude and \textbf{direction}, while a scalar is only a magnitude and lacks directionality. For example, if you have two
+position vectors $\vec{r}_i$ and $\vec{r}_f$, the difference between the coordinates of these vectors gives us the following position vector $\Delta\vec{r}$. Through this we can
+understand the concept of \textbf{vector addition},
+\begin{equation} \label{eq:vector addition}
+    \begin{aligned}
+    \vec{r}_i + \Delta\vec{r} &= \vec{r}_f\\
+    \Rightarrow \Delta\vec{r} &= \vec{r}_f - \vec{r}_i.
+    \end{aligned}
+\end{equation}
+See Fig. \ref{fig:position vector} to see how this is visually represented. It is also possible to apply other mathematical operations to a vector. That is, the operations of scalar
+and vector multiplication. The first of these operations is fairly self-explanatory, in the case that you have one vector $\vec{A}$ and another vector $\vec{B}$, imagine that this
+second vector has twice the magnitude of the first, we can say that
+\begin{equation}
+    \vec{B}=2\vec{A} \label{eq:scalar multiplication} \qquad \text{(scalar multiplication)}
+\end{equation}
+If you take the inverse of this relationship it becomes easy to see that \textbf{dividing} a vector by a scalar value follows the same principles as scalar multiplication.\\\\
+Vector multiplication, on the other hand, is a bit more of an involved process. There are two ways to get the product of known vectors, the first is the dot product operation which
+produces a scalar value,
+\begin{align*}
+    \vec{u}&=(u_1,u_2) & \vec{v}&=(v_1,v_2)
+\end{align*}
+\begin{equation}
+    \vec{u}\cdot\vec{v}=u_1v_1 + u_2v_2 \label{eq:dot product} \qquad \text{(dot product)}
+\end{equation}
+Note the lack of arrows above the vector components on the right-hand side of this expression, making it clear that this is a \textbf{scalar} value. The true meaning of this expression
+is best understood using the alternate dot product expression,
+\begin{equation}
+    \vec{u}\cdot\vec{v}=|\vec{u}||\vec{v}|\cos{\theta} \label{eq:alternate dot product} \qquad \text{(alternate dot product)}
+\end{equation}
+This describes the dot product using the magnitude, or norm, of the two vectors and the angle between them to show how related the two vectors are. If the result is positive, the vectors
+are somewhat aligned and work in the same direction. If it is equal to zero, then the vectors are perpendicular. And if the result is negative then the vectors work in opposite directions.
+From this alternate dot product expression we can find the angle between any two vectors given we know their components,
+\begin{equation}
+    \arccos{\left(\frac{\vec{u}\cdot\vec{v}}{|\vec{u}||\vec{v}|}\right)}=\theta \label{eq:angle between two vectors}
+\end{equation}
+The second way to multiply two vectors is by using the cross product. This operation produces a new vector that is perpendicular to the plane formed by the vectors $\vec{a}$ and $\vec{b}$.
+See Fig. \ref{fig:cross product}.
+The cross product of two vectors can be represented in a few ways, all produce the same result, so the method used is solely determined which one you think is easiest. Generally, it is
+easiest to think of the cross product as the determinant of a matrix made up of the components of the vectors in the expression and the unit vectors, i.e.,
+\begin{align*}
+    \vec{a}&=(a_1,a_2,a_3) & \vec{b}&=(b_1,b_2,b_3)
+\end{align*}
+\begin{equation}
+    \begin{aligned}
+    \vec{a}\times\vec{b}&= 
+    \begin{vmatrix} 
+        \hat{\imath} & \hat{\jmath} & \hat{k}\\
+        a_1 & a_2 & a_3 \\
+        b_1 & b_2 & b_3
+    \end{vmatrix}\\
+    &= \hat{\imath}(a_2b_3-a_3b_2) - \hat{\jmath}(a_1b_3-a_3b_1) + \hat{k}(a_1b_2-a_2b_1) \label{eq:cross product}
+    \end{aligned}
+\end{equation}
+This operation is also dependent on the order in which you apply the operations, that is, $\vec{a}\times\vec{b}\ne\vec{b}\times\vec{a}$. But, if the operation is performed in this way,
+it is easy to see that,
+\begin{equation}
+    \vec{a}\times\vec{b}=-\vec{b}\times\vec{a}
+\end{equation}
+That is, by changing the order of the operation, you get the negative of the original cross product.\\\\
+The magnitude/norm of a given vector is calculated using the following formula,
+\begin{equation}
+    |\vec{a}|=\sqrt{a_x^2 + a_y^2 + a_z^2} \qquad \text{(vector magnitude)} \label{eq:vector magnitude}
+\end{equation}
+The unit vector in the direction of this 3-Dimensional vector can be found using,
+\begin{equation}
+    \hat{u} = \frac{\vec{v}}{|\vec{v}|} = \left(\frac{v_x}{|\vec{v}|},\frac{v_y}{|\vec{v}|},\frac{v_z}{|\vec{v}|}\right) \qquad \text{(unit vector)} \label{eq:unit vector}
+\end{equation}
+\subsection{Velocity and Acceleration Vectors}
+Using our new understanding of vectors, we can now redefine the concepts of velocity and acceleration as vectors. First, we can define the position vector as,
+\begin{equation*}
+    \vec{r}(t) = \big( x(t),y(t),z(t) \big).
+\end{equation*}
+So, using our general definitions for velocity and acceleration, stated in Eqs \ref{eq:instantaneous velocity} and \ref{eq:instantaneous acceleration}, we can see that
+velocity in three dimensions using position expressed as vector is determined in the following way,
+\begin{equation}
+    \vec{v}(t)=\frac{d\vec{r}}{dt}=\frac{dx}{dt}+\frac{dy}{dt}+\frac{dz}{dt} \qquad \text{(instantaneous velocity vector)} \label{eq:velocity vector}
+\end{equation}
+That is, instantaneous velocity is defined as the derivative of the position vector with respect to time. Instantaneous acceleration can then be defined in the same way, by taking
+the time derivative of the velocity vector
+\begin{equation}
+    \vec{a}(t)=\frac{d\vec{v}}{dt}=\frac{dv_x}{dt}+\frac{dv_y}{dt}+\frac{dv_z}{dt} \qquad \text{(instantaneous acceleration vector)} \label{eq:acceleration vector}
+\end{equation}
+Now, imagining these vectors as physical quantities within a real space, we can perform operations on them to understand how different vectors applied to the same object affect its
+final position.\\\\
+With our new understanding of vectors, we can start to explain how acceleration causes change in the initial velocity vector, resulting in a final velocity with a difference in magnitude and/or direction.
+If we have some object with an initial velocity $\vec{v}_0$, and it undergoes constant acceleration equal to $\vec{a}$ over some time $\Delta t$, then we have the following relationships:
+\begin{enumerate}
+    \item $\vec{v}=\vec{v}_0+\vec{a}\Delta t$
+    \item If $\vec{a}$ is in the direction of $\vec{v}_0$, then $\vec{v}$ has a greater magnitude $\vec{v}_0$ but is in the same direction.
+    \item Conversely, if $\vec{a}$ is in the opposite direction of $\vec{v}_0$, then $\vec{v}$ has a magnitude less than $\vec{v}_0$. 
+    In the case that $|\vec{v}_0|<|\vec{a}\Delta t|$, then the resultant vector $\vec{v}$ is in the opposite direction to $\vec{v}_0$.
+    \item If $\vec{a}$ is in a different direction to $\vec{v}_0$, then the direction and magnitude of $\vec{v}$ changes over the time interval $\Delta t$.
+    \item If $\vec{a}$ is perpendicular to $\vec{v}_0$, then the magnitude of $\vec{v}$ does not initially change. And if $\vec{a}$ remains perpendicular to 
+    $\vec{v}_0$, then the magnitude does not change, only the direction changes.
+\end{enumerate}
+See Fig. \ref{fig:vector addition}\\
+\subsection{Relative Motion}
+Velocity is only meaningful when we know that value is relative to. That is, we must know what frame of reference the velocity is being calculated relative to. In the case of kinematics,
+our most common frame of reference is the ground, or more precisely, the Earth. For now, we can think about the concept of relative velocity as a set of two-dimensional vectors. For this
+example, if we consider $\vec{v}~'$ as the velocity of a flying plane relative to the air, and the air is moving with some velocity $\vec{V}$ relative to the ground. To calculate the velocity
+of the plane relative to the ground we take the vector sum of the two velocities,
+\begin{equation}
+    \vec{v}=\vec{v}~'+\vec{V} \qquad \text{(relative velocity)} \label{eq:relative velocity}
+\end{equation}
+\begin{example}
+    If a jetliner flies at $\vec{v}~'=960~\text{km}\cdot\text{h}^{-1}$ with a crosswind $\vec{V}=190~\text{km}\cdot\text{h}^{-1}$ and is travelling northward over a distance $d=1290~\text{km}$;
+    at what angle relative the $y$-axis should the plane fly, and how long will the trip take?\\\\
+    Using Eq. \ref{eq:relative velocity}, and putting it into vector components, we get the following expressions,
+    \begin{align*}
+        \vec{v}~'&=v'\cos{(\theta)}\hat{\imath}+v'\sin{(\theta)}\hat{\jmath} & v'\cos{\theta} + V &= 0\\
+        \vec{V}&=V\hat{\imath}+V\hat{\jmath}=V\hat{\imath}+0 & v'\sin{\theta} + 0 &= v\\
+        \vec{v}&=v\hat{\imath}+v\hat{\jmath}=0+v\hat{\jmath} & \arccos{\left(-\frac{V}{v'}\right)} &= \theta
+    \end{align*}
+    \begin{align*}
+        v &= v'\sin{\arccos{\left(-\frac{V}{v'}\right)}} = (960~\text{km}\cdot\text{h}^{-1})\cdot\sin(101.4^{\circ}) = 941~\text{km}\cdot\text{h}^{-1}\\
+        t &= \frac{d}{v} = \frac{1290}{941} = 1.4~h
+    \end{align*}
+    This velocity $v = 941~\text{km}\cdot\text{h}^{-1}$ is relative to the ground and the plane is flying $11^{\circ}$ west of north.
+\end{example}
+\subsection{Constant Acceleration}
+\begin{align}
+    \vec{v}&=\vec{v}_0+\vec{a}t\\
+    \vec{r}&=\vec{r}_0+\vec{v}_0t+\frac{1}{2}\vec{a}t^2
+\end{align}
+Above is the vector form of the equations developed earlier for one-dimensional motion with constant acceleration. Each of these vector equations can be
+rewritten in its component forms. The strategies used to solve one-dimensional problems still apply in two and three dimensions.
+\begin{example}
+    Windsurfing at $7.3~\text{m}\cdot\text{s}^{-1}$ when a gust hits, accelerating the board at $0.82~\text{m}\cdot\text{s}^{-2}$ at $60^{\circ}$ to the
+    original direction. If the gust lasts $8.7~\text{s}$, what is the board's displacement during this time?
+    \begin{align*}
+        a_x &= a\cos{60^{\circ}} & a_y &= a\sin{60^{\circ}}\\
+        v_{0_x} &= v_0 & v_{0_y} &= 0\\
+        x_0 &= 0 & y_0 &= 0\\
+        x &= x_0 + v_{0_x}t + \frac{1}{2}a_xt^2 & y &= y_0 + v_{0_y} + \frac{1}{2}a_yt^2\\
+        &= v_0t + \frac{a\cos{(60^{\circ})}t^2}{2} & &= \frac{a\sin{(60^{\circ})}t^2}{2}\\
+        &= 79.0~\text{m} & &= 26.9~\text{m}
+    \end{align*}
+    \begin{equation*}
+        r = \sqrt{x^2 + y^2} = \sqrt{79.0^2 + 26.9^2} = 83~\text{m}
+    \end{equation*}
+\end{example}
+\subsection{Projectile Motion}
+When handling projectile motion, we make two assumptions in order to simplify these problems. First, we neglect any variation in the direction and magnitude of gravitational acceleration.
+Second, we neglect air resistance.\\\\ This first assumption is the same as ignoring the curvature of the Earth, as for most projectiles the displacement is relatively small compared to the Earth's radius.
+For air resistance, it varies significantly depending on the shape of the projectile as well as the ratio of surface area to mass.\\\\
+In the case of projectile motion, we redefine acceleration for Eq.'s 1.24 and 1.25 as $a_x = 0$ and $a_y = -g$. So, we can now rewrite these equations in the projectile motion form,
+\begin{align}
+    v_x &= v_{0_x}\\
+    v_y &= v_{0_y} - gt\\
+    x &= x_0 + v_{0_x}t\\
+    y &= y_0 + v_{0_y}t - \frac{1}{2}gt^2
+\end{align}
+There are two distinct, constant components within a projectile motion problem. The first is the horizontal velocity, due to the initial velocity of the projectile and the lack of a horizontal component of
+acceleration. The second is the vertical acceleration, caused by gravity acting on the projectile during flight.
+\begin{example}
+    A car moving at $31~\text{m}\cdot\text{s}^{-1}$ goes straight over a ledge $1.7~\text{m}$ high. How far from the edge does the car land?\\
+    \begin{align*}
+        v_{0_x} &= v_0 & v_{0_y} &= 0\\
+        x_0 &= 0 & y_0 &= 1.7~\text{m}\\
+    \end{align*}
+    We can now solve Eq. 1.29 for $t$,
+    \begin{equation*}
+        t=\sqrt{\frac{2y_0}{g}}=\sqrt{\frac{2(1.7)}{9.8}}=0.589~\text{s}
+    \end{equation*}
+    Using this value for time and Eq. 1.28,
+    \begin{equation*}
+        x=v_{0_x}t=(31)(0.589)=18~\text{m}
+    \end{equation*}
+\end{example}
+It is often of interest to track the path or \textbf{trajectory} of a projectile. By giving the height $y$ as a function of the horizontal position $x$, we can
+derive an equation for the predicted trajectory of a projectile given the assumptions made earlier. If we now rewrite the components of the initial velocity $\vec{v}_0$
+in trigonometric form and input them into Eq.'s 1.28 and 1.29,
+\begin{align*}
+    x&=v_0\cos{(\theta_0)}t & y&=v_0\sin{(\theta_0)}t - \frac{1}{2}gt^2
+\end{align*}
+Solving the $x$ equation for time $t$ gives
+\begin{equation*}
+    t=\frac{x}{v_0\cos{(\theta_0)}}
+\end{equation*}
+We now use this result in the equation for $y$, so
+\begin{equation*}
+    y=v_0\sin{(\theta_0)}\left(\frac{x}{v_0\cos{(\theta_0)}}\right)-\frac{1}{2}g\left(\frac{x}{v_0\cos{(\theta_0)}}\right)^2
+\end{equation*}
+Simplifying,
+\begin{equation}
+    y=x\tan{(\theta_0)}-\frac{gx^2}{2v_0^2\cos^2{(\theta_0)}} \label{eq:projectile trajectory}
+\end{equation}
+\begin{example}
+    Standing in a $2.6~\text{m}$ deep hole, $3.1~\text{m}$ from the edge of the hole, a projectile is launched from a position $1.0~\text{m}$
+    above the bottom of the hole and at an angle of $35^{\circ}$. What is the minimum speed needed to clear the edge of the hole? How far from
+    the hole's edge does it land?\\\\
+    Solving Eq. \ref{eq:projectile trajectory} for $v_0$, using the coordinates of the holes edge as $x$ and $y$,
+    \begin{align*}
+        v_0&=\sqrt{\frac{gx^2}{2\cos^2{(\theta_0)}(x\tan{(\theta_0)}-y)}}\\
+        &=\sqrt{\frac{(9.8)(3.1)^2}{2\cdot\cos^2{(35^{\circ})}\cdot((3.1)\cdot\tan{(35^{\circ})}-(1.6))}}\\
+        &=11~\text{m}\cdot\text{s}^{-1}
+    \end{align*}
+    
+\end{example}
+\newpage
+\section{Figures}
+
+\begin{figure}[H]
+    \centering
+    \input{Chapter 1 - Mechanics/figure_1_1.tex}
+    \caption{Position versus time graph, showing zero displacement.}
+    \label{fig:position-time graph 1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \input{Chapter 1 - Mechanics/figure_1_2.tex}
+    \caption{Position vector as the difference between an initial and final vector.}
+    \label{fig:position vector}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \input{Chapter 1 - Mechanics/figure_1_3.tex}
+    \caption{Vector result from taking the cross product of two vectors $\vec{a}$ and $\vec{b}$.}
+    \label{fig:cross product}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \input{Chapter 1 - Mechanics/figure_1_4.tex}
+    \caption{Resultant velocity $\vec{v}$ caused by an acceleration $\vec{a}$ applied to an object travelling with velocity $\vec{v}_0$}
+    \label{fig:vector addition}
+\end{figure}

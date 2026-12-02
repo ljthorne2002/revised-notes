@@ -1,0 +1,237 @@
+\chapter{Functions of $n$ Variables}
+\section{Vector-Valued Functions}
+Functions defined by a vector exist in the vector-valued space $\mathbb{R}^n$, within this space exists the following axes,\[x\text{-axis},y\text{-axis},\cdots,n^{th}\text{-axis}.\]
+In the 3-dimensional space $\mathbb{R}^3$, a vector-valued function can be defined on the following axes,\[x\text{-axis},y\text{-axis},z\text{-axis}.\]
+We can now begin to define some key properties for the vectors $\textbf{u}=(u_x,u_y,u_z)$ and $\textbf{v}=(v_x,v_y,v_z)$.
+\begin{enumerate}
+    \item Norm or Magnitude of \textbf{v}: 
+    \begin{equation}
+        |\textbf{v}|=\sqrt{v_x^2+v_y^2+v_z^2}
+    \end{equation}
+    \item Unit Vector of \textbf{v}:
+    \begin{equation}
+        \hat{\textbf{v}}=\frac{1}{|\textbf{v}|}\cdot|\textbf{v}|
+    \end{equation}
+    \item Dot Product of \textbf{u} and \textbf{v}:
+    \begin{equation}
+        \textbf{u}\cdot\textbf{v}=u_xv_x+u_yv_y+u_zv_z
+    \end{equation}
+    \item Angle between \textbf{u} and \textbf{v}:
+    \begin{equation}
+        \begin{aligned}
+            \cos{\theta}&=\frac{\textbf{u}\cdot\textbf{v}}{|\textbf{u}||\textbf{v}|}\\
+            |\textbf{u}||\textbf{v}|\cos{\theta}&=\textbf{u}\cdot\textbf{v}\\\\
+            \text{iff},\qquad
+            \theta&\in\left[0,\frac{\pi}{2}\right]\quad,\quad\textbf{u}\cdot\textbf{v}<0\\
+            \theta&\in\left[\frac{\pi}{2},\pi\right]\quad,\quad\textbf{u}\cdot\textbf{v}>0
+        \end{aligned}
+    \end{equation}
+    \item Non-zero vectors are perpendicular iff,
+    \begin{equation}
+        \textbf{u}\cdot\textbf{v}=0
+    \end{equation}
+\end{enumerate}
+Using the definitions above, we can now state a key relationship of the \textbf{dot product},
+\begin{equation}
+    |\textbf{u}||\textbf{v}|\cos{\theta}=u_xv_x+u_yv_y+u_zv_z
+\end{equation}
+In the $n$-dimensional space $\mathbb{R}^n$, all the rules that apply to vectors in $\mathbb{R}^3$, still hold. That is, except for the \textbf{cross product}, which cannot be performed on two 
+vectors in $\mathbb{R}^n$.\\\\
+If we define a circle as a parametrised equation with variable $t$,
+\begin{equation}
+    r(t)=(\cos t,\sin t)\quad,\quad t\in[0,2\pi],
+\end{equation}
+we can then consider such a function in the 3-dimensional space $\mathbb{R}^3$, giving the following vector-valued function of $t$,
+\begin{equation}
+    \textbf{r}(t)=(f(t),g(t),h(t)).
+\end{equation}
+This is a coordinate function of $r(t)$, which defines a curve $C$ traced out by the tip if the moving vector function $\textbf{r}(t)$.
+\textit{Examples}
+\begin{enumerate}
+    \item
+    \begin{align*}
+        \textbf{r}(t)&=\left(\frac{t-3}{t+3},\sqrt{t-2},\ln\left(16-t^2\right)\right)\\\\
+        \text{Domain}&:\quad t\ne3,t\ge2,-4<t<4\\
+        &\therefore 2 \le t \le 4\\
+        \text{So,}\quad D&=\{t\in\mathbb{R}^3:2 \le t \le 4\}
+    \end{align*}
+    \item
+    \begin{align*}
+        \textbf{r}(t)=(t\cos(t),t,t\sin(t))\qquad,\qquad t\ge0
+    \end{align*}
+    The above function defines the $y$-coordinate as equal to $t$, and thus defines a path in the $xz$-plane. So, the following can be stated about the path $\textbf{v}=(x,z)$,
+    \begin{align*}
+        \textbf{v}&=(t\cos(t),t\sin(t))\\
+        &=t(\cos(t),\sin(t))\qquad,\qquad t\ge0.
+    \end{align*}
+    If we define $y$ in the following way,
+    \begin{equation*}
+        y=t(\cos(t),\sin(t)),
+    \end{equation*}
+    then we get the level curve for the function $\textbf{r}(t)$, which in this case is a spiral expanding out from the origin projected in the $xz$-plane. See Figure \ref{fig:level_parametric_spiral})\\\\
+    When this level curve is then extended as the $y$-axis is drawn in the 3D space $\mathbb{R}^3$, we see a conic spiral with a radius that is increasing at a rate that is directly proportional to the parameter $t$. See Figure \ref{fig:parametric_spiral}
+\end{enumerate}
+
+\section{Functions of Two Variables}
+\begin{align*}
+    f:D&\longrightarrow\mathbb{R}\\
+    (x,y)&\longmapsto f(x,y)
+\end{align*}
+Here, $D$ is the \textbf{domain} of the function which is subset of $\mathbb{R}^2$, that is $D\subseteq\mathbb{R}^2$. When $f$ is a function of two variables then,
+\begin{equation*}
+    \text{graph}(f)=\{(x,y,f(x,y)):(x,y)\in D\},
+\end{equation*}
+which defines a \textbf{surface} $(S)$ in $\mathbb{R}^3$. This can also be written in the following way,
+\begin{equation*}
+    S:z=f(x,y)\quad,\quad\text{for }(x,y)\in D.
+\end{equation*}
+And if we think of $\mathbb{R}^2$ as the plane in $\mathbb{R}^3$ defined by $z=0$, then $z=f(x_0,y_0)$ gives the distance of the surface above or below the plane at the point $(x_0,y_0)$.\\\\
+For example, the function \[f(x,y)=x^2+y^2\] defines what is called a \textbf{paraboloid}. See Figure \ref{fig:paraboloid}
+\subsection{Level Curves}
+If $f$ is a function of two variables, the set of points $(x,y)$ in $D$ satisfying the equation,\[f(x,y)=k,\]where $k$ is some real constant, defines a curve in $D$ called a \textbf{level curve} of $f$.\\\\Such curves can be defined as consisting of all the points in $D$ for which the corresponding points on the surface defined by $f$ are at the same level, i.e. at height $|k|$ above or below the $xy$-plane. If\[k\notin R(f)\Longrightarrow\text{level curve D.N.E.}\] Level curves give information about any surface in $\mathbb{R}^3$ in a two dimensional form.\\\\e.g. the paraboloid $f(x,y)=x^2+y^2$ has level curves spreading out in concentric circles from its origin. See Figure \ref{fig:1_3}\\\\
+If,\\
+\indent $k>0$, the level curve is defined by $f(x,y)=k$\\
+\indent $k=0$, the level curve is the single point $0$\\
+\indent $k<0$, the level curve D.N.E.\\\\
+Examples:
+\begin{enumerate}
+    \item .
+    \begin{align*}
+        f(x,y)&=\sqrt{1-x^2-y^2}\\
+        0&\le 1-x^2-y^2\\
+        1&\le x^2+y^2
+    \end{align*}
+    \begin{center}
+        This gives a circle centred at the origin with $r=1$
+    \end{center}
+    \begin{align*}
+        k&=\sqrt{1-x^2-y^2}\\
+        k^2&=1-x^2-y^2\\
+        1-k^2&=x^2+y^2\\
+        \therefore\text{level curve}&\ne\emptyset
+    \end{align*}
+    \begin{align*}
+        \text{If}&\qquad k\ge0\\
+        \text{And}&\qquad 1-k^2\ge0\\
+        \text{So}&\qquad 1\ge k^2\\\\
+        \Rightarrow&\qquad1\ge|k|\\
+        \text{So}&\qquad 0 \le k \le 1
+    \end{align*}
+    If,
+    \begin{align*}
+        z&=\sqrt{1-x^2-y^2}\\
+        \Rightarrow z^2&=1-x^2-y^2\\
+        \Rightarrow 1&=z^2+y^2+x^2\quad,\quad z\ge0
+    \end{align*}
+    \item .
+    \begin{align*}
+        f(x,y)&=6-3x-2y\\
+        \Rightarrow k&=6-3x-2y
+    \end{align*}
+    For,
+    \begin{align*}
+        k&=-6,\quad0,\quad6,\quad12\\
+        k&=0:\\
+        &\Rightarrow 6-3x-2y=0\\
+        &\Rightarrow 3x+2y=6\\
+        &\Rightarrow 2y=6-3x\\
+        &\therefore y=3-\frac{3}{2}x
+    \end{align*}
+    \begin{center}
+        These lines give the \textbf{level curves} of the function at the given values of $k$.
+    \end{center}
+\end{enumerate}
+\section{Functions of Three or More Variables}
+\[\text{Let} \quad D\subset\mathbb{R}^3\]
+A function of three variables assigns $(x,y,z) \in D$ a real number $f(x,y,z)$,
+\begin{align*}
+    f:D&\longrightarrow\mathbb{R}^3\\
+    (x,y,z)&\longmapsto f(x,y,z)
+\end{align*}
+Where $D$ is the domain of the function. Given a subset $D$ of $\mathbb{R}^n$, a function of $n$ variables with a domain $D$ is a rule that assigns to each $(x_1,x_2,\cdots,x_n) \in D$ a real number $f(x_1,x_2,\cdots,x_n)$
+\begin{align*}
+    f:D&\longrightarrow\mathbb{R}^n\\
+    (x_1,x_2,\cdots,x_n) &\longmapsto f(x_1,x_2,\cdots,x_n)
+\end{align*}
+Generally, if\[f:D\longrightarrow\mathbb{R}\]is a function of $n$ variables with domain $D\subseteq\mathbb{R}^n$, then its graph is an $n$-dimensional hypersurface in $\mathbb{R}^{n+1}$.\\\\
+For such a function, given a constant $k\in\mathbb{R}$, the subset\[S=\{(x_1,x_2,\cdots,x_n) \in D:f(x_1,x_2,\cdots,x_n)=k\] of $D$ is called a \textbf{level surface} (i.e. a level curve when $n=2$) of $f$.\\\\
+If $f:\mathbb{R}^3\rightarrow\mathbb{R}$ is a function of three variables defined by, \[f(x,y,z)=x^2+y^2+z^2,\] then for every $k>0$ the level surface, \[S=\{(x,y,z)\in\mathbb{R}:x^2+y^2+z^2=k\},\] is a sphere in $\mathbb{R}^3$ with a centre at $(0,0,0)$ and $r=\sqrt{k}$.\newpage
+\section{Elementary Limits}
+As $x \to a \quad,\quad f(x) \to L$, that is,
+\begin{equation}
+    \lim_{x \to a}f(x)=L.    
+\end{equation}
+\[\text{If }\lim_{x \to a^-}f(x)\ne\lim_{x \to a^+}f(x)\Rightarrow\lim_{x \to a}f(x)\ne L.\]
+\[\text{Iff }\lim_{x \to a^-}f(x)=\lim_{x \to a^+}f(x)\Rightarrow\lim_{x \to a}f(x)=L.\]
+A function of $x$ that has a limit equal to infinity $(\infty)$ is asymptotically related to the line $x=a$. That is, \[\text{Iff }\lim_{x \to a^+}f(x)=\infty\Rightarrow\text{ asymptote at }x=a\]
+\subsection{Limit of a Parametrised Equation}
+\[\lim_{t \to a}\textbf{r}(t)=\left(\lim_{t \to a}f(t),\lim_{t \to a}g(t),\lim_{t \to a}h(t)\right)\] If and only if the limits of the individual coordinate functions exist, e.g.\[\lim_{t\to\infty}\left(e^{-t},\frac{t-1}{t+1},\frac{1}{t^2}\right)=(0,1,0).\]
+Examples
+\begin{enumerate}
+    \item One Sided Limit
+    \begin{align*}
+        &\lim_{x \to 1^-}\frac{x+2}{x-1}=\infty,\\\\
+        &\because x\to1^-,\\
+        &\Rightarrow x-1\to0,\\
+        &\text{and }x-1<0,\\
+        &\text{while }x+2>0.
+    \end{align*}
+    \item Limit as $x\to\infty$
+    \begin{align*}
+        &\lim_{x\to\infty}\frac{2x^3+7x^2+4}{3x^3-x}\\
+        =&\lim_{x\to\infty}\frac{x^3\left(2+\frac{7}{x}+\frac{4}{x^3}\right)}{x^3\left(3-\frac{1}{x^2}\right)}\\
+        =&\lim_{x\to\infty}\frac{\left(2+\frac{7}{x}+\frac{4}{x^3}\right)}{\left(3-\frac{1}{x^2}\right)}\\
+        =&\frac{2}{3}
+    \end{align*}
+    The above is only true in the case of limits to infinity because quotients with a denominator equal to infinity are evaluated as 0. The same solution can be reached using \textit{L'Hospital's Rule}.
+    \item Squeeze Theorem
+    \begin{align*}
+        &\lim_{x\to0}x\sin\frac{1}{x}\\
+        \Rightarrow&-x\le x\sin\frac{1}{x}\le x\\
+        \Rightarrow&\lim_{x\to0^+}x\sin\frac{1}{x}=0\because-x\to0\text{ and }x\to0\\
+        \Rightarrow&\lim_{x\to0^-}x\sin\frac{1}{x}=0\because-x\to0\text{ and }x\to0\\
+        \therefore&\lim_{x\to0}x\sin\frac{1}{x}=0
+    \end{align*}
+\end{enumerate}
+\begin{definition}[Precise definition of a limit]
+Let $f(x)$ be defined on an open interval about $x_0$, except possibly at $x_0$ itself. We say that the 
+\textbf{limit of \textit{f(x)} as \textit{x} approaches \textit{x}$_0$ is the number \textit{L}}, and write 
+\[\lim_{x \to x_0}f(x)=L\] if, for every number $\varepsilon>0$, there exists a corresponding number $\delta>0$ 
+such that for all $x$, \[0<|x-x_0|<\delta\qquad\Longrightarrow\qquad|f(x)-L|<\varepsilon.\] See Figure \ref{fig:1_4}
+\end{definition}
+\section{Figures}
+\begin{figure}[H]
+\centering
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \includegraphics[width=0.6\textwidth]{Chapter 1 - Functions of n Variables/level_parametric_spiral.png}
+        \caption{Level curve for a parametric spiral in $\mathbb{R}^2$}
+        \label{fig:level_parametric_spiral}
+    \end{subfigure}
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \includegraphics[width=0.6\textwidth]{Chapter 1 - Functions of n Variables/parametric_spiral.png}
+        \caption{Projection of a parametric spiral into $\mathbb{R}^3$}
+        \label{fig:parametric_spiral}
+    \end{subfigure}
+    \caption{$\textbf{r}(t)=(t\cos(t),t,t\sin(t))\quad,\quad t\ge0$}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Chapter 1 - Functions of n Variables/paraboloid.png}
+    \caption{Standard paraboloid in $\mathbb{R}^3$}
+    \label{fig:paraboloid}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Chapter 1 - Functions of n Variables/level_paraboloid.png}
+    \caption{Level curves of a paraboloid in $\mathbb{R}^2$}
+    \label{fig:1_3}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \input{Chapter 1 - Functions of n Variables/figure_1_4}
+    \caption{Graphical representation of the precise definition of a limit}
+    \label{fig:1_4}
+\end{figure}
+\FloatBarrier

@@ -1,0 +1,108 @@
+\documentclass{report}
+\usepackage[a4paper, total={6in, 9in}]{geometry}
+\usepackage
+{
+    graphicx,
+    amssymb, amsmath, amsthm,
+    tikz,
+    setspace,
+    pgfplots,
+    fancyhdr,
+    placeins,
+    float,
+    enumitem,
+    subcaption,
+    multicol,
+    esint,
+    xcolor,
+    polynom,
+    hyperref,
+    thmtools
+}
+\usetikzlibrary{intersections, pgfplots.fillbetween}
+
+\title{Multivariable Calculus}
+\author{Lachlan Thorne}
+\date{}
+\newtheorem*{lhospital}{L'Hopital's Rule}
+\newtheorem*{dotrule}{The Dot Product Rule}
+\newtheorem*{crossrule}{The Cross Product Rule}
+\newtheorem*{clairuts}{Clairut's Theorem}
+\newtheorem*{extremevalue}{Extreme Value Theorem}
+\newtheorem*{lagrange}{Lagrange Multiplier Theorem}
+\newtheorem*{meanvalueint}{Mean Value Theorem for Definite Integrals}
+\newtheorem*{derivofint}{The Derivative of an Integral}
+\newtheorem*{eval}{The Evaluation Theorem}
+\setlist[enumerate]{label=\roman*.}
+
+\theoremstyle{definition}
+\newtheorem{example}{Example}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+
+
+\newcommand{\dv}[2]{\frac{d#1}{d#2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\RR}[1]{\mathbb{R}^{#1}}
+\newcommand{\norm}[1]{|\vec{#1}|}
+
+\pgfdeclarelayer{pre main}
+\pgfsetlayers{pre main, main}
+
+\pgfplotsset{compat = 1.18}
+
+\begin{document}
+
+\pagestyle{fancy}
+
+\fancyhf{}
+\fancyfoot[L]{\thepage}
+\fancyhead[L]{\footnotesize \leftmark \\ \rightmark}
+\renewcommand{\headrulewidth}{0.1pt}
+
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[L]{\thepage}%
+    \fancyhead[L]{MATHEMATICAL THEORY AND METHODS}%
+    \renewcommand{\headrulewidth}{0.1pt}%
+    }
+
+\maketitle
+
+\pagenumbering{roman}
+
+\newpage
+\tableofcontents
+\thispagestyle{empty}
+\addcontentsline{toc}{chapter}{Contents}
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    All figures can be found at the end of the relevant chapter.
+\end{center}
+
+\newpage
+\addcontentsline{toc}{chapter}{Examples}
+\listoftheorems[
+    ignoreall,
+    show={example},
+    title={Examples}
+]
+
+\clearpage
+
+\pagenumbering{arabic}
+
+\include{Chapter 1 - Functions of n Variables/main_body}
+
+\include{Chapter 2 - Limits, Continuity, and Derivatives/main_body}
+
+\include{Chapter 3 - Maxima and Minima/main_body}
+
+\include{Chapter 4 - Linear Approximation and Taylor Polynomials/main_body}
+
+\include{Chapter 5 - Single Variable Integration/main_body}
+
+\include{Chapter 6 - Multiple Integrals/main_body}
+
+\end{document}

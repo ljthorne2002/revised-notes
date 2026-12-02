@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=2]
+\coordinate (O) at (0,0);
+\coordinate (a) at (3,0);
+\coordinate (b) at (0,2);
+\coordinate (c) at (3,2);
+
+\draw[->] (O) -- (4,0) node [at end, below right] {$x$};
+\draw[->] (O) -- (0,3) node [at end, above left] {$y$};
+
+\draw[thick] (O) -- (a) node [midway, below] {$L_1$};
+\draw[thick] (a) -- (c) node [midway, right] {$L_2$};
+\draw[thick] (b) -- (c) node [midway, above] {$L_3$};
+\draw[thick] (O) -- (b) node [midway, left] {$L_4$};
+
+\filldraw[fill = black] (a) circle (1 pt) node [below] {3};
+\filldraw[fill = black] (b) circle (1 pt) node [left] {2};
+
+\end{tikzpicture}

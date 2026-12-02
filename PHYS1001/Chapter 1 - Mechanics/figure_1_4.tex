@@ -1,0 +1,11 @@
+\begin{tikzpicture} [scale = 3]
+    \coordinate (O) at (0,0);
+    \coordinate (v) at (2,2);
+    \coordinate (a) at (1.5,0.5);
+
+    \draw[->, blue] (O) -- (v) node [midway, above left] {$\vec{v}_0$};
+    \draw[->, red] (v) -- (a) node [midway, right] {$\Delta \vec{v} = \vec{a}\Delta t$};
+    \draw[-stealth] (O) -- (2,0) node [at end, below right] {$x$};
+    \draw[-stealth] (O) -- (0,2) node [at end, above left] {$y$};
+    \draw[->] (O) -- (a) node [midway, below right] {$\vec{v} = \vec{v}_0+\vec{a}\Delta t$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[declare function={f(\x)=sin(2*\x r);},scale = 2.5]
+    \draw [stealth-stealth] (0,-1) -- (0,1) node [at end, above left] {$y$};
+    \draw [stealth-stealth, name path = x] ({-3*pi/4},0) -- ({3*pi/4},0) node [at end, below right] {$x$};
+
+    \draw [domain= -pi/2:pi/2, samples=100, red, name path = sin] plot (\x,{f(\x)});
+
+    \tikzfillbetween[of = sin and x, on layer = pre main]{orange, opacity = 0.3}
+\end{tikzpicture}

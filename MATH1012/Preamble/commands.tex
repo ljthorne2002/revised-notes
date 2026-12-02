@@ -1,0 +1,23 @@
+\newcommand{\Span}[1]{\operatorname{span}(#1)}
+\newcommand{\dv}[2]{\frac{d#1}{d#2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\R}[1]{\mathbb{R}^{#1}}
+\newcommand{\rowsp}[1]{\operatorname{rowsp}(#1)}
+\newcommand{\colsp}[1]{\operatorname{colsp}(#1)}
+\newcommand{\mxn}[2]{#1\times#2}
+\newcommand{\bv}[1]{\mathbf{#1}}
+\newcommand{\setnot}[2]{\left\{#1\;\middle|\;#2\right\}}
+\newcommand{\nullsp}[1]{\operatorname{nullsp}(#1)}
+\newcommand{\function}[5]{#1:\mathbb{R}^{#2}&\longrightarrow\mathbb{R}^{#3} \\ #4&\longmapsto#5}
+\newcommand{\intextfunc}[5]{#1:\mathbb{R}^{#2}\rightarrow\mathbb{R}^{#3}:#4\mapsto#5}
+\newcommand{\comp}[2]{#1\circ#2}
+\newcommand{\antdv}[3]{\left[#1\right]^{#3}_{#2}}
+
+\renewcommand{\*}[2]{#1\cdot#2}
+
+%Augmented matrix environment
+\NewDocumentEnvironment{augma}{o}{%
+    \left[\hskip-\arraycolsep\begin{array}{*{#1}{c}|c}%
+        }{%
+            \end{array}\hskip-\arraycolsep\right]%
+            }

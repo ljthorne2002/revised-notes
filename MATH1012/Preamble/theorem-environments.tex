@@ -1,0 +1,32 @@
+\theoremstyle{definition}
+
+\declaretheoremstyle[
+    bodyfont=\normalfont,
+    notefont=\mdseries\slshape,
+    notebraces={}{},
+    headformat=\NAME\ \NUMBER\ifx\NOTE\empty\else\ --\NOTE\fi
+]{emdashstyle}
+
+\declaretheorem[
+    style=emdashstyle, 
+    name=Theorem,
+    numberwithin=chapter
+]{theorem}
+
+\renewcommand{\theHtheorem}{\theHchapter.\arabic{theorem}}
+
+\declaretheorem[
+    style=emdashstyle, 
+    name=Example,
+    numberwithin=chapter
+]{example}
+
+\renewcommand{\theHexample}{\theHchapter.\arabic{example}}
+
+\declaretheorem[
+    style=emdashstyle, 
+    name=Definition,
+    numberwithin=chapter
+]{definition}
+
+\renewcommand{\theHdefinition}{\theHchapter.\arabic{definition}}

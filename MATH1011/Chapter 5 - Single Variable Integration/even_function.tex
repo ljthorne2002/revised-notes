@@ -1,0 +1,8 @@
+\begin{tikzpicture}[declare function={f(\x)=-cos(2*\x r);},scale = 2.5]
+    \draw [stealth-stealth] (0,-1) -- (0,1) node [at end, above left] {$y$};
+    \draw [stealth-stealth, name path = x] ({-3*pi/4},0) -- ({3*pi/4},0) node [at end, below right] {$x$};
+
+    \draw [domain= (-3*pi)/4:(3*pi)/4, samples=100, red, name path = cos] plot (\x,{f(\x)});
+
+    \tikzfillbetween[of = cos and x, on layer = pre main]{orange, opacity = 0.3}
+\end{tikzpicture}

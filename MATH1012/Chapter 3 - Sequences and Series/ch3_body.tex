@@ -1,0 +1,95 @@
+\chapter{Sequences and Series}
+\section{Sequences}\label{sec:Sequences}
+\begin{definition}[Infinite sequences]
+    Intuitively, we define a sequence as an \textit{infinite string} of numbers. A sequence can be denoted in the following way,
+    \begin{equation}
+        (a_1,a_2,a_3,\cdots)=(a_n)=(a_n)^{\infty}_{n=1}.
+    \end{equation}
+    Sometimes the first element is denoted as $a_0$ and the sequence is written as,
+    \begin{equation}
+        (a_0,a_1,a_2,\cdots)=(a_n)^{\infty}_{n=0}.
+    \end{equation}
+    Sometimes the first element is denoted as $a_m$ and the sequence is written as,
+    \begin{equation}
+        (a_m,a_{m+1},a_{m+2},\cdots)=(a_n)^{\infty}_{n=m}.
+    \end{equation}
+\end{definition}
+\begin{definition}[Limits of sequences]
+    Let $(a_n)$ be a sequence and $L$ be a real number. We say that $(a_n)$ has a \textit{limit} $L$ if we make $a_n$ arbitrarily close to $L$ by taking $n$ to be sufficiently large. We denote this by
+    \begin{equation}
+        \lim_{n\to\infty}a_n=L.
+    \end{equation}
+    We say that $(a_n)$ is \textit{convergent} if $\lim_{n\to\infty}a_n$ exists; otherwise we say that $(a_n)$ is \textit{divergent}.
+\end{definition}
+\begin{theorem}[Limit laws for sequences]
+    Let $(a_n)$ and $(b_n)$ be convergent sequences with $\displaystyle\lim_{n\to\infty}a_n=a$ and $\displaystyle\lim_{b\to\infty}b_n=b$.
+        \begin{enumerate}
+        \item $\displaystyle\lim_{n\to\infty}\left(a_n \pm b_n\right)=a \pm b$
+        \item $\displaystyle\lim_{n\to\infty}\left(ca_n\right)=ca$ for any constant $c\in\mathbb{R}$
+        \item $\displaystyle\lim_{n\to\infty}\left(a_n b_n\right)=ab$
+        \item If $b\ne0$ and $b_n\ne0$, for all $n$ then $\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n}=\frac{a}{b}$
+    \end{enumerate}
+\end{theorem}
+\begin{theorem}[Squeeze theorem for sequences]
+    Let $(a_n),(b_n)$ and $(c_n)$ be sequences such that $\displaystyle\lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=a$ and $a_n \le b_n \le c_n$ for all sufficiently large $n$. Then the sequence $(b_n)$ is also convergent
+    and
+    \begin{equation}
+        \lim_{n\to\infty}a_n\le\lim_{n\to\infty}b_n\le\lim_{n\to\infty}c_n \Longleftrightarrow \lim_{n\to\infty}b_n=a
+    \end{equation}
+\end{theorem}
+\begin{definition}[Diverging to infinity]
+    We say that the sequence $(a_n)$ \textit{diverges} to $\infty$ if given any positive number $M$ we can always find a point in the sequence after which all terms are greater than $M$. We denote this by
+    $\displaystyle\lim_{n\to\infty}a_n=\infty$ or $a_n\to\infty$. \\Similarly, we say that $(a_n)$ \textit{diverges} to $-\infty$ if given any negative number $M$ we can always find a point in the sequence after
+    which all terms are less than $M$. We denote this by $\displaystyle\lim_{n\to\infty}a_n-\infty$ or $a_n\to-\infty$.
+\end{definition}
+\begin{example}[Checking convergence for a sequence]
+    \begin{equation*}
+        a_n = \frac{1}{n^p}
+    \end{equation*}
+    So, for convergence, we check
+    \begin{equation*}
+        \lim_{n\to\infty}a_n = \lim_{n\to\infty}\frac{1}{n^p},
+    \end{equation*}
+    for $p>0$, $p=0$, and $p<0$. So,
+    \begin{align*}
+        \text{For } p>0 &\Longrightarrow \text{if } p=1 \text{ gives } \frac{1}{n}\to0 \text{ as } n\to\infty,\\\\
+        \text{For } p<0 &\Longrightarrow \text{if } p=-1 \text{ gives } \frac{1}{n^{-1}}=n\to\infty \text{ as } n\to\infty,\\\\
+        \text{For } p=0 &\Longrightarrow \text{gives } \frac{1}{n^0} \to1 \text{ as } n\to\infty.
+    \end{align*}
+\end{example}
+\begin{example}[Find the limit of the following function]
+    \begin{equation*}
+        a_n = \frac{n^2 + 2n + 4}{3n^2 + 1}
+    \end{equation*}
+    So, we have the following limit,
+    \begin{align*}
+        \lim_{n\to\infty}\frac{n^2 + 2n + 4}{3n^2 + 1} &= \lim_{n\to\infty} \frac{1 + (2/n) + (4/n^2)}{3 + (1/n^2)}\\
+        &= \frac{1 + 0 + 0}{3 + 0}\\
+        &= \frac{1}{3}
+    \end{align*}
+\end{example}
+\begin{definition}[Bounded sequences]\leavevmode
+    \begin{enumerate}
+        \item A sequence $(a_n)$ is \textbf{bounded above} if there exists a number $U$ such that $a_n \le U$ for all $n$ in the index set
+        $\mathbb{N}$. That is,
+        \begin{equation}
+            a_n \text{ is bounded above if }\;\exists\,U\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{N}\,,\;a_n \le U
+        \end{equation}
+        \item A sequence $(a_n)$ is \textbf{bounded below} if there exists a number $L$ such that $a_n \ge L$ for all $n$ in the index set
+        $\mathbb{N}$. That is,
+        \begin{equation}
+            a_n \text{ is bounded below if }\;\exists\,L\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{N}\,,\;a_n \ge L
+        \end{equation}
+        \item A sequence $(a_n)$ is defined as \textbf{bounded} if it has an \textit{upper} and \textit{lower} bound. That is,
+        \begin{equation}
+            a_n \text{ is bounded if }\;\exists\,L,U\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{N}\,,\;L \le a_n \le U
+        \end{equation}
+    \end{enumerate}
+\end{definition}
+For \textit{bounded sequences}, there are two important bounds that must be defined. They are the \textbf{least upper bound} and the
+\textbf{greatest lower bound}. Also known as the \textbf{supremum} and \textbf{infimum}.
+\section{Infinite Series}\label{sec:Infinte series}
+
+\section{Power Series}\label{sec:Power series}
+
+\section{Fourier Series}\label{sec:Fourier series}

@@ -1,0 +1,172 @@
+\chapter{Heat and Thermodynamics}
+\section{Temperature and Heat}
+\subsection{Heat, Temperature, and Thermodynamic Equilibrium}
+We now outline some key concepts that form the foundation of thermodynamics.
+\begin{enumerate}
+    \item Thermal Equilibrium: A system is in \textbf{thermal equilibrium} when no macroscopic changes in temperature are observed.
+     That is, two systems are at the same temperature if they are in thermal equilibrium.
+    \item Thermal Contact: Two systems are in \textbf{thermal contact} if energy in the form of heat can be
+     exchanged between them.
+    \item Thermally Insulated: Two systems are \textbf{thermally insulated} if they are not in
+     thermal contact. That is, if a system does not exchange heat with its
+     surroundings, it is thermally insulated. Note that perfect insulation is an idealisation.
+\end{enumerate}
+These concepts lead to the what is known as the ``\textbf{zeroth law of thermodynamics}'':
+\begin{center}
+    \emph{Two systems that are in equilibrium with a third are in equilibrium with each other.}
+\end{center}
+In thermodynamics temperature is measured using thermometers, which rely on physical
+properties that vary predictably with temperature. One of the most versatile thermometers 
+is the \textbf{constant-volume gas thermometer}, in which the pressure of a gas provides 
+an indication of temperature. Such gas thermometers function over an incredibly wide range 
+of temperatures, and provide a practical approximation of the ideal gas temperature scale,
+which underlies the definition of the Kelvin scale. In gereral however, a thermometer is 
+a system with a conveniently observed macroscopic property that changes with temperature.\\\\
+The most common scale for measuring temperature is the Celsius scale. The Kelvin scale is 
+directly related to the celsius scale, with an increment of one degree Celsius
+corresponding to an increment of one Kelvin. A similar relationship exists between the 
+Farenheit and Rankine scales, where an increment of one degree Farenheit is equal to an
+increment of one degree Rankine. For changing between all these different units, 
+we have the following formulas,\\
+\begin{align}\label{eq:celsius in terms of kelvin}
+    &T_C=T-273.15,\\\nonumber\\
+    &\begin{aligned}\label{eq:farenheit in terms of kelvin}
+        T_F&=\frac{9}{5}T_C+32\\
+        &=\frac{9}{5}(T-273.15)+32,
+    \end{aligned}\\\nonumber\\
+    &\begin{aligned}\label{eq:rankine in terms of kelvin}
+        T_R&=T_F+459.67\\
+        &=\bigg[\frac{9}{5}(T-273.15)+32\bigg]+459.67\\
+        &=\frac{9}{5}T.
+    \end{aligned}
+\end{align}
+Heat and temperature are distinct concepts. Temperature is a measure of the average kinetic energy of the particles in a system,
+whereas heat refers to the transfer of energy between systems due solely to a temperature difference.
+More precisely, heat describes energy in transit. Evaluating heat transfer within a system does not imply that an object ``contains heat'';
+rather, it indicates that the internal (thermal) energy of the object has changed. This distinction leads naturally to the concepts of
+heat capacity and specific heat.
+\subsection{Heat Capacity and Specific Heat}
+Since temperature and energy are related concepts, the amount of heat energy $Q$ transferred to an object is directly proportional to the
+resultant temperature change $\Delta T$,
+\begin{equation}\label{eq:heat energy and temperature change}
+    Q\propto\Delta T.
+\end{equation}
+To express this quantitatively, we introduce a constant of proportionality. In this case, this constant is the \textbf{heat capacity} $C$ of an object,
+which characterises how much heat energy is required to change the temperature of an object,
+\begin{equation}\label{eq:heat energy in terms of heat capacity}
+    Q=C\Delta T.
+\end{equation}
+Since we know that heat is a measure of energy transfer, it follows that units of heat capacity are J/K. The heat capacity of an object is 
+dependent on its mass and the substance from which it is made. In thermodynamics, different substances can be characterised by their 
+\textbf{specific heat} $c$, which is the amount of energy required to raise the temperature of a unit mass of a substance by 1 Kelvin. More precisely, 
+it is an objects heat capacity per unit mass, Jkg$^{-1}$K$^{-1}$. So, our equation for heat becomes,
+\begin{equation}\label{heat energy in terms of specific heat}
+    Q=mc\Delta T.
+\end{equation}
+By doing some basic algebra with our units, we can now see that heat has units of joules J. However, there are other
+units that are used to measure thermal energy in a system. These are the \textbf{calorie} (cal) and the
+\textbf{British thermal unit} (Btu), and are defined as follows,
+\begin{align*}
+    1 \ \text{cal} &= 4.184 \ \text{J} & 1 \ \text{Btu} &= 1054 \ \text{J}\\
+    \text{So,} \qquad Q_{\text{cal}} &= \left(\frac{1}{4.184}\right)mc\Delta T & Q_{\text{Btu}}&=\left(\frac{1}{1054}\right)mc\Delta T
+\end{align*}
+\begin{example} The initial temperature in a water heater is $18^{\circ}$C. If the heater holds 150kg of water, how much energy
+    will it take to bring it up to $50^{\circ}$C? If the energy is supplied by a 5.0kW electric heating element, how long will it take?\\
+    \begin{align*}
+        &\begin{matrix}
+            T_0=18^{\circ}\text{C}&T_f=50^{\circ}\text{C}\\
+            m=150\text{ kg}&P=5.0\times10^3\text{ W}\\
+            c=4184\text{ J}/\text{kgK} 
+        \end{matrix}\\\\
+    \end{align*}
+    So, our solution is as follows,
+    \begin{align*}
+        Q&=mc\Delta T &P&=\frac{Q}{\Delta t}\\
+        &=mc(T_f-T_0) &\Rightarrow\Delta t&=\frac{Q}{P}\\
+        &=(150)(4184)(50-18) &\Rightarrow\Delta t&=\frac{mc\Delta t}{P}\\
+        \therefore Q&=2.0\times10^7\text{ J} &\therefore\Delta t&=4000\text{ s}
+    \end{align*}
+\end{example}
+Through experimentation, it is clear that for common materials around room temperature, specific heat $c$ is nearly constant over a substantial temperature range. But, this does
+not hold for very low temperatures. In these cases, specific heat varies signifcantly with temperature. So, we must account for this by rewriting Equation 2.6 in terms of
+infinitesimal heat flows $dQ$ and corresponding temperature changes $dT$,
+\begin{equation}\label{heat energy at incredibly low temperatures}
+    dQ=mc(T)dT,
+\end{equation}
+where specific heat is now a function of temperature. So, if we integrate both sides, we get the following equation for liquids and solids over a wide range of temperatures,
+\begin{equation}\label{eq:general formula for heat energy}
+    Q=\int dQ=\int mc(T)dT.
+\end{equation}
+When objects at different temperatures are in thermal contact, and are insulated from outside input, we can see that heat flows from the hotter object to the cooler object until they reach a state
+of \textbf{thermodynamic equilibrium}. In this situation, we can see that all the energy leaving the hotter object ends up in the cooler object. This gives us the following relationship,
+\begin{equation}\label{eq:thermodynamic equilibrium}
+    \begin{aligned}
+        Q_1&+Q_2&&=0,\\
+        \Rightarrow m_1c_1\Delta T_1&+m_2c_2\Delta T_2&&=0.
+    \end{aligned}
+\end{equation}
+An important note is that the flow of heat from the hotter object is always negative, giving opposite signs within the equation. That is, outflow from the hotter object is always negative (loss of energy), while inflow to the
+cooler object is always positive (gaining energy).
+\begin{example}Aluminium frying pan with mass 2.3 kg is at 160$^\circ$C when it's plunged into a sink containing 8.0 kg of water at 32$^\circ$C. Assuming that none of the water boils and that no heat is lost to the surroundings,
+    find the equilibrium temperature.
+    \begin{equation*}
+        \begin{matrix}
+            m_p=2.3\text{ kg},&T_p=160^{\circ}\text{C},&c_p=900\text{Jkg}^{-1}\text{K}^{-1}\\\\
+            m_w=8.0\text{ kg},&T_w=30^{\circ}\text{C},&c_w=4184\text{Jkg}^{-1}\text{K}^{-1}
+        \end{matrix}
+    \end{equation*}
+    So, Equation \ref{eq:thermodynamic equilibrium} becomes $m_pc_p(T-T_p)+m_wc_w(T-T_w)=0$. Solving this relationship for the equilibrium temperature $T$ gives,
+    \begin{align*}
+        T&=\frac{m_pc_pT_p+m_wc_wT_w}{m_pc_p+m_wc_w}\\
+        &=\frac{(2.3)(900)(160)+(8.0)(4184)(30)}{(2.3)(900)+(8.0)(4184)}\\
+        &=38^{\circ}\text{C}
+    \end{align*}
+\end{example}
+\newpage
+\subsection{Heat Transfer}
+We begin this section with discussion on conduction. Conduction can be defined as \textbf{heat transfer through direct physical contact}. This is not the same as thermal contact. The
+process of conduction is characterised as \textbf{thermal conductivity} $k$, which has units Wm$^{-1}$K$^{-1}$.\\\\Figure \ref{fig:conduction in a slab} shows a slab of thickness $\Delta x$ and area $A$.
+One side is at a temperature $T$ while the other is at $T+\Delta T$. The temperature difference represented by $\Delta T$ drives the conductive heat flow through the slab. The heat flow is dependent
+on all the properties listed above as well as the thermal conductivity of the slab $k$. However, the thicker the slab, the higher the resistance to heat flow, making thickness and heat flow inversely
+related. From this, we get the following equation for conductive heat flow in a slab consisting of one material,
+\begin{equation}\label{eq:conductive heat flow}
+    H=-kA\frac{\Delta T}{\Delta x}.
+\end{equation}
+Where $H$ is equal to the derivative of heat energy $Q$ with respect to time $t$, \[H=\frac{dQ}{dt}.\]
+For a more general expression of conductive heat flow in more complex shapes, we instead write $\Delta T/\Delta x$ as the derivative $dT/dx$ and then integrate to find the heat flow. 
+This leads to the differential form of conductive heat flow,
+\begin{equation}\label{eq:differential form of conductive heat flow}
+    H=-kA\frac{dT}{dx}.
+\end{equation}
+Because of this relationship, our integral for finding conductive heat flow is,
+\begin{equation}\label{eq:integral for conductive heat flow}
+    \int_{T_1}^{T_2}\ dT=-\int_{x_1}^{x^2}\frac{H}{kA}\ dx=\int_{x_2}^{x_1}\frac{H}{kA}\ dx=H\int_{x_2}^{x_1}\frac{1}{kA}\ dx.
+\end{equation}
+Example 2.5 will explore this version of conductive heat flow.
+\begin{example}A lake with a flat bottom and steep sides has surface area 1.5 km$^2$ and is 8.0 m deep. On a summer day, the surface water temperature is 30$^{\circ}$C while the bottom 
+    temperature is 4.0$^{\circ}$C. Whats the rate of heat conduction through the lake?
+    \begin{equation*}
+        \begin{matrix}
+            A=1.5\times 10^6 \text{ m}^2,&\Delta x=8.0\text{ m},&k=0.61\\\\
+            T_1=30^{\circ}\text{C},&T_2=4.0^{\circ}\text{C}
+        \end{matrix}
+    \end{equation*}
+    So, from Equation \ref{eq:conductive heat flow}, we have the following solution,
+    \begin{align*}
+        H&=-kA\frac{\Delta T}{\Delta x}\\
+        &=-kA\frac{(T_2-T_1)}{\Delta x}\\
+        &=-(0.61)\cdot(1.5\times 10^6)\cdot\frac{(30-4)}{8}\\
+        &=-2,973,750 \text{ W}\\
+        &=-3.0\times 10^6 \text{ W}
+    \end{align*}
+\end{example}
+
+
+\newpage
+\section{Figures}
+\begin{figure}[H]
+    \centering
+    \input{Chapter 2 - Heat and Thermodynamics/figure_2_1.tex}
+    \caption{Conduction in a slab of one material, showing heat flowing from the hotter region to the cooler one.}
+    \label{fig:conduction in a slab}
+\end{figure} 

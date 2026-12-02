@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=3]
+    \coordinate (c) at (0,0);
+    \coordinate (u) at (1,1);
+    \coordinate (G) at (2,0);
+
+    \draw[->] (c) -- (u) node [midway, above left] {\textbf{u}};
+    \draw[->] (c) -- (G) node [at end, right] {$\nabla f(\textbf{c})$};
+    \draw[fill] (c) circle (0.5pt) node [below left] {\textbf{c}};
+
+    \draw (0.2,0) arc (0:deg(pi/4):0.2) node [font = \small, at end, below] {$\theta$};
+\end{tikzpicture}

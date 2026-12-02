@@ -1,0 +1,57 @@
+\pagenumbering{roman}
+
+\newpage
+\tableofcontents
+\thispagestyle{empty}
+\addcontentsline{toc}{chapter}{Contents}
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    All figures can be found at the end of the relevant chapter.
+\end{center}
+
+\makeatletter
+\newcommand{\removethmname}[1]{%
+    \expandafter\def\csname ll@#1\endcsname{%
+        \protect\numberline{\csname the#1\endcsname}%
+        \thmt@shortoptarg
+    }%
+}
+\makeatother
+
+\removethmname{example}
+\removethmname{theorem}
+\removethmname{definition}
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Examples}
+\listoftheorems[
+    ignoreall,
+    show={example},
+    title={Examples},
+    numwidth=3em
+]
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Definitions}
+\listoftheorems[
+    ignoreall,
+    show={definition},
+    title={Definitions},
+    numwidth=3em
+]
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Theorems}
+\listoftheorems[
+    ignoreall,
+    show={theorem},
+    title={Theorems},
+    numwidth=3em
+]
+
+\clearpage

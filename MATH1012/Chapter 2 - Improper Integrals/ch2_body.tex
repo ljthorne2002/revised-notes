@@ -1,0 +1,136 @@
+\chapter{Improper Integrals}
+\section{Improper Integrals over Infinite Intervals}\label{sec:Improper integrals over infinite intervals}
+\begin{definition}[Type I improper integrals]\leavevmode
+    \begin{enumerate}
+        \item Let the function $f$ be defined on $[a,\infty)$ for some $a\in\mathbb{R}$ and integrable over $[a,t]$
+        for any $t>a$. The improper integral of $f$ over $[a,\infty)$ is defined to be
+        \begin{equation}
+            \int_{a}^{\infty}f(x)~dx=\lim_{t\to\infty}\int_{a}^{t}f(x)~dx. \label{eq:Type 1 improper integral}
+        \end{equation}
+        If the limit exists then the improper integral is called \textbf{convergent}. If the limit does not exist
+        then the improper integral is called \textbf{divergent}.
+        \item Similarity,
+        \begin{equation}
+            \int_{-\infty}^{b}f(x)~dx=\lim_{t\to-\infty}\int_{t}^{b}f(x)~dx. \label{eq:Similarity for type 1 improper integrals}
+        \end{equation}
+        \item Finally, suppose $f(x)$ is defined for all $x\in\mathbb{R}$. Consider an arbitrary $c\in\mathbb{R}$ and define
+        \begin{equation}
+            \int_{-\infty}^{\infty}f(x)~dx=\int_{-\infty}^{c}f(x)~dx+\int_{c}^{\infty}f(x)~dx. \label{}
+        \end{equation}
+        The improper integral is convergent if and only if for some $c\in\mathbb{R}$ \textit{both} integrals on the
+        right-hand-side are convergent.
+    \end{enumerate}
+\end{definition}
+It can be shown that the choice of $c$ is not important; i.e. if for one in particular choice of $c$ the integrals
+on the right-hand-side are convergent, then the same is true for any other choice of $c$ and the sum of the two integrals
+is always the same.
+\begin{example}[Determine if $I$ is convergent (Type I)]
+    Find the improper integral $I$ if it is convergent or show that it is divergent. So, from Eq 
+    \eqref{eq:Type 1 improper integral}, we have
+    \begin{align*}
+        I=\int_{1}^{\infty}\frac{1}{x^3}~dx&=\lim_{t\to\infty}\int_{1}^{t}\frac{1}{x^3}~dx\\
+        &=\lim_{t\to\infty}\antdv{-\frac{1}{2x^2}}{1}{t}\\
+        &=\lim_{t\to\infty}\left(-\frac{1}{2t^2}+\frac{1}{2}\right)\\
+        &=\frac{1}{2}
+    \end{align*}
+    Therefore, for any $t>1$, the integral $I$ converges to $\frac{1}{2}$ when $t\to\infty$. Hence, the improper integral
+    is convergent, and its value is $\frac{1}{2}$.
+\end{example}
+\begin{example}[General example for Type I integrals]
+    For which values of $p\ne1$ is the following integral convergent?
+    \begin{equation*}
+        I=\int_{1}^{\infty}\frac{1}{x^p}~dx
+    \end{equation*}
+    We have,
+    \begin{align*}
+                    I   &=  \lim_{t\to\infty}\int_{1}^{t}x^{-p}~dx\\
+                        &=  \lim_{t\to\infty}\left(\frac{1}{1-p}\antdv{x^{1-p}}{1}{t}\right)\\
+        \because\text{ for }f(x)=x^n\Rightarrow\int_{a}^{b}f(x)~dx&=\frac{1}{n+1}\antdv{x^{n+1}}{a}{b}\\\\
+        \Rightarrow I   &=  \frac{1}{1-p}\lim_{t\to\infty}\left(t^{1-p}-1\right)\\
+                        &=  \frac{0-1}{1-p}\\
+                        &=  \frac{1}{p-1}\,,\;p>1
+    \end{align*}
+    So, the integral converges only if $p>1$ and has the value $\dfrac{1}{p-1}$.
+\end{example}
+\section{Improper Integrals of Unbounded Functions over Finite Intervals}\label{sec:Improper integral over finite intervals}
+\begin{definition}[Type II improper integrals]\leavevmode
+    \begin{enumerate}
+        \item Assume that for some $a<b$ the function $f$ is defined and continuous on $[a,b)$ however it has some kind of 
+        \textbf{singularity} at $b$, e.g. $f(x)\to\pm\infty$ as $x\to b^-$. Define the improper integral of $f$
+        over $[a,b]$ by
+        \begin{equation}
+            \int_{a}^{b}f(x)~dx=\lim_{t\to b^-}\int_{a}^{t}f(x)~dx. \label{eq:Type 2 improper integral (a)}
+        \end{equation}
+        \item Similarly, if $f$ is continuous on $(a,b]$ however it has some kind of \textbf{singularity} at $a$, e.g. $f(x)\to\pm\infty$
+        as $x\to a^+$. We define the improper integral of $f$ over $[a,b]$ by
+        \begin{equation}
+            \int_{a}^{b}f(x)~dx=\lim_{t\to a^+}\int_{t}^{b}f(x)~dx. \label{eq:Type 2 improper integral (b)}
+        \end{equation}
+        If the limit exists, then the improper integral is called convergent, otherwise it is divergent.
+        \item If for some $c\in(a,b)$, $f$ is continuous on each of the intervals $[a,c)$ and $(c,b]$, however it has some kind of
+        \textbf{singularity} at $c$. We define the improper integral of $f$ over $[a,b]$ by
+        \begin{equation}
+            \begin{aligned}
+                \int_{a}^{b}f(x)~dx &=  \int_{a}^{c}f(x)~dx+\int_{c}^{b}f(x)~dx\\
+                                    &=  \lim_{t\to c^-}\int_{a}^{t}f(x)~dx + \lim_{t\to c^+}\int_{t}^{b}f(x)~dx
+            \end{aligned} \label{eq:Type 2 improper integral (c)}
+        \end{equation}
+        The improper integral on the left-hand side is convergent if and only if both improper integrals on the right-hand side are
+        convergent.
+    \end{enumerate}
+\end{definition}
+\begin{definition}[Singularity]
+    A function $f$ has a singularity at some point $a$ if the function is \textit{undefined, discontinuous,} or \textit{non-differentiable} at the point $a$. In the case
+    of the elementary rational function $x^{-1}$, a singularity can be said to exist at the point $x=0$. However, we can describe the behaviour of this function using
+    limits, allowing us to interpret this as an asymptotic relationship between the function and the $y$-axis.
+\end{definition}
+\begin{example}[Determine if $I$ is convergent (Type II)]
+    Find the improper integral $I$ if it is convergent or show that it is divergent. So, from Eq 
+    \eqref{eq:Type 2 improper integral (a)}, we have
+    \begin{align*}
+        I=\int_{0}^{2}\frac{1}{\sqrt{2-x}}~dx&=\lim_{t\to2^-}\int_{0}^{t}\frac{1}{\sqrt{2-x}}~dx&               \text{Let }u&=2-x\\
+        &\to(u\text{-substitution})&                                                                            \Rightarrow\dv{u}{x}&=-1\\
+        &=\lim_{t\to2^-}\antdv{-2\sqrt{2-x}}{0}{t}&                                                             du&=-dx\\
+        &=\lim_{t\to2^-}\left(-2\sqrt{2-t}+2\sqrt{2}\right)&                                                    \int-\frac{1}{\sqrt{u}}~du&=-\int u^{-\frac{1}{2}}~du\\
+        &=2\sqrt{2}&                                                                                            &=-\left(\frac{u^{\frac{1}{2}}}{\frac{1}{2}}\right)\\
+        &&                                                                                                      &=-2\sqrt{u}                                                                                                    
+    \end{align*}
+\end{example}
+\begin{example}[General example for Type II integrals]
+    For which values of $p>0$ is the following integral convergent?
+    \begin{equation*}
+        I=\int_{0}^{1}\frac{1}{x^p}~dx
+    \end{equation*}
+    Because a \textit{singularity} exists at $x=0$ for $f(x)=x^{-p}$, from Eq \eqref{eq:Type 2 improper integral (b)} we have
+    \begin{equation*}
+        \int_{0}^{1}\frac{1}{x^p}~dx=\lim_{t\to0^+}\int_{t}^{1}\frac{1}{x^p}~dx.
+    \end{equation*}
+    So, we must consider the cases of $p=1$ and $p\ne1$ separately.
+    \begin{align*}
+        p&=1&                                                                           p&\ne1\\
+        \Rightarrow I&=\lim_{t\to0^+}\antdv{\ln x}{t}{1}&                              \Rightarrow I&=\lim_{t\to0^+}\int_{t}^{1}x^{-p}~dx\\
+        &=0-\lim_{t\to0^+}\ln{t}&                                                       &=\frac{1}{1-p}\left(1-t^{1-p}\right)\\
+        &=-\lim_{t\to0^+}\ln{t}&                                                        &=\frac{1}{1-p}\,,\;p<1
+    \end{align*}
+    So, when $p=1$, the integral $I$ diverges to $-\infty$. However, for $p\ne1$, the integral $I$ converges and has the value $\dfrac{1}{1-p}$.
+\end{example}
+\begin{example}[Sum of improper integrals]
+    \begin{equation*}
+        I=\int_{2}^{\infty}\frac{1}{x-6}~dx
+    \end{equation*}
+    So, we split this integral into a sum of three improper integrals. We determine the limits of these integrals by understanding where the integrand is not defined.
+    \begin{equation*}
+        \Rightarrow I = \int_{2}^{6}\frac{1}{x-6}~dx + \int_{6}^{c}\frac{1}{x-6}~dx + \int_{C}^{\infty}\frac{1}{x-6}~dx
+    \end{equation*}
+    In order for this integral to be convergent, all of these improper integrals must also be \textit{convergent}. However, if even \textit{one} of these integrals is \textit{divergent}, then all of them are.
+    So, we should start with $I_1$
+    \begin{align*}
+        I_1 = \int_{2}^{6}\frac{1}{x-6}~dx  &= \lim_{t\to6^-}\int_{2}^{t}\frac{1}{x-6}~dx\\
+                                            &= \lim_{t\to6^-}\antdv{\ln|x-6|}{2}{t}\\
+                                            &= \lim_{t\to6^-}\ln|x-6|-\ln4\\
+    \end{align*}
+    Therefore, the integral $I_1$ diverges to because $\displaystyle\lim_{t\to6^-}\ln|x-6|=-\infty$. This means that
+    \begin{equation*}
+        \int_{2}^{\infty}\frac{1}{x-6}~dx\quad\text{diverges}\to-\infty
+    \end{equation*}
+\end{example}

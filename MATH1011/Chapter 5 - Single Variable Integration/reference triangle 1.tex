@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale = 2]
+    \coordinate (O) at (0,0);
+    \coordinate (a) at (2,0);
+    \coordinate (b) at (2,1);
+
+    \draw (O) -- (a) node [midway, below] {$\sqrt{a^2-x^2}$};
+    \draw (a) -- (b) node [midway, right] {$x$};
+    \draw (O) -- (b) node [midway, above left] {$a$};
+
+    \draw (1.9,0) -- (1.9,0.1) -- (2,0.1);
+
+    \draw (0.5,0) arc (0:{asin(1/sqrt(5))}:0.5);
+
+    \draw (0.4,0) node [above] {$u$};
+\end{tikzpicture}

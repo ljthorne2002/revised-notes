@@ -1,0 +1,57 @@
+\documentclass{report}
+
+\usepackage[a4paper, total={6in, 9in}]{geometry}
+
+\input{Preamble/packages.tex}
+
+\title{Mathematical Theory and Methods}
+\author{Lachlan Thorne}
+\date{}
+
+\setlist[enumerate]{label=\roman*.}
+
+\input{Preamble/theorem-environments.tex}
+
+\input{Preamble/commands.tex}
+
+\pgfdeclarelayer{pre main}
+\pgfsetlayers{pre main, main}
+
+\pgfplotsset{compat = 1.18}
+
+%CURRENT CHAPTER
+\includeonly{Chapter 3 - Sequences and Series/ch3_body}
+
+\begin{document}
+
+\pagestyle{fancy}
+
+\fancyhf{}
+\fancyfoot[L]{\thepage}
+\fancyhead[L]{\footnotesize \leftmark \\ \rightmark}
+\renewcommand{\headrulewidth}{0.1pt}
+
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[L]{\thepage}%
+    \fancyhead[L]{MATHEMATICAL THEORY AND METHODS}%
+    \renewcommand{\headrulewidth}{0.1pt}%
+    }
+
+\maketitle
+
+\input{Preamble/front-matter.tex}
+
+\pagenumbering{arabic}
+
+\include{Chapter 1 - Linear Algebra/ch1_body}
+
+\include{Chapter 2 - Improper Integrals/ch2_body}
+
+\include{Chapter 3 - Sequences and Series/ch3_body}
+
+\include{Chapter 4 - Differential Equations/ch4_body}
+
+\include{Chapter 5 - Laplace Transforms/ch5_body}
+
+\end{document}

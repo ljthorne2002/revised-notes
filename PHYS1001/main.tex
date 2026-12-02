@@ -1,0 +1,52 @@
+\documentclass{report}
+\usepackage[a4paper, total={6in, 9in}]{geometry}
+\usepackage
+{
+    amssymb, amsmath, amsthm, esint, %Maths
+    tikz, pgfplots, %Figures
+    setspace, fancyhdr, multicol, enumitem, xcolor, %Formatting
+    placeins, float, subcaption, graphicx %Imports
+}
+\usetikzlibrary{intersections, pgfplots.fillbetween}
+\pgfplotsset{compat=1.15}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+
+\title{Physics for Scientists and Engineers}
+\author{Lachlan Thorne}
+\date{}
+\theoremstyle{definition}
+\newtheorem{example}{Example}[chapter]
+\setlist[enumerate]{label=\roman*}
+
+\pgfdeclarelayer{pre main}
+\pgfsetlayers{pre main, main}
+
+\pgfplotsset{compat = 1.18}
+
+\begin{document}
+
+\pagestyle{fancy}
+
+\fancyhf{}
+\fancyfoot[L]{\thepage}
+\fancyhead[L]{\footnotesize \leftmark \\ \rightmark}
+
+\renewcommand{\headrulewidth}{0.1pt}
+
+\maketitle
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    All figures can be found at the end of the relevant chapter.
+\end{center}
+
+\include{Chapter 1 - Mechanics/main_body.tex}
+
+\include{Chapter 2 - Heat and Thermodynamics/main_body.tex}
+
+\include{Chapter 3 - Waves and Optics/main_body.tex}
+
+\include{Chapter 4 - Breakdown of Classical Physics/main_body.tex}
+
+\end{document}

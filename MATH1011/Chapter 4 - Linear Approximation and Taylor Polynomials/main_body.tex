@@ -1,0 +1,126 @@
+\chapter{Linear Approximation and Taylor Polynomials}
+For a function of two variables $z=f(x,y)$, close to the point $(x,y)=(a,b)$ the tangent plane is the best approximation to the to the surface by a plane, and the function\[L(x,y)=f_x(a,b)(x-a)+f_y(a,b)(y-b)+f(a,b),\]is called the \textbf{best linear approximation} to $f$ at $(a,b)$.\\\\Sometimes a better approximation is required, In particular, it is often convenient to approximate a function by a polynomial; it is then easy to calculate its value and can be much easier to differentiate and integrate.
+\section{Taylor Polynomials for Functions of One Variable}
+Let $f$ be a function with derivatives of all orders throughout some interval $I$ containing $a$ as an interior point.\\\\The $n^{\text{th}}$ degree \textbf{Taylor polynomial} of $f$ about $a$ is defined by
+\begin{equation}
+    T_{n,a}(x)=f(a)+\frac{f'(a)}{1!}(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n=\sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x-a)^k.
+\end{equation}
+Note that the $n^{\text{th}}$ degree Taylor polynomial of a function is a polynomial with powers up to and including $x^n$ - this \textbf{does not} then mean that it is a polynomial of $n+1$ terms - some of these terms might be 0.\\\\Also note that $T_{1,a}(x)$ is the equation of the tangent line to the curve $y=f(x)$ when $x=a$.\\\\For the special case where $a=0$, the Taylor polynomial of $f$ becomes what is known as the \textbf{Maclaurin polynomial} of $f$, written as
+\begin{equation}
+    T_{n,0}(x)=f(0)+\frac{f'(0)}{1!}x+\frac{f''(0)}{2!}x^2+\cdots+\frac{f^{(n)}(0)}{n!}x^n=\sum_{k=0}^n \frac{f^{(k)}(0)}{k!}x^k.
+\end{equation}
+\subsubsection{Example}
+Let $f(x)=e^x$ and $a=0$. Since $f'(x)=e^x=f^{(k)}(x)$ for all $k\ge0$ we have $f^{(k)}(0)=1$, and so
+\begin{equation*}
+    T_{n,0}(x)=1+\frac{x}{1!}+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!},
+\end{equation*}
+for any positive integer $n$. So, the first 5 Taylor polynomials for $y=e^x$ are
+\begin{align*}
+    T_{1,0}&=1+x,\\
+    T_{2,0}&=1+x+\frac{1}{2}x^2,\\
+    T_{3,0}&=1+x+\frac{1}{2}x^2+\frac{1}{6}x^3,\\
+    T_{4,0}&=1+x+\frac{1}{2}x^2+\frac{1}{6}x^3+\frac{1}{24}x^4,\\
+    T_{5,0}&=1+x+\frac{1}{2}x^2+\frac{1}{6}x^3+\frac{1}{24}x^4+\frac{1}{120}x^5,
+\end{align*}
+and are illustrated in Figure \ref{fig:4_1}. The tables in Figure \ref{fig:4_2} show the approximated values of $f(x)=e^x$ for $x=0.1$ and $x=0.5$.\\\\
+Taylor polynomials can be used to approximate the original function $f$. That is, given $f$, $n$ and $a$ as before, we consider the approximation
+\begin{equation*}
+    f(x)\approx T_{n,a}(x) \quad\text{for}\quad x\in I.
+\end{equation*}
+This can be written as
+\begin{equation}
+    f(x)=T_{n,a}(x)+R_{n,a}(x)
+\end{equation}
+Where $R_{n,a}(x)$ is the \textbf{error term} or \textbf{remainder}.
+\subsection{Taylor's Formula with the Lagrange Remainder}
+Assume that $f$ has continuous derivatives up to order $n+1$ on some interval $I$ and $a$ is an interior point of $I$. Then for any $x\in{I}$ there exists $z$ between $a$ and $x$ such that
+\begin{equation}
+    R_{n,a}(x)=\frac{f^{(n+1)}(z)}{(n+1)!}(x-a)^{n+1}.
+\end{equation}
+That is, for any $x\in{I}$,
+\begin{equation}
+\begin{aligned}
+    f(x)&=f(a)+\frac{f'(a)}{1!}(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n+\frac{f^{(n+1)}(z)}{(n+1)!}(x-a)^{n+1}\\
+    &=\left[\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\right]+\frac{f^{(n+1)}(z)}{(n+1)!}(x-a)^{n+1}\\
+    &=\left[\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\right]+R_{n,a}(x)
+\end{aligned}
+\end{equation}
+for any $x\in{I}$, where $z$ depends on $x$. This is known as the \textbf{Lagrange Form} of Taylor's formula.
+\subsubsection{Example}
+If we again consider the Maclaurin polynomial for $f(x)=e^x$, that is\[T_{n,0}(x)=1+\frac{x}{1!}+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}.\]The remainder $R_{n,0}(x)$ is given by\[R_{n,0}(x)=\frac{e^z}{(n+1)!}x^{n+1}\quad,\quad0<z<x\quad\text{or}\quad x<z<0.\] Since $e^x$ is an increasing function for $x>0$ the largest value of $e^z$ is when $z=x$, that is\[R_{n,0}(x)\le\frac{e^x}{(n+1)!}x^{n+1}.\]Suppose we want to know how many terms are needed to approximate $e^x$ when $x=3$ to an accuracy within $0.01$. This means that we need a value of $n$ such that $R_{n,0}(x)\le0.01$.\\\\Since\[R_{n,0}(x)\le\frac{e^3}{(n+1)!}3^{n+1},\]we want a value of $n$ such that\[\frac{e^3}{(n+1)!}3^{n+1}\le0.01.\] If we then test this until we get an approximation that satisfies the inequality, we find that \[n=12:\frac{e^3}{13!}3^{13}\approx0.0051<0.01,\] therefore we would need a $12^{\text{th}}$ degree Taylor polynomial with $a=0$.\\\\
+If we now consider a case where we only want to use the second degree Maclaurin polynomial\[T_{2,0}(x)=1+x+\frac{1}{2}x^2,\] to save on calculation time. For what value of $x>0$ is this approximation accurate within 0.01? This means that we need the values of $x>0$ such that $R_{2,0}(x)\le0.01$. This gives the following remainder function\[R_{2,0}(x)=\frac{e^z}{3!}x^3\]for some $z\le(0,x)$, hence the natural estimate for the error is\[R_{2,0}(x)\le\frac{e^x}{6}x^3\le0.01.\]By trial and error or by a numerical solver we find that $0\le x \le0.34.$ So, for $x<0$ the required error estimate would be $-0.34\le x \le0$.
+\newpage
+\begin{example} Finding the third order Taylor polynomial of $f(x)=\ln(x)$ about $a=1$ and then finding the values of $x>1$ so that $T_{3,1}(x)$ is accurate within 0.01
+\begin{enumerate}
+\item The third order Taylor polynomial for $f(x)=\ln(x)$,
+\begin{align*}
+    T_{3,1}(x)&=f(1)+\frac{f'(1)}{1}(x-1)+\frac{f''(1)}{2}(x-1)^2+\frac{f^{(3)}(1)}{6}(x-1)^3\\\\
+    f^{(1)}(x)&=x^{-1}=\frac{1}{x}\\
+    f^{(2)}(x)&=-x^{-2}=-\frac{1}{x^2}\\
+    f^{(3)}(x)&=2x^{-3}=\frac{2}{x^3}\\\\
+    \Rightarrow T_{3,1}(x)&=(x-1)-\frac{1}{2}(x-1)^2+\frac{2}{6}(x-1)^3\\
+    &=(x-1)-\frac{1}{2}(x^2-2x+1)+\frac{1}{3}(x^3-3x^2+3x-1)\\
+    &=\frac{x^3}{3}-\frac{x^2}{2}-x^2+3x-\frac{11}{6}\\
+    \therefore\ln(x)&\approx\frac{1}{3}x^3-\frac{3}{2}x^2+3x-\frac{11}{6}\quad,\quad x=1
+\end{align*}
+\item The values of $x$ that satisfy the above approximation for $x>1$ and a Lagrange remainder of $R_{3,1}(x)\le0.01$,
+\begin{multicols}{2}
+\begin{align*}
+    f^{(4)}(x)&=-6x^{-4}=\frac{-6}{x^4}\\\\
+    \Rightarrow R_{3,1}(x)&=\frac{f^{(4)}(x)}{4!}(x-1)^4\le0.01\\\\
+    &\because z\in(1,x)\quad\text{and}\quad x>1\\\\
+    \Rightarrow |R_{3,1}(x)|&=\frac{6/z^4}{24}(x-1)^4\le0.01\\\\
+    &\Rightarrow \frac{1}{4z^4}(x-1)^4\le0.01\\\\
+    &\Rightarrow \frac{1}{4z^4}(x-1)^4<\frac{1}{4}(x-1)^4\\\\
+\end{align*}
+\columnbreak
+\begin{align*}
+    \text{So,}&\\
+    &\Rightarrow\frac{1}{4}(x-1)^4<0.01\\\\
+    &\Rightarrow x<(0.04)^{1/4}+1\\\\
+    &\Rightarrow x<1.45\quad(\text{2 d.p.})\\\\
+    &\therefore 1 \le {x} < 1.45
+\end{align*}
+\end{multicols}
+\end{enumerate}
+\end{example}
+
+\newpage
+\section{Taylor's Formula for Two Variables}
+Let $D$ be an open disk in $\mathbb{R}^2$, $f:D\rightarrow\mathbb{R},\quad \textbf{c}=(a,b)\in D$
+\begin{equation}\begin{aligned}f(x,y)&=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\&\quad+\frac{1}{2!}\left[f_{xx}(a,b)(x-a)^2+2f_{xy}(a,b)(x-a)(y-b)+f_{yy}(a,b)(y-b)^2\right]\\&\quad+\text{Remainder Term}\\&=T_2(x,y,a,b).\end{aligned}\end{equation}
+At the origin, that is, the MacLaurin Polynomial for a function of two variables, is given by the following,
+\begin{equation}
+\begin{aligned}
+    T_2(x,y,0,0)&=f(0,0)+xf_x+yf_y+\frac{1}{2!}\left[x^2f_{xx}+2xyf_{xy}+y^2f_{yy}\right]+R_2(x,y).
+\end{aligned}
+\end{equation}
+In this case, the remainder term when only going to the second partial derivative is, 
+\begin{equation}
+\begin{aligned}
+    R_2(x,y)=\frac{1}{3!}&\biggl[\frac{\partial^3f}{\partial x^3}(a,b)(x-a)^3+3\frac{\partial^3f}{\partial x^2\partial y}(a,b)(x-a)^2(y-b)\\
+    &+3\frac{\partial^3f}{\partial y^2\partial x}(a,b)(x-a)(y-b)^2+\frac{\partial^3f}{\partial y^3}(a,b)(y-b)^3\biggr].
+\end{aligned}
+\end{equation}
+\begin{example}
+    \begin{align*}f(x,y)&=e^{2x}\cos(3y)\\\\f_x&=2e^{2x}\cos(3y)\\f_y&=3e^{2x}\sin(3y)\\f_{xx}&=4e^{2x}\cos(3y)\\f_{yy}&=-9e^{2x}\cos(3y)\\f_{xy}&=-6e^{2x}sin(3y)\\\\
+    T_{2,(0,0)}f(x,y)&=1+(2x+0y)+\frac{1}{2}\left[4x^2+0+(-9)y^2\right]\\
+    &=1+2x+2x^2-\frac{9}{2}y^2
+    \end{align*}
+\end{example}
+\newpage
+\section{Figures}
+%Figure 4.1
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Chapter 4 - Linear Approximation and Taylor Polynomials/figure4_1.png}
+    \caption{The first 5 Taylor polynomials of $e^x$}
+    \label{fig:4_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Chapter 4 - Linear Approximation and Taylor Polynomials/figure4_2.png}
+    \caption{Approximated values of $f(x)=e^x$ for $x=0.1$ and $x=0.5$}
+    \label{fig:4_2}
+\end{figure}
+\FloatBarrier

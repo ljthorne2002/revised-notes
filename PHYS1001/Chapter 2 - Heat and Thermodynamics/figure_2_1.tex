@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale = 0.8]
+    %Block
+    \draw [fill = blue, fill opacity = 0.3] (0,0,0) rectangle (8,6,0);
+    \draw [name path = A] (8,6,0) -- (8,6,-2);
+    \draw [name path = C] (8,0,0) -- (8,0,-2) node [midway, below right] {$\Delta x$};
+    \draw (8,0,-2) -- (8,6,-2) node [midway, right] {$T+\Delta T$};
+    \draw [name path = B] (0,6,0) -- (0,6,-2);
+    \draw (0,6,-2) -- (8,6,-2);
+    \draw (4,3,0) node [font = \LARGE] {$A$};
+    \draw [draw opacity = 0] (8,0,0) -- (8,6,0) node [midway, left] {$T$};
+
+    %Arrows
+    \draw [-stealth] (8,3,-1.5) -- (8,3,-0.5);
+    \draw [-stealth] (8,4.5,-1.5) -- (8,4.5,-0.5);
+    \draw [-stealth] (8,1.5,-1.5) -- (8,1.5,-0.5);
+
+    \draw [-stealth] (6,6,-1.5) -- (6,6,-0.5);
+    \draw [-stealth] (4,6,-1.5) -- (4,6,-0.5);
+    \draw [-stealth] (2,6,-1.5) -- (2,6,-0.5);
+
+    \draw (5,6,-1) node {$H$};
+ 
+   %Fill
+   \tikzfillbetween [of = A and B, on layer = pre main] {blue, opacity = 0.3};
+   \tikzfillbetween [of = A and C, on layer = pre main] {blue, opacity = 0.3};
+
+
+\end{tikzpicture}

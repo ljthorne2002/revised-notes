@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+    \begin{axis}[
+        view={120}{25},
+        width=10cm, height=7cm,
+        xmin=0, xmax=5,
+        ymin=-1.5, ymax=1.5,
+        zmin=-1.5, zmax=1.5,
+        xlabel=$z$, ylabel=$y$, zlabel=$x$,
+        axis lines=center,
+        ticks=none
+    ]
+        % Electric Field (E) - Blue
+        \addplot3 [domain=0:4*pi, samples=100, samples y=0, blue, thick, smooth, name path = E]
+            ({x/(pi)}, {sin(deg(x))}, 0);
+        
+        % Magnetic Field (B) - Red
+        \addplot3 [domain=0:4*pi, samples=100, samples y=0, red, thick, smooth, name path = B]
+            ({x/(pi)}, 0, {sin(deg(x))});
+        
+        \path[name path = z] (axis cs:0,0,0) -- (axis cs:5,0,0);
+        
+        \addplot [blue, fill opacity = 0.3] fill between [of=E and z];
+        \addplot [red, fill opacity = 0.3] fill between [of=B and z];
+            
+    \end{axis}
+\end{tikzpicture}

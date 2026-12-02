@@ -1,0 +1,673 @@
+\chapter{Single Variable Integration}
+\emph{``One of the great achievements of classical geometry was to obtain formulas for area and volumes of triangles, spheres, and cones... The idea behind integration is that we 
+can effectively compute many quantities by breaking them into smaller pieces, and then summing the contributions from each small part. We develop the theory of the integral in the 
+setting of area, where it most clearly reveals its nature."\\
+Thomas' Calculus p. 325}
+\section{Estimation by Finite Sums and the Definite Integral}
+We will begin with finite sums and estimation of area using finite sums. The most basic estimation using a finite sum is done by splitting the area under the curve into a number of 
+rectangular partitions with a base length of $\Delta x$. Taking the sum of the areas of these rectangular partitions gives us our estimations of the area under the curve.\\\\
+As can be seen in Figure \ref{fig:5_1}, if we take intervals $\Delta x$ that are equal to an incremental change of 0.1, the area under the curve $f(x)=1-x^2$ can be reasonably estimated.\\\\
+However, an argument can be made that this estimation is not entirely accurate. So, now consider the estimation in Figure \ref{fig:5_2}, we can now see that the closer this incremental 
+change $\Delta x$ gets to zero, the better our estimation of the area under the curve gets.\\\\This is where we get the Riemann Sum definition of the integral.
+\subsection{Limit of Riemann Sums}
+The partition of our function $f(x)$ on the closed interval $[a,b]$ is written $P=\{x_0,x_1,x_2,\dots,x_{n-1},x_n\}$. This partition $P$ divides $[a,b]$ into $n$ sub-intervals $[x_0,x_1],[x_1,x_2],
+\dots,[x_{n-1},x_n]$. The \textbf{\textit{k}th sub-interval} of $P$ is $[x_{k-1},x_k]$ for any integer $k$ between 1 and $n$.\\\\In each sub-interval we select some point. 
+The point chosen in the $k$th sub-interval $[x_{k-1},x_k]$ is called $c_k$. On each sub-interval we form the product $f(c_k)\cdot\Delta x_k$, this is the area of each rectangle. If we now sum 
+these products we get,
+\[\sum_{k=1}^{n}f(c_k)\Delta x_k.\]
+We can now define the definite integral as the following limit,
+\begin{equation} \label{eq:5.1}
+    \lim_{|P|\to0}\sum_{k=1}^nf(c_k)\Delta x_k=\lim_{n\to\infty}\sum_{k=1}^nf(c_k)\Delta x_k=\int_a^bf(x)dx.
+\end{equation}
+\subsection{The Definite Integral}
+In Equation \ref{eq:5.1}, the \textbf{integrator} $dx$ is the result of the $\Delta x_k$ increment being taken in the limit of the sum, showing that this 
+\textbf{integrator} represents the infinitesimally small increments that make our earlier estimation accurate. This now makes it clear that the integral symbol $\int$ is 
+representative of the sum taken over infinitesimally small increments $dx$.\\\\It is important to note that this \textbf{definite integral} is a calculation of \textbf{area}. 
+This makes it distinct from the \textbf{indefinite integral}, which will be covered in a later section.\\\\
+The definite integral of a function $f$ or $g$, if it is integrable, has the following properties,
+\begin{enumerate}
+    \item \textit{Order of Integration:} $\displaystyle\int_b^af(x)dx=-\int_a^bf(x)dx$
+    \item \textit{Zero Width Interval:} $\displaystyle\int_a^af(x)dx=0$
+    \item \textit{Constant Multiple:} $\displaystyle\int_a^bkf(x)dx=k\int_a^bf(x)dx\Longrightarrow\displaystyle\int_a^b-f(x)dx=-\int_a^bf(x)dx$
+    \item \textit{Sum and Difference:} $\displaystyle\int_a^b\biggl(f(x) \pm g(x)\biggr)dx=\int_a^bf(x)dx \pm \int_a^bg(x)dx$
+    \item \textit{Additivity:} $\displaystyle\int_a^bf(x)dx+\int_b^cf(x)dx=\int_a^cf(x)dx$
+\end{enumerate}
+The definite integral of a function has an important application for the \textbf{average} or \textbf{mean value} of a function. If $f$ is integrable on $[a,b]$, then its 
+\textbf{average value} on $[a,b]$, also called its \textbf{mean value}, is
+\begin{equation}
+    \text{Average}=\frac{1}{b-a}\int_a^bf(x)dx
+\end{equation}
+\begin{meanvalueint}
+    If $f$ is continuous on $[a,b]$, then at some point $c$ in $[a,b]$\[f(c)=\frac{1}{b-a}\int_a^bf(x)dx\]
+\end{meanvalueint}
+In the case of the above theorem, the value of $f(c)$ is the \textbf{mean height} of $f$ on $[a,b]$. When $f\ge0$, the area of the rectangle represented by the average value of the 
+function is equal to the area between the curve and the $x$-axis from $a$ to $b$,\[f(c)(b-a)=\int_a^bf(x)dx.\]
+\begin{example}
+Area under $y=x$
+\begin{align*}
+    \int_a^bxdx&=\int_a^0xdx+\int_0^bxdx=-\int_0^axdx+\int_0^bxdx\\
+    \Rightarrow\sum_{k=1}^nf(c_k)\Delta x_k&=-\left(\sum_{k=1}^n\frac{ka}{n}\cdot\frac{a}{n}\right)+\left(\sum_{k=1}^n\frac{kb}{n}\cdot\frac{b}{n}\right)\quad,\quad c_k=\frac{ka}{n},\frac{kb}{n}\\
+    &=-\left(\sum_{k=1}^n\frac{ka^2}{n^2}\right)+\left(\sum_{k=1}^n\frac{kb^2}{n^2}\right)\\
+    &=-\left(\frac{a^2}{n^2}\sum_{k=1}^nk\right)+\left(\frac{b^2}{n^2}\sum_{k=1}^nk\right)\\
+    &=-\left(\frac{a^2}{n^2}\cdot\frac{n(n+1)}{2}\right)+\left(\frac{b^2}{n^2}\cdot\frac{n(n+1)}{2}\right)\quad,\quad \frac{n(n+1)}{2}\to\text{Sum of first $n$ integers}\\
+    &=-\left(\frac{a^2}{2}\left(1+\frac{1}{n}\right)\right)+\left(\frac{b^2}{2}\left(1+\frac{1}{n}\right)\right)\\
+    &\text{The limit of $1+\dfrac{1}{n}$ as $n\to\infty$ and $|P|\to0$ is 1, so we have the following}\\&\textbf{Definite Integral}.\\
+    \int_a^bxdx&=-\frac{a^2}{2}+\frac{b^2}{2}=\frac{b^2}{2}-\frac{a^2}{2}\quad,\quad a<b
+\end{align*}
+Thus, we can define the \textbf{average value} of $f$ between $a$ and $b$ through some basic algebra,
+\begin{align*}
+    \frac{1}{b-a}\int_a^bxdx&=\frac{1}{b-a}\left(\frac{b^2}{2}-\frac{a^2}{2}\right)\\
+    &=\frac{b^2-a^2}{2(b-a)}.
+\end{align*}
+See Figure \ref{fig:5_3}
+\end{example}
+
+\section{The Fundamental Theorem of Calculus}
+\subsection{The Derivative of an Integral}
+The following statements, definitions, and examples can  also be found to a higher degree of understanding in \emph{Thomas' Calculus} pp. 358 - 361.\\\\
+The integral from any fixed number $a\in I$ to another number $b\in I$ defines a new function $F$ whose value at $x$ is,
+\begin{equation}\label{eq:5.3}
+    F(x)=\int_a^bf(x)dx.
+\end{equation}
+If $f$ is nonnegative and $b$ lies to the right of $a$, then $F(x)$ is the area under the graph from $a$ to $b$. Equation \ref{eq:5.3} gives us a way to define new functions, 
+but its main importance is the connection it makes between integrals and derivatives. That is,
+\begin{equation}
+    \frac{d}{dx}F(x)=\frac{d}{dx}\int_a^bf(x)dx=f(x).
+\end{equation}
+Thus, we have the following statement,
+\begin{derivofint}
+    If $f$ is continuous on $[a,b]$ then $\displaystyle F(x)=\int_a^bf(x)dx$ is continuous on $[a,b]$ and differentiable on $(a,b)$ and its derivative is 
+    $f(x)$:\[F'(x)=\frac{d}{dx}\int_a^bf(x)dx=f(x)\]
+\end{derivofint}
+This is the first part of the Fundamental Theorem of Calculus and defines what is known as the \textbf{antiderivative of \textit{f}}
+\subsection{The Evaluation Theorem}
+This part of the Fundamental Theorem will allow us to now define a way to \textbf{evaluate} the definite integral of a function without calculating the limit of Riemann sums.\\\\
+We now instead consider an \textbf{antiderivative} $F(x)$ of $f$, evaluating it at the upper and lower bounds of integration, giving us the area under curve. This method is somewhat 
+more rigorous than the Riemann sum method and is, in most cases, easier, as the antiderivative of a function can be relatively trivial to find. This will be covered in greater 
+detail when we discuss the concept of the \textbf{Indefinite Integral}.
+\begin{eval}
+    If f is continuous at every point in $[a,b]$ and F is any antiderivative of f on $[a,b]$, \[\int_a^bf(x)dx=\bigg[F(x)\bigg]^b_a=F(b)-F(a)\]
+\end{eval}
+An important note is to be made for the integral of a function such as $f(x)=x^2$ between $-1$ and $1$. This does not make sense as there is obviously an area in the given interval 
+that can be evaluated. So, we have the following property of the integral,
+\begin{align*}
+    \int_{-1}^1f(x)dx&=\int_{-1}^0f(x)dx+\int_0^1f(x)dx\quad\longrightarrow\quad\text{\color{blue}Additive Property}\\
+    &=-\int_0^{-1}f(x)dx+\int_0^1f(x)dx\quad\longrightarrow\quad\text{\color{blue}Order of Integration Property}\\
+    &=-\bigg[\frac{1}{3}x^3\bigg]^{-1}_0+\bigg[\frac{1}{3}x^3\bigg]^1_0\quad\longrightarrow\quad\text{\color{blue}Evaluation Theorem}\\
+    &=-\bigg[-\frac{1}{3}\bigg]+\bigg[\frac{1}{3}\bigg]\\
+    &=\frac{1}{3}+\frac{1}{3}\\
+    \int_{-1}^1f(x)dx&=\frac{2}{3}.
+\end{align*}
+Thus, we have the following property of the integral of an even function that is symmetrical about the origin,
+\begin{equation}
+    \int_{-a}^af(x)dx=2\int_0^af(x)dx.
+\end{equation}
+\newpage
+\section{The Indefinite Integral}
+We will quickly define \textbf{the power rule} in integral form,
+\begin{equation}
+    \int\left(u^n\frac{du}{dx}\right)dx=\frac{u^{n+1}}{n+1}+C.
+\end{equation}
+More generally, by writing it in the differential form,
+\begin{equation}
+    \int{u^n}du=\frac{u^{n+1}}{n+1}+C\quad,\quad n\ne-1\quad\text{and}\quad n\to\text{rational}.
+\end{equation}
+In the case of the Indefinite Integral, as seen above, without limits of integration, we end up with what's called the \textbf{arbitrary constant of integration}, $C$. 
+This arbitrary constant does not matter in the case of the definite integral as the constant is cancelled out.  So, generally, the indefinite integral can be defined as the following
+\begin{equation}
+    \int f(x)dx=F(x)+C.
+\end{equation}
+Where $F(x)$ is any antiderivative of the function $f$.
+\subsection{Substitution and Area Between Curves}
+If $g'$ is continuous on the interval $[a,b]$ and $f$ is continuous on the range of $g$, then
+\begin{equation}
+    \int_a^bf(g(x)) \cdot g'(x)dx=\int_{g(a)}^{g(b)}f(u)du
+\end{equation}
+The following is the proof of the above equation, where $F$ is any derivative of $f$.\\\\
+\begin{align*}
+    \int_a^bf(g(x)) \cdot g'(x)dx
+    &=\bigg[F(g(x))\bigg]_{x=a}^{x=b}\\
+    &=F(g(b))-F(g(a))\\
+    &=\bigg[F(u)\bigg]_{u=g(a)}^{u=g(b)}\\
+    &=\int_{g(a)}^{g(b)}f(u)du
+\end{align*}
+This is the most basic substitution formula for integrals of one variable.\\\\
+By intuition, we can now deduce the area between two curves. If $f(x)=\sqrt{x}$ and $g(x)=x^2$ on the closed interval $I=[0,1]$. By taking the integral of $f(x)$ first, we find that this 
+area also includes the area between $g(x)$ and the $x$-axis. If we now consider the area under $f(x)$ as the union between the area under $g(x)$ and the area between $f$ and $g$, 
+we can now see that the \textbf{area between the curves} is equal to the following integral,
+\begin{equation}
+    A=\int_a^b\big[f(x)-g(x)\big]dx.
+\end{equation}
+That is, if $f$ and $g$ are continuous with $f(x)\ge g(x)$ throughout $[a,b]$, then the area of the region between the curves $y=f(x)$ and $y=g(x)$ from $a$ to $b$ is the integral of $(f-g)$ 
+from $a$ to $b$. See Figure \ref{fig:5_4}
+\subsection{Volumes by Cross-Sections}
+Let $D$ be the region in the $xy$-plane under \[y=\sqrt[3]{x}\quad,\quad0 \le x \le 1.\] Find the volume $V$ of the solid $S$ by rotating $D$ about the $x$-axis.\\\\
+Let $A(x)$ be the cross-sectional area of $S$ at $x$. Then, because the area of a circle is $\pi r^2$ and since the radius $r$ of the solid of revolution at any point 
+is defined by the $y$-axis, $A(x)=\pi y^2=\pi\sqrt[3]{x}$. Thus, the volume is given by the following integral \[V=\int_0^1A(x)dx=\pi\int_0^1\sqrt[3]{x}dx=\frac{3\pi}{5}.\]\\\\
+More generally, for any function $y=f(x)$ we can define the cross-sectional area of the solid of revolution in the same way, that is, $A(x)=\pi\big[f(x)\big]^2$, giving the 
+following general expression for the \textbf{volume of a solid of revolution by cross-sections},
+\begin{equation}
+    V=\pi\int_a^b\big[f(x)\big]^2dx
+\end{equation}
+\begin{example}
+    \begin{align*}
+        R&=\text{radius}\\\\
+        y&=\sqrt{R^2-x^2}\quad\longrightarrow\text{Rotated about the $x$-axis}\\\\
+        A(x)&=\pi y^2=\pi\big(R^2-x^2\big)\\\\
+        V&=\int_{-R}^{R}A(x)dx\\
+        &=\pi\bigg[R^2x-\frac{1}{3}x^3\bigg]^R_{-R}\\
+        &=\pi\left[2R^3\frac{2R^3}{3}\right]\\
+        \Rightarrow V&=\frac{4\pi R^3}{3}
+    \end{align*}
+\end{example}
+As can be seen from the above example, the volume of a sphere can be proven via this method of integration. 
+You can also use this same method of revolution to find the volume of portions of the sphere by multiplying the integral by differing 
+radian measures of the unit circle. This method can then be applied to any function rotated about the $x$-axis or $y$-axis. 
+That is, the volume of a hemisphere would be found using the same equation for $x$ as above, but instead of multiplying by 
+$\pi$, you multiply by $\dfrac{\pi}{2}$.
+\newpage
+\subsection{Lengths of Curves}
+We can use integration in the calculation of the length of a curve by applying similar thinking that we used when calculating the area under a curve. If we now consider a smooth parametrically 
+defined curve that is continuously differentiable, we can approximate its length by using \textbf{Pythagoras' Theorem}, saying that the length of a straight line segment is equal to, 
+\begin{equation}\label{eq:approximate length of curves}
+    \begin{aligned}
+        L_k&=\sqrt{(\Delta x_k)^2+(\Delta y_k)^2}\\
+        &=\sqrt{\big[f(t_k)-f(t_k-1)\big]^2+\big[g(t_k)-g(t_k-1)\big]^2}.
+    \end{aligned}
+\end{equation}
+If we now consider a curve $C$ consisting of infinitesimally small straight line segments whose length is the same as what is defined above, we can now take the limit of the sum of all these lengths,
+giving you the following relationship,
+\begin{equation}\label{eq:length of curve C}
+    \lim_{n\to\infty}\sum_{k=1}^{n}L_k=\int_{a}^{b}\sqrt{\big[f'(t)\big]^2+\big[g'(t)\big]^2}.
+\end{equation}
+So, we can now see clearly that the length of a parametrically defined curve $C$ is given by Equation \ref{eq:length of curve C}. Thomas' Calculus gives the following definition for the length of
+a parametrically defined curve:\\\\
+If a curve $C$ is defined parametrically by $x=f(t)$ and $y=g(t)$, $a\le t\le b$, where $f'$ and $g'$ are continuous and not simultaneously zero on $[a,b]$, and $C$ is traversed exactly once as
+$t$ increases from $t=a$ to $t=b$, then \textbf{the length of \textit{C}} is the definite integral in Equation \ref{eq:length of curve C}.\\\\
+We can now use this broad definition to evaluate the length of a curve that is a function of $x$. That is, $y=f(x),a\le x\le b,$ for which we can assign $x=t$ as a parameter. So,
+\[\frac{dx}{dt}=1 \qquad \text{and} \qquad \frac{dy}{dt}=f'(t).\] This gives Equation \ref{eq:length of curve C} in the form,\[L=\int_{x=a}^{b}\sqrt{1+\big[f'(x)\big]^2}dx
+=\int_{x=a}^{b}\sqrt{1+\bigg[\frac{dy}{dx}\bigg]^2}dx.\]So, in the same way, at a point on the curve where $\dfrac{dy}{dx}$ fails to exist, $\dfrac{dx}{dy}$ may exist, and we may be able
+to find the curve's length by expressing $x$ as a function of $y$ and applying the following version of Equation \ref{eq:length of curve C},\[L=\int_{y=c}^{d}\sqrt{1+\big[g'(y)\big]^2}dy
+=\int_{y=c}^{d}\sqrt{1+\bigg[\frac{dx}{dy}\bigg]^2}dy.\]
+\begin{example}$y=\sqrt{x^3}\quad,\quad 0 \le x \le 5$\\\\
+    \begin{align*}
+        L&=\int_{0}^{5}\sqrt{1+\bigg(\frac{3}{2}\sqrt{x}\bigg)^2}dx\\
+        &=\int_{0}^{5}\sqrt{1+\bigg(\frac{9}{4}x\bigg)}dx\\
+        &=\left[\bigg(1+\frac{9}{4}x\bigg)^{\frac{3}{2}}\cdot\frac{1}{\frac{3}{2}\cdot\frac{9}{4}}\right]^5_0\\
+        &=\frac{343}{27}.
+    \end{align*}
+\end{example}
+\newpage
+\begin{example}
+    $y=x^2+\frac{1}{8}\ln(x)\quad,\quad 1 \le x \le 3$\\\\
+    \begin{align*}
+        L&=\int_{1}^{3}\sqrt{1+\bigg(2x+\frac{1}{8x}\bigg)^2}dx\\
+        &=\int_{1}^{3}\sqrt{4x^2+\frac{1}{2}+\frac{1}{64x^2}}dx\\\\
+        &\text{The argument under the square root is a perfect square, so}\\\\
+        &=\left[x^2+\frac{1}{8}\ln(x)\right]^3_1\\
+        &=8+\frac{1}{8}\ln(3).
+    \end{align*}
+\end{example}
+\section{Techniques of Integration}
+\subsection{Integration by Parts}
+Because $\displaystyle\int x \, dx=\dfrac{1}{2}x^2+C$ and $\displaystyle\int x^2 \, dx=\dfrac{1}{3}x^3+C$, we can see that $\displaystyle\int x \cdot x \, dx \ne \int x \, dx \cdot \int x \, dx$.\\\\
+So, in general terms\[\int f(x)g(x)\,dx\text{ is not always equal to }\int f(x)\,dx\int g(x)\,dx.\]The technique of integration by parts is for simplifying integrals of this form. From the product
+rule, we get the following statement,
+\begin{equation}
+    \begin{aligned}
+        \int\frac{d}{dx}\big[f(x)g(x)\big]\,dx&=\int\big[f'(x)g(x)+g'(x)f(x)\big]\,dx\\
+        &=\int f'(x)g(x)\,dx+\int g'(x)f(x)\,dx\\
+        \Rightarrow\int f(x)g'(x)\,dx&=f(x)g(x)-\int f'(x)g(x)\,dx.
+    \end{aligned}
+\end{equation}
+Now, if we let $u=f(x)$ and $v=g(x)$, then $du=f'(x)\,dx$ and $dv=g'(x)\,dx$. By using these substitutions, we get the following integration by parts formula,
+\begin{equation}\label{eq:integration by parts}
+    \int u\,dv=uv-\int v\,du
+\end{equation}
+\begin{example}$\displaystyle\int\ln(x)\,dx$. Note that $\ln(x)=1\cdot\ln(x)$.
+    \begin{align*}
+        u&=\ln(x)&dv&=dx\\
+        du&=\frac{1}{x}\,dx&v&=x
+    \end{align*}
+    So, from Equation \ref{eq:integration by parts}, we get
+    \begin{align*}
+        \int\ln(x)\,dx&=x\ln(x)-\int x\frac{1}{x}\,dx\\
+        &=x\ln(x)-\int\,dx\\
+        &=x\ln(x)-x+C
+    \end{align*}
+\end{example}
+\newpage
+\begin{example}$\displaystyle\int x\exp(-x)\,dx$
+    \begin{align*}
+        u&=x&v&=-\exp(-x)\\
+        du&=dx&dv&=\exp(-x)\,dx
+    \end{align*}
+    From Equation \ref{eq:integration by parts}
+    \begin{align*}
+        \int x\exp(-x)\,dx&=-x\exp(-x)-\int-\exp(-x)\,dx\\
+        &=-x\exp(-x)+\int\exp(-x)\,dx\\
+        &=-xe^{-x}-e^{-x}+C
+    \end{align*}
+\end{example}
+\begin{example}$\displaystyle\int x^2\cos(x)\,dx=I$
+    \begin{align*}
+        u&=x^2&v&=-\sin(x)\\
+        du&=2x\,dx&dv&=\cos(x)\,dx
+    \end{align*}
+    \begin{align*}
+        \int x^2\cos(x)\,dx&=-x^2\sin(x)-\int-\sin(x)2x\,dx\\
+        &=\int\sin(x)2x\,dx-x^2sin(x)
+    \end{align*}
+    In this case, we need to apply Equation \ref{eq:integration by parts} twice in order to get the solution.
+    \begin{align*}
+        a&=2x&db&=\sin(x)\,dx\\
+        da&=2\,dx&b&=-\cos(x)
+    \end{align*}
+    \begin{align*}
+        \int 2x \sin(x)\,dx&=-2x\cos(x)-\int(-\cos(x))2\,dx\\
+        &=-2x\cos(x)+2\int\cos(x)\,dx\\
+        &=2\sin(x)-2x\cos(x)
+    \end{align*}
+    Therefore, the solution is
+    \begin{align*}
+        I=2\sin(x)-2x\cos(x)-x^2\sin(x)+C
+    \end{align*}
+\end{example}
+\subsection{Integration by Trigonometric Substitution}
+We begin with a fairly elementary substitution to solve the following integral, \[I=\int 3x\cos(x^2)\,dx.\]
+So, if we let $u=x^2$ we get $du=2x\,dx$. Because we have $3x\,dx$ in the integrand, we can say that $\frac{3}{2}(2x\,dx)=3x\,dx=\frac{3}{2}\,du.$ We can now make the
+necessary substitutions and solve the integral.
+\begin{align*}
+    \Rightarrow I&=\frac{3}{2}\int\cos(u)\,du\\
+    &=\frac{3}{2}\sin(u)+C\\
+    &=\frac{3}{2}\sin(x^2)+C
+\end{align*}
+In order to begin solving more complex integrals with trigonometric substitutions, we now need to clearly define the properties of the definite integral
+for even and odd functions. If we consider $\int_{-a}^{a}f(x)\,dx$ where $a>0$ and $f$ is even for all $x\in[0,a]$. We have the following property,
+\begin{equation}
+    \int_{-a}^{a}f(x)=\int_{-a}^{0}f(x)\,dx+\int_{0}^{a}f(x)\,dx
+\end{equation}
+Now, let $u=-x$ and $du=-dx$,
+\begin{equation}
+    \begin{aligned}
+        \Rightarrow\int_{-a}^{0}f(x)\,dx&=-\int_{a}^{0}f(-u)\,du\\
+        &=\int_{0}^{a}f(-u)\,du\\
+        \Rightarrow\int_{-a}^{a}f(x)\,dx&=\int_{0}^{a}f(-u)\,du+\int_{0}^{a}f(x)\,dx\\
+        &=\int_{0}^{a}f(u)\,du+\int_{0}^{a}f(x)\,dx\\
+        &=2\int_{0}^{a}f(x)\,dx
+    \end{aligned}
+\end{equation}
+This holds true only for even functions, where a negative or positive input into the function produce the same output. For any odd function, this property changes to the following,
+\begin{equation}
+    \int_{-a}^{a}f(x)\,dx=0.
+\end{equation}
+It is important to note that the two most fundamental trigonometric functions $\sin(x)$ and $\cos(x)$ are perfect  representations of these properties. It can clearly be seen in Figures 
+\ref{fig:even function} and \ref{fig:odd function} that $\sin(x)$ is an odd function and $\cos(x)$ is an even function. These fundamental properties are important to keep in mind as we go.\\\\
+Perhaps even more important are the following properties for an integral of the form\[\int\sin^m(x)\cos^n(x)\,dx\]
+\begin{enumerate}
+    \item In the case that either $m$ or $n$ is odd, we can use the fundamental trigonometric identity to reduce the integrand down.\\i.e.
+    \begin{align*}
+        \int\sin^3(x)\cos^2(x)\,dx&=\int\sin^2(x)\sin(x)\cos^2(x)\,dx=\int(1-\cos^2(x))\sin(x)\cos^2(x)\,dx,\\\nonumber\\
+        \int\sin^2(x)\cos^3(x)\,dx&=\int\sin^2(x)\cos^2(x)\cos(x)\,dx=\int\sin^2(x)(1-\sin^2(x))\cos(x)\,dx.
+    \end{align*}
+    Integrals of this form can then be solved by using the appropriate substitution to eliminate the trigonometric function that is the outlier, making it an integral of only sines or cosines,
+    which makes it trivial to solve.
+    \item In the case that both $m$ and $n$ happen to be even, we can use the half-angle formulas. Solving for either $\sin^2(x)$ or $\cos^2(x)$ using the appropriate substitution to eliminate the
+    outlier trigonometric function.
+\end{enumerate}
+\begin{example}
+    $I=\displaystyle\int\sin^3x\cos^2x\,dx$
+    \begin{align*}
+        I&=\int(1-\cos^2x)\sin x\cos^2x\,dx&u&=\cos x\\
+        &=\int(1-u^2)u^2\,(-du)&du&=-\sin x\,dx\\
+        &=-\int(u^2-u^4)\,du&-du&=\sin x\,dx\\
+        &=-\left[\frac{1}{3}u^3-\frac{1}{5}u^5\right]+C\\
+        \Rightarrow I&=\frac{1}{5}\cos^5x-\frac{1}{3}\cos^3x+C
+    \end{align*}
+\end{example}
+\begin{example}
+    $I=\displaystyle\int\cos^5x\,dx$
+    \begin{align*}
+        I&=\int\cos^4x\cos x\,dx&u&=\sin x\\
+        &=\int(1-\sin^2x)^2\cos x\,dx&du&=\cos x\,dx\\
+        &=\int(1-u^2)^2\,du\\
+        &=\int(1-2u^2+u^4)\,du\\
+        &=u-\frac{2}{3}u^3+\frac{1}{5}u^5+C\\
+        \Rightarrow I&=\sin x-\frac{2}{3}\sin^3x+\frac{1}{5}\sin^5x+C
+    \end{align*}
+\end{example}
+\begin{example}
+    $I=\displaystyle\int\sin(4x)\cos(5x)\,dx$
+    \begin{align*}
+        \sin A\cos B&=\frac{1}{2}\left[\sin(A+B)+\sin(A-B)\right]\\
+        \Rightarrow\sin(4x)\cos(5x)&=\frac{1}{2}\left[\sin(9x)+\sin(-x)\right]\\
+        &=\frac{1}{2}\left[\sin(9x)-\sin(x)\right]&\sin(-x)&=-\sin(x)\\\\
+        \Rightarrow I&=\frac{1}{2}\int\sin(9x)-\sin(x)\,dx\\
+        &=\frac{1}{2}\left[\int\sin(9x)\,dx-\int\sin(x)\,dx\right]&u&=9x\\
+        &=\frac{1}{2}\left[\int\sin(u)\,\frac{du}{9}-\int\sin(x)\,dx\right]&dx&=\frac{du}{9}\\
+        &=\frac{1}{2}\left[\frac{1}{9}\int\sin(u)\,du-\int\sin(x)\,dx\right]\\
+        &=\frac{1}{2}\cos x-\frac{1}{18}\cos 9x+C
+    \end{align*}
+\end{example}
+\newpage
+\subsection{Inverse Trigonometric Substitution}
+There are three types of \textbf{inverse trigonometric substitutions}:
+{
+\renewcommand{\arraystretch}{2}
+\begin{center}
+    \begin{tabular}{||c|c|c|c||}
+        \hline
+        Integral involves & Then substitute & Restriction on $u$ & Use the identity \\ [1ex]
+        \hline
+        \hline
+        $\sqrt{a^2-x^2}$ & $x=a\sin u$ & $-\dfrac{\pi}{2}\le u\le\dfrac{\pi}{2}$ & $1-\sin^2u=\cos^2u$\\ [1ex]
+        \hline
+        $\sqrt{a^2+x^2}$ & $x=a\tan u$ & $-\dfrac{\pi}{2}<u<\dfrac{\pi}{2}$ & $1+\tan^2u=\dfrac{1}{\cos^2u}$ \\ [1ex]
+        \hline
+        $\sqrt{x^2-a^2}$ & $x=\dfrac{a}{\cos u}$ & $0\le u<\dfrac{\pi}{2}$ & $\dfrac{1}{\cos^2u}=\tan^2u$ \\ [1ex]
+        \hline
+    \end{tabular}
+\end{center}
+}
+What is actually meant by the substitution $x=a\sin u$ is the inverse trigonometric substitution $u=\sin^{-1}\left(\dfrac{x}{a}\right)$, which means that the term $\sqrt{a^2-x^2}$ in the integrand
+becomes
+\begin{equation} \label{eq:arcsin substitution}
+    \begin{aligned}
+        \sqrt{a^2-x^2}&=\sqrt{a^2-a^2\sin^2u}\\
+        &=\sqrt{a^2(1-sin^2u)}\\
+        &=\sqrt{a^2\cos^2u}\\
+        &=a\cos u.
+    \end{aligned}
+\end{equation}
+A similar process can be followed to simplify the term in the integrand for all the inverse trigonometric substitutions seen in the table above. For each of these substitutions, we can use the
+following reference triangles to get back to our original variable $x$ and also show a substitution for $dx$.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \input{Chapter 5 - Single Variable Integration/reference triangle 1.tex}
+        \caption{$u=\sin^{-1}\left(\dfrac{x}{a}\right)$}
+        \label{fig:arcsin substitution}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \input{Chapter 5 - Single Variable Integration/reference triangle 2.tex}
+        \caption{$u=\tan^{-1}\left(\dfrac{x}{a}\right)$}
+        \label{fig:arctan substitution}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \input{Chapter 5 - Single Variable Integration/reference triangle 3.tex}
+        \caption{$u=\cos^{-1}\left(\dfrac{a}{x}\right)$}
+        \label{arccos substitution}
+    \end{subfigure}
+\end{figure}
+In the case of our inverse sine substitution, it can be shown that $dx=a\cos u\,du$. This is made rather trivial to evaluate when you write out $x$ as a function of $u$ and differentiate with respect
+to $u$. In the same way, the $dx$ substitution can be determined for all of our inverse trigonometric substitutions, shown below
+\begin{enumerate}
+    \item $x=a\tan u,\qquad u=\tan^{-1}\left(\dfrac{x}{a}\right)$
+    \begin{equation}
+        \begin{aligned}
+            \sqrt{a^2+x^2}&=\sqrt{a^2+a^2\tan^2u},&\frac{dx}{du}&=\frac{a}{\cos^2u}\\
+            &=\sqrt{a^2(1+\tan^2u)},&dx&=\frac{a}{\cos^2u}\,du\\
+            &=\sqrt{\frac{a^2}{\cos^2u}},&1+\tan^2u&=\frac{1}{\cos^2u}\\
+            &=\frac{a}{\cos u}.
+        \end{aligned}
+    \end{equation}
+    \item $x=\dfrac{a}{\cos u}, \qquad u=\cos^{-1}\left(\dfrac{a}{x}\right)$
+    \begin{equation}
+        \begin{aligned}
+            \sqrt{x^2-a^2}&=\sqrt{\frac{a^2}{\cos^2u}-a^2},&\frac{dx}{du}&=\frac{a\sin u}{\cos^2u}\\
+            &=\sqrt{\frac{a^2}{\cos^2u}(1-\cos^2u)},&dx&=a\tan u\sec u\,du\\
+            &=\sqrt{a^2\tan^2u},&1-\cos^2u&=\sin^2u\\
+            &=a\tan u.
+        \end{aligned}
+    \end{equation}
+\end{enumerate}
+In essence, this method of integration is incredibly useful for removing problematic square roots within the integrand in the case that a simpler substitution does not suffice. It is important to note
+that this method is not restricted to those cases as it can still be an incredibly powerful tool for integrals that include terms like $x^2 \pm a^2$.
+\begin{example}
+    \begin{align*}
+        I&=\int\frac{x^2}{\sqrt{9+x^2}}\,dx\quad,&\text{let }x&=3\sin u\\
+        &=\int\frac{9\sin^2u}{3\cos u}\cdot 3\cos u\,du\quad,&dx&=3\cos u\,du\\
+        &=\int 9\sin^2u\,du\quad,&\sin^2u&=\frac{1}{2}\big[1-\cos 2u\big]\\
+        &=\frac{9}{2}\int\big[1-\cos 2u\big]\,du\\
+        &=\frac{9}{2}u-\frac{9}{4}\sin 2u+C\\
+        &=\frac{9}{2}u-\frac{9}{4}\sin u\cos u+C\quad,&u&=\sin^{-1}\left(\frac{x}{3}\right)\\\\
+        \therefore I&=\frac{9}{2}\sin^{-1}\left(\frac{x}{3}\right)-\frac{x\sqrt{9-x^2}}{2}+C\quad,&\because\cos u&=\sqrt{1-\sin^2u}\\
+        &&&=\frac{\sqrt{9-x^2}}{3}\quad.
+    \end{align*}
+\end{example}
+\subsection{Half-Angle Substitution}
+In the case that the integrand involves quotients of $\sin x$ and $\cos x$, and a simple substitution is not applicable, we can use a \textbf{half-angle substitution} instead.
+The following substitution
+\begin{equation}
+    u=\tan\left(\frac{x}{2}\right)\quad\Rightarrow\quad x=2\tan^{-1}u,
+\end{equation}
+turns an integral involving a quotient of $\sin x$ and $\cos x$ into an integral of a rational function of $u$. These rational functions can then be integrated by using the method of partial fractions,
+covered in Section 5.4.5.\\\\
+We can now notice the following relationships that relate to this substitution,
+\begin{equation}
+    \begin{aligned}
+        1+u^2&=1+\tan^2\left(\frac{x}{2}\right)&&=1+\frac{\sin^2(x/2)}{\cos^2(x/2)}\\
+        &=\frac{\cos^2(x/2)+\sin^2(x/2)}{\cos^2(x/2)}&&=\frac{1}{\cos^2(x/2)}\\
+        \therefore\cos^2(x/2)&=\frac{1}{1+u^2}.
+    \end{aligned}
+\end{equation}
+This implies that,
+\begin{equation}
+    \begin{aligned}
+        \sin x&=2\sin(x/2)\cos(x/2)\\&=\frac{2\sin(x/2)}{\cos(x/2)}\cos^2(x/2)\\&=\frac{2u}{1+u^2},
+    \end{aligned}
+\end{equation}
+and
+\begin{equation}
+    \begin{aligned}
+        \cos x&=\cos^2(x/2)-\sin^2(x/2)\\&=2\cos^2(x/2)-1\\&=\frac{2}{1+u^2}-1\\&=\frac{1-u^2}{1+u^2}.
+    \end{aligned}
+\end{equation}
+Finally, we can derive our substitution for $dx$ when integrating using this method,
+\begin{equation}
+    \begin{aligned}
+        u&=\tan(x/2)\\
+        \frac{du}{dx}&=\frac{1}{2}\sec^2(x/2)\\
+        &=\frac{1}{2}\frac{1}{1+\cos^2(x/2)}\\
+        &=\frac{1+u^2}{2}\\
+        2\,\frac{du}{dx}&=1+u^2\\
+        2\,du&=1+u^2\,dx\\
+        \Rightarrow dx&=\frac{2}{1+u^2}\,dx
+    \end{aligned}
+\end{equation}
+\begin{example}
+    $\displaystyle I=\int\frac{1}{1+\sin x}\,dx\quad,\quad u=\tan(x/2)$\\\\
+    Making use of Equations 5.24, 5.25 and 5.26, we can now solve this integral.
+    \begin{align*}
+        I&=\int\frac{1}{1+\frac{2u}{1+u^2}}\cdot\frac{2}{1+u^2}\,du\\\\
+        &=\int\frac{1+u^2}{1+2u+u^2}\cdot\frac{2}{1+u^2}\,du\\\\
+        &=\int\frac{1+u^2}{(1+u)^2}\cdot\frac{2}{1+u^2}\,du\\\\
+        &=\int\frac{2}{(1+u)^2}\,du\\\\
+        \Rightarrow I&=\frac{-2}{1+u}+C=\frac{-2}{1+\tan(x/2)}+C
+    \end{align*}
+\end{example}
+\subsection{Integration of Rational Functions by Partial Fractions}
+If we consider a function \[f(x)=\frac{P(x)}{Q(x)},\] we can separate such a function into a sum of simpler fractions, called \textbf{partial fractions}, which can be more easily integrated. For
+example\[f(x)=\frac{5x-3}{x^2-2x-3},\] can be rewritten as\[\frac{2}{x+1}+\frac{3}{x-3}.\] If we now consider integrating this function of partial fractions, it becomes trivial
+\begin{align*}
+    \int\frac{5x-3}{x^2-2x-3}\,dx&=\int\frac{2}{x+1}\,dx+\int\frac{3}{x-3}\,dx\\\\
+    &=2\ln|x+1|+3\ln|x-3|+C
+\end{align*}
+\begin{example}
+    \begin{align*}
+        f(x)&=\frac{-1}{x+2}+\frac{2}{x-1}\\\\
+        I=\int f\,dx&=\int\frac{-1}{x+2}\,dx+\int\frac{2}{x-1}\,dx\\\\
+        &=2\ln|x-1|-\ln|x+2|+C.
+    \end{align*}
+\end{example}
+In both of the examples provided above, when writing the integral, we write the natural logarithm as $\ln|x|$ because the sign of $x$ is not specified. That is,
+\begin{equation}
+    \int\frac{1}{x}\,dx=\ln|x|+C.
+\end{equation}
+Now, if we assume that $\deg P(x)<\deg Q(x)$, we cannot use polynomial division to find the necessary factors of our function.\\\\Given a rational function $\displaystyle f(x)=\frac{P(x)}{Q(x)}$,
+we need to find polynomials $g_i(x)$ and $A_i(x)$ such that 
+\begin{equation}
+    f(x)=\frac{A_1(x)}{(g_1(x))^{n_1}}+\cdots+\frac{A_k(x)}{(g_k(x))^{n_k}},
+\end{equation}
+where the polynomials in the denominator have a degree of 1 or are \textbf{irreducible} of degree 2 and the degree of the numerator is less than that of the denominator and the powers if the
+denominator are positive integers. That is, the partial fractions function must have
+\begin{enumerate}
+    \item $\displaystyle \deg(g_i(x))=1\quad\text{or}\quad g_i(x)\,\text{is irreducible and}\,\deg(g_i(x))=2$
+    \item $\displaystyle \deg(A_i(x))<\deg(g_i(x))$
+    \item $\displaystyle n_1,\cdots,n_k\in\mathbb{Z}^+$
+\end{enumerate}
+A degree 2 polynomial is irreducible if it has no real zeroes. $x^2+1$ is an irreducible polynomial of degree 2.\\\\
+In the case that $\deg P(x)\ge\deg Q(x)$ we will need to use \textbf{polynomial division} on the rational function before decomposing it into partial fractions. For example, when we apply polynomial
+division to \[f(x)=\frac{2x^3-x^2-6x+11}{x^2+x-2},\] we get the following,
+\begin{center}
+    \polylongdiv{2x^3-x^2-6x+11}{x^2+x-2}
+\end{center}
+So,\[f(x)=2x-3+\frac{x+5}{x^2+x-2}.\]
+It is now important to note that for the remainder in the above function, it satisfies the first of the conditions that were stated earlier.\\\\
+We must now describe various methods of how we can obtain the necessary decomposition in order to integrate once we have $\deg P(x)<\deg Q(x)$. For this, we have the following cases which are handled
+differently,
+\begin{enumerate}
+    \item Distinct linear factors in denominator, \[f(x)=\frac{P(x)}{(x-a_1)\cdots(x-a_k)}=\frac{A_1}{x-a_1}+\cdots+\frac{A_k}{x-a_k},\]
+    where $a_1,\cdots,a_k$ are pairwise distinct.
+    \item Repeated linear factors in the denominator, \[f(x)=\frac{P(x)}{(x-a)^m}=\frac{B_1}{x-a}+\frac{B_2}{(x-a)^2}+\cdots+\frac{B_{m-1}}{(x-a)^{m-1}}+\frac{B_m}{(x-a)^m}.\]
+    \item Irreducible factor of degree 2, \[f(x)=\frac{P(x)}{(x^2+bx+c)^m}=\frac{A_1+B_1x}{(x^2+bx+c)}+\frac{A_2+B_2x}{(x^2+bx+c)^2}+\cdots+\frac{A_m+B_mx}{(x^2+bx+c)^m}.\]
+\end{enumerate}
+If the denominator of $f(x)$ is a product of denominators of the types in the three cases above, then the decomposition in the right-hand side will be a sum of corresponding terms.\\\\
+To evaluate the unknown constants in the numerators of each decomposition we write the decomposition with a common denominator and equate the numerators
+of both sides, we then do one of the two following methods:
+\begin{enumerate}
+    \item We can equate the coefficients, that is, two polynomials are equal for all $x$ provided the coefficients of the powers of $x$ are equal.
+    \item Or, they can found by substituting a convenient value for $x$ into both sides.
+\end{enumerate}
+\newpage
+\begin{example}
+    $Ax+B=4x+3$ for all $x$
+    \begin{enumerate}
+        \item Equating coefficients: $A=4$ (coefficient of $x^1$) and $B=3$ (coefficient of $x^0$).
+        \item When $x=0,\,B=3$ so that $Ax+3=4x+3,$ and when $x=1,\,A=4.$
+    \end{enumerate}
+\end{example}
+If we then combine the decomposition patterns from the three cases stated above, it is possible to handle any and all rational functions $\displaystyle \frac{P(x)}{Q(x)}$ with $\deg P(x)<\deg Q(x)$.
+\begin{example}
+    Given $\displaystyle f(x)=\frac{2x^2+3x+1}{(x+1)^2(x-1)(x^2+1)^2}$ find $\displaystyle \int f(x)\,dx$
+    \begin{align*}
+        f(x)&=\frac{A}{x+1}+\frac{B}{(x+1)^2}+\frac{C}{x-2}+\frac{Dx+E}{x^2+1}+\frac{Fx+G}{(x^2+1)^2}\\\\
+        \Rightarrow 2x^2+3x+1&=A(x+1)(x-2)(x^2+1)^2+B(x-2)(x^2+1)^2\\ & +C(x+1)^2(x^2+1)^2+D(x+1)^2(x-2)(x^2+1)+E(x+1)^2(x-2)
+    \end{align*}
+    It is now possible to find the unknown constants $A,\,B,\,C,\,D\,\text{and}\,E$ either by equating coefficients or by using various different
+    values of $x$. It is even possible to use complex values of $x$, that is $x=i$.
+\end{example}
+\begin{example}
+    Find the indefinite integral of $I=\displaystyle\int\frac{2x^3-x^2-6x+11}{x^2+x-2}\,dx$.\\\\
+    We already know from our earlier polynomial division that we have \[\frac{2x^3-x^2-6x+11}{x^2+x-2}=2x-3+\frac{x+5}{x^2+x-2}.\] So,
+    we can now state that\[\frac{x+5}{x^2+x-2}=\frac{x+5}{(x+2)(x-1)}=\frac{A_1}{x+2}+\frac{A_2}{x-1},\] where the constants $A_1$ and $A_2$ are
+    \textbf{guaranteed} to exist. Therefore, \[\frac{A_1}{x+2}+\frac{A_2}{x-1}=\frac{A_1(x-1)+A_2(x+2)}{(x+2)(x-1)},\] So, we now have the following
+    statement which is true for all $x$, \[x+5=A_1(x-1)+A_2(x+2).\] Now, by equating the coefficients, we can produce the following pair of
+    simultaneous equations,
+    \begin{align*}
+        A_1+A_2&=1\\
+        -A_1+2A_2&=5,
+    \end{align*}
+    which have solutions of $A_1=-1$ and $A_2=2$. So, we have the following decomposition by partial fractions,\[\frac{x+5}{(x+2)(x-1)}=-\frac{1}{x+2}+\frac{2}{x-1}.\]
+    Therefore,
+    \begin{align*}
+        I&=\int(2x-3-\frac{1}{x+2}+\frac{2}{x-1})\,dx\\
+        &=x^2-3x-\ln|x+2|+2\ln|x-1|+C.
+    \end{align*}
+\end{example}
+\newpage
+It is important to note that for problems that involve an irreducible degree 2 polynomial, we often have to integrate terms like $\dfrac{1}{x^2+1}$. For this case we have the
+following important identity,
+\begin{align*}
+    u&=\tan^{-1}(x)&\tan(u)&=x\\\\
+    \frac{d}{dx}(\tan(u))&=\frac{d}{dx}(x)&\sec^2(u)&=1+\tan^2(u)\\
+    \sec^2(u)\frac{du}{dx}&=1&\sec^2(u)&=1+x^2\\
+    \frac{du}{dx}&=\frac{1}{\sec^2(u)}&\frac{du}{dx}&=\frac{1}{1+x^2}
+\end{align*}
+\[\therefore\frac{d}{dx}\tan^{-1}(x)=\frac{1}{1+x^2}\]\\
+So, we have the following solution for $\displaystyle\int\frac{1}{1+x^2}\,dx$,
+\begin{equation}
+    \int\frac{1}{1+x^2}\,dx=\tan^{-1}(x)+C
+\end{equation}
+\begin{example}
+    $\displaystyle I=\int\frac{5}{(2x+1)(x-2)}\,dx$
+    \begin{align*}
+        \frac{5}{(2x+1)(x-2)}&=\frac{A}{2x+1}+\frac{B}{x-2}\\
+        &=\frac{A(x-2)+B(2x+1)}{(2x+1)(x-2)}\\
+        \Rightarrow 5&=A(x-2)+B(2x+1)\\\\
+        \text{If } x = -\frac{1}{2}&:\\
+        \Rightarrow A(-\frac{1}{2}-2)+B(0)&=5\\
+        \Rightarrow -\frac{5A}{2}&=5\\
+        \therefore A &= 2\\\\
+        \text{If } x = 2&:\\
+        \Rightarrow A(0)+B(5)&=5\\
+        \therefore B&=1\\\\
+        \Rightarrow \frac{5}{(2x+1)(x-2)}&=-\frac{2}{2x+1}+\frac{1}{x-2}\\\\
+        \Rightarrow I&=\int\frac{1}{x-2}\,dx-\int\frac{2}{2x+1}\,dx\\\\
+        \therefore I&=\ln|x-2|-2\ln|2x+1|+C
+    \end{align*}
+\end{example}
+\newpage
+\begin{example}
+    $\displaystyle I=\int\frac{4x}{(x-1)(x^2+1)}\,dx$
+    \begin{align*}
+        \frac{4x}{(x-1)(x^2+1)}&=\frac{A}{x-1}+\frac{Bx+C}{x^2+1}\\
+        \Rightarrow 4x&=A(x^2+1)+(Bx+C)(x-1)\\\\
+        \text{If } x=1&:\\
+        \Rightarrow 2A=4\\\\
+        \text{If } x=0&:\\
+        \Rightarrow C=2\\\\
+        \text{If } x=-1&:\\
+        \Rightarrow B=-2
+    \end{align*}
+    So, our partial fraction decomposition becomes $\displaystyle\frac{2}{x-1}+\frac{2-2x}{x^2+1}$. Giving the following solution to our integral,
+    \begin{align*}
+        I&=\int\frac{2}{x-1}+\frac{2-2x}{x^2+1}\,dx\\
+        &=\int\frac{2}{x-1}\,dx-\int\frac{2x}{x^2+1}\,dx+\frac{2}{x^2+1}\,dx\\
+        &=2\ln|x-1|-\ln(x^2+1)+2\tan^{-1}(x)+C
+    \end{align*}
+\end{example}
+\newpage
+\section{Figures}
+\begin{figure}[H]
+    \centering
+    \input{Chapter 5 - Single Variable Integration/figure_5_1.tex}
+    \caption{Area under $f(x)=1-x^2$ estimated with $\Delta x=0.1$}
+    \label{fig:5_1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \input{Chapter 5 - Single Variable Integration/figure_5_2.tex}
+    \caption{Area under $f(x)=1-x^2$ estimated with $\Delta x=0.05$}
+    \label{fig:5_2}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \input{Chapter 5 - Single Variable Integration/figure_5_3.tex}
+    \caption{Area under $y=x$ and average value on $[a,b]$ using the definite integral}
+    \label{fig:5_3}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \input{Chapter 5 - Single Variable Integration/figure_5_4.tex}
+    \caption{Area between $x^2$ and $\sqrt{x}$}
+    \label{fig:5_4}
+\end{figure}
+\begin{figure}
+    \centering
+    \input{Chapter 5 - Single Variable Integration/even_function.tex}
+    \caption{Showing cos($x$) as an even function}
+    \label{fig:even function}
+\end{figure}
+\begin{figure}
+    \centering
+    \input{Chapter 5 - Single Variable Integration/odd_function.tex}
+    \caption{Showing sin($x$) as an odd function}
+    \label{fig:odd function}
+\end{figure}
+\FloatBarrier
