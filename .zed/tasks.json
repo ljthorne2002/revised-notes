@@ -1,7 +1,7 @@
 [
   {
     "label": "Cloud Compile & Pull PDF",
-    "command": "git add . && git commit -m 'Update chapters' && git push && sleep 5 && gh run watch --exit-status && git pull",
+    "command": "git add .; git commit -m 'Update chapters'; if ($LASTEXITCODE -eq 0) { git push; if ($LASTEXITCODE -eq 0) { Start-Sleep -Seconds 5; gh run watch --exit-status; if ($LASTEXITCODE -eq 0) { git pull } } }",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
