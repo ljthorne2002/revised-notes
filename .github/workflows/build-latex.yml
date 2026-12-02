@@ -23,7 +23,7 @@ jobs:
         run: |
           # Safely read changed chapter files line-by-line (preserves spaces)
           mapfile -t CHANGED < <(git diff --name-only HEAD^ HEAD -- '**/Chapter */*.tex')
-          
+
           DIRS=()
           for file in "${CHANGED[@]}"; do
             dir=$(dirname "$file")
@@ -38,7 +38,7 @@ jobs:
 
           # Deduplicate directories safely using newlines
           UNIQUE_DIRS=$(printf "%s\n" "${DIRS[@]}" | sort -u)
-          
+
           # Save multiline output safely for the next step
           {
             echo 'dirs<<EOF'
@@ -55,12 +55,12 @@ jobs:
             echo "Building project in '$dir'..."
             docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest \
               sh -c "latexmk -pdf main.tex && latexmk -c main.tex"
-            
+
             project_name=$(basename "$dir")
             if [ "$project_name" = "." ]; then
               project_name="main"
             fi
-            mv "$GITHUB_WORKSPACE/$dir/main.pdf" "$GITHUB_WORKSPACE/pdfs/${project_name}.pdf"
+            mv "$GITHUB_WORKSPACE/$dir/main.pdf" "$GITHUB_WORKSPACE/compiled-pdfs/${project_name}.pdf"
           done <<< "${{ steps.projects.outputs.dirs }}"
 
       - name: Commit compiled PDFs
@@ -68,5 +68,5 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add pdfs/*.pdf
+          git add compiled-pdfs/*.pdf
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-compile project PDFs" && git push)
