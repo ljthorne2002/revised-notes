@@ -4,7 +4,8 @@ on:
   push:
     branches: [ main ]
     paths:
-      - '**.tex'
+      # Only trigger when a .tex file inside a "Chapter ..." directory is modified
+      - '**/Chapter */**.tex'
 
 jobs:
   build_latex:
@@ -20,30 +21,41 @@ jobs:
       - name: Find affected project roots
         id: projects
         run: |
-          CHANGED=$(git diff --name-only HEAD^ HEAD -- '*.tex' '*.bib')
-          DIRS=""
-          for file in $CHANGED; do
+          # Safely read changed chapter files line-by-line (preserves spaces)
+          mapfile -t CHANGED < <(git diff --name-only HEAD^ HEAD -- '**/Chapter */*.tex')
+          
+          DIRS=()
+          for file in "${CHANGED[@]}"; do
             dir=$(dirname "$file")
             # Walk up directories until main.tex is found
             while [ "$dir" != "." ] && [ ! -f "$dir/main.tex" ]; do
               dir=$(dirname "$dir")
             done
             if [ -f "$dir/main.tex" ]; then
-              DIRS="$DIRS $dir"
+              DIRS+=("$dir")
             fi
           done
-          # Remove duplicate project folders if multiple chapters were edited
-          UNIQUE_DIRS=$(echo "$DIRS" | tr ' ' '\n' | sort -u | tr '\n' ' ')
-          echo "dirs=$UNIQUE_DIRS" >> $GITHUB_OUTPUT
+
+          # Deduplicate directories safely using newlines
+          UNIQUE_DIRS=$(printf "%s\n" "${DIRS[@]}" | sort -u)
+          
+          # Save multiline output safely for the next step
+          {
+            echo 'dirs<<EOF'
+            echo "$UNIQUE_DIRS"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Compile affected projects
         if: steps.projects.outputs.dirs != ''
         run: |
-          for dir in ${{ steps.projects.outputs.dirs }}; do
-            echo "Building project in $dir..."
-            docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest latexmk -pdf main.tex
-            docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest latexmk -c main.tex
-          done
+          # Read each project directory line-by-line to preserve spaces
+          while IFS= read -r dir; do
+            [ -z "$dir" ] && continue
+            echo "Building project in '$dir'..."
+            docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest \
+              sh -c "latexmk -pdf main.tex && latexmk -c main.tex"
+          done <<< "${{ steps.projects.outputs.dirs }}"
 
       - name: Commit compiled PDFs
         if: steps.projects.outputs.dirs != ''
