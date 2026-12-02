@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Cloud Compile & Pull PDF",
+    "command": "git add . && git commit -m 'Update chapters' && git push && sleep 5 && gh run watch --exit-status && git pull",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]
