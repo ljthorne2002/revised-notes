@@ -49,12 +49,18 @@ jobs:
       - name: Compile affected projects
         if: steps.projects.outputs.dirs != ''
         run: |
-          # Read each project directory line-by-line to preserve spaces
+          mkdir -p "$GITHUB_WORKSPACE/pdfs"
           while IFS= read -r dir; do
             [ -z "$dir" ] && continue
             echo "Building project in '$dir'..."
             docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest \
               sh -c "latexmk -pdf main.tex && latexmk -c main.tex"
+            
+            project_name=$(basename "$dir")
+            if [ "$project_name" = "." ]; then
+              project_name="main"
+            fi
+            mv "$GITHUB_WORKSPACE/$dir/main.pdf" "$GITHUB_WORKSPACE/pdfs/${project_name}.pdf"
           done <<< "${{ steps.projects.outputs.dirs }}"
 
       - name: Commit compiled PDFs
@@ -62,5 +68,5 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add '**/main.pdf' 'main.pdf'
+          git add pdfs/*.pdf
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-compile project PDFs" && git push)
