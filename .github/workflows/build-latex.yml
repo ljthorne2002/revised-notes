@@ -1,0 +1,54 @@
+name: Build Multi-File LaTeX Projects
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.tex'
+
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Set up Git repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Find affected project roots
+        id: projects
+        run: |
+          CHANGED=$(git diff --name-only HEAD^ HEAD -- '*.tex' '*.bib')
+          DIRS=""
+          for file in $CHANGED; do
+            dir=$(dirname "$file")
+            # Walk up directories until main.tex is found
+            while [ "$dir" != "." ] && [ ! -f "$dir/main.tex" ]; do
+              dir=$(dirname "$dir")
+            done
+            if [ -f "$dir/main.tex" ]; then
+              DIRS="$DIRS $dir"
+            fi
+          done
+          # Remove duplicate project folders if multiple chapters were edited
+          UNIQUE_DIRS=$(echo "$DIRS" | tr ' ' '\n' | sort -u | tr '\n' ' ')
+          echo "dirs=$UNIQUE_DIRS" >> $GITHUB_OUTPUT
+
+      - name: Compile affected projects
+        if: steps.projects.outputs.dirs != ''
+        run: |
+          for dir in ${{ steps.projects.outputs.dirs }}; do
+            echo "Building project in $dir..."
+            docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest latexmk -pdf main.tex
+            docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest latexmk -c main.tex
+          done
+
+      - name: Commit compiled PDFs
+        if: steps.projects.outputs.dirs != ''
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add '**/main.pdf' 'main.pdf'
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-compile project PDFs" && git push)
