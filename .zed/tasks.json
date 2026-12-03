@@ -9,7 +9,7 @@
   },
   {
     "label": "Live Local Preview (Current Unit)",
-    "command": "$unit = ($env:ZED_RELATIVE_FILE -split '[\\\\/]')[0]; New-Item -ItemType Directory -Force -Path preview | Out-Null; tectonic -X watch -x \"compile -o preview $unit/main.tex\"",
+    "command": "$unit = ($env:ZED_RELATIVE_FILE -split '[\\\\/]')[0]; $out = \"$PWD\\preview\"; New-Item -ItemType Directory -Force -Path $out | Out-Null; cd $unit; tectonic -X compile --keep-intermediates -o \"$out\" main.tex; tectonic -X watch -x \"compile --keep-intermediates -o `\"$out`\" main.tex\"",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
