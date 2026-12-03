@@ -118,7 +118,26 @@ and for a \textbf{monotone decreasing} sequence,
         \end{equation}
     \end{enumerate}
 \end{theorem}
-
+\begin{example}[Harder standard limits]
+    \begin{equation*}
+        (a_n)=n^{1/n} \Rightarrow \lim_{n\to\infty}(a_n)=\lim_{n\to\infty}n^{1/n}
+    \end{equation*}
+    The sequence $(a_n)$ is monotone decreasing for $n=3,4,5,\cdots$ and is bounded below. Hence it converges.
+    \begin{equation*}
+        (b_n)=\frac{\ln{n}}{n^{\alpha}} \Rightarrow \lim_{n\to\infty}(b_n)=\lim_{n\to\infty}\frac{\ln{n}}{n^{\alpha}}\,,\;\alpha\in\mathbb{Z}^+
+    \end{equation*}
+    The terms are monotone decreasing for $n>\exp{(1/\alpha)}$ and the $\log$ function grows \textit{very slowly}.
+    \begin{equation*}
+        (c_n)=\frac{\alpha^n}{n!} \Rightarrow \lim_{n\to\infty}(c_n)=\lim_{n\to\infty}\frac{\alpha^n}{n!}=0\,,\;\alpha\in\mathbb{R}
+    \end{equation*}
+    The terms are monotone decreasing for $n\ge\alpha-1$ if $\alpha>0$. We can use squeeze for $\alpha<0$. It is important to note that
+    the factorial grows \textit{very quickly}, causing the denominator to grow significantly faster than the numerator, resulting in a
+    zero result for the limit of the sequence.
+    \begin{equation*}
+        (d_n)=\left(1+\frac{c}{n}\right)^n \Rightarrow \lim_{n\to\infty}(d_n)=\lim_{n\to\infty}\left(1+\frac{c}{n}\right)^n=\exp{(c)}\,,\;c\in\mathbb{R}
+    \end{equation*}
+    This sequence is monotone increasing and hence converges to a finite value. In this case, when $c=1$, the sequence converges to $e$.
+\end{example}
 \section{Infinite Series}\label{sec:Infinte series}
 
 \section{Power Series}\label{sec:Power series}
