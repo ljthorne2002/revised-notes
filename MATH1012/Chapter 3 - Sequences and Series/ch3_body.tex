@@ -68,6 +68,7 @@
         &= \frac{1}{3}
     \end{align*}
 \end{example}
+\subsection{Bounded Sequences}\label{sec:Bounded sequences}
 \begin{definition}[Bounded sequences]\leavevmode
     \begin{enumerate}
         \item A sequence $(a_n)$ is \textbf{bounded above} if there exists a number $U$ such that $a_n \le U$ for all $n$ in the index set
@@ -136,8 +137,16 @@ and for a \textbf{monotone decreasing} sequence,
     \begin{equation*}
         (d_n)=\left(1+\frac{c}{n}\right)^n \Rightarrow \lim_{n\to\infty}(d_n)=\lim_{n\to\infty}\left(1+\frac{c}{n}\right)^n=\exp{(c)}\,,\;c\in\mathbb{R}
     \end{equation*}
-    This sequence is monotone increasing and hence converges to a finite value. In this case, when $c=1$, the sequence converges to $e$.
-\end{example}
+    This sequence is monotone increasing and hence converges to a finite value. In this case, when $c=1$, the sequence converges to $e$.\end{example}
+So, we can now list our collection of known limits:
+\begin{enumerate}
+	\item $\displaystyle \lim_{n\to\infty}\frac{1}{n^p}=0\,,\;p>0$
+	\item $\displaystyle \lim_{n\to\infty}n^{1/n}=1$
+	\item $\displaystyle \lim_{n\to\infty}\frac{\ln{n}}{n^\alpha}=0\,,\;\alpha>0$
+	\item $\displaystyle \lim_{n\to\infty}\frac{\alpha^n}{n!}=0\,,\;\alpha\in\mathbb{R}$
+	\item $\displaystyle \lim_{n\to\infty}\left(1+\frac{c}{n}\right)^n=\exp{(c)}\,,\;c\in\mathbb{R}$
+\end{enumerate}
+\subsection{Iterative Sequences}\label{sec:Iterative sequences}
 \section{Infinite Series}\label{sec:Infinte series}
 
 \section{Power Series}\label{sec:Power series}
