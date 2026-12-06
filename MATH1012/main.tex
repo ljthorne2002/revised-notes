@@ -24,8 +24,9 @@
 \pagestyle{fancy}
 
 \fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}}
 \fancyfoot[L]{\thepage}
-\fancyhead[L]{\leftmark}
+\fancyhead[L]{\leftmark : \rightmark}
 \renewcommand{\headrulewidth}{0.1pt}
 
 \fancypagestyle{plain}{%
