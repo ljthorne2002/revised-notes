@@ -299,10 +299,13 @@ then the series $S$ does not exist and diverges to infinity.
 	\end{equation*}
 	It is easy to verify that $(1+r+r^2+\cdots+r^n)(1-r)=1-r^{n+1}$. Hence, we have a solution for the partial sum $s_n$ of
 	the geometric series with $|r|<1$,
+	\begin{equation*}
+		s_n = \frac{1-r^{n+1}}{1-r} \to \frac{1}{1-r} \Longleftrightarrow |r|<1.
+	\end{equation*}
+	So,
 	\begin{equation}
-		s_n = \frac{1-r^{n+1}}{1-r} \to \frac{1}{1-r} \Longleftrightarrow |r|<1 \label{eq:Convergence of geometric series}
+		\sum_{n=0}^{\infty}r^n = \frac{1}{1-r} \Longleftrightarrow |r|<1. \label{eq:Convergence of geometric series}
 	\end{equation}
-	So, $$\sum_{n=0}^{\infty}r^n = \frac{1}{1-r}$$.
 \end{example}
 \section{Power Series}\label{sec:Power series}
 
