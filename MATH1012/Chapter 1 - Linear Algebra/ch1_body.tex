@@ -548,7 +548,7 @@ the \textit{coordinates} of the vector with respect to the basis $B$, that is,
 \end{equation}
 \section{Matrices and Determinants}\label{sec:Matrices and determinants}
 In matrix algebra there are four basic operations that allow to manipulate matrices of any size.
-\begin{definition}[Matrix algebra operations]\leavevmode
+\begin{definition}[Matrix algebra operations]
     \begin{enumerate}
         \item Matrix addition: Let $A=(a_{ij})$ and $B=(b_{ij})$ be two $m\times{n}$ matrices. Then their sum $C=A+B$ is the $m\times{n}$ defined by
         \begin{equation}
@@ -558,7 +558,7 @@ In matrix algebra there are four basic operations that allow to manipulate matri
         \begin{enumerate}[label=(\alph*)]
             \item $A+B=B+A$
             \item $A+(B+C)=(A+B)+C=A+B+C$
-        \end{enumerate}\leavevmode
+        \end{enumerate}
         \item Matrix multiplication: Let $A=(a_{ij})$ be an $m\times{p}$ matrix, and $B=(b_{ij})$ be a $p\times{n}$ matrix. Then their product $C=AB$
         is the $m\times{n}$ matrix defined by
         \begin{equation}
@@ -569,7 +569,7 @@ In matrix algebra there are four basic operations that allow to manipulate matri
             \item $AB\ne{BA}$
             \item $A(BC)=(AB)C$
             \item $A(B+C)=(B+C)A=AB+AC$
-        \end{enumerate}\newpage
+        \end{enumerate}
         \item Matrix transposition: Let $A=(a_{ij})$ be an $m\times{n}$ matrix. Then the transpose $C=A^T$ of $A$ is the $n\times{m}$ matrix defined by
         \begin{equation}
             c_{ij}=a_{ji}.
@@ -579,7 +579,7 @@ In matrix algebra there are four basic operations that allow to manipulate matri
             \item $(A^T)^T=A$
             \item $(A+B)^T=A^T+B^T$
             \item $(AB)^T=B^TA^T$
-        \end{enumerate}\leavevmode
+        \end{enumerate}
         \item Scalar multiplication: Let $A=(a_{ij})$ be an $m\times{n}$ matrix, and $\alpha\in\mathbb{R}$ be a scalar. Then the scalar multiple $C=\alpha A$
         is the $m\times{n}$ matrix defined by
         \begin{equation}
@@ -881,7 +881,6 @@ the matrix on the right-hand side of the augmentation bar will be equal to the i
 \begin{theorem}[Matrix invertability]
     An $\mxn{n}{n}$ matrix is invertible iff $$\operatorname{rank}(A)=n\Longleftrightarrow\operatorname{nullity}(A)=0,$$ and $$\det(A)\ne0$$
 \end{theorem}
-\newpage
 \subsection{Determinants of Matrices}\label{sec:Determinants of matrices}
 The easiest way to calculate the determinant of an $\mxn{n}{n}$ \textit{square} matrix $A$ with $n \le 4$ is by \textbf{cofactor expansion}.
 \begin{definition}[Cofactor expansion]
@@ -964,6 +963,7 @@ However, ERO's do \textit{change the determinant}, but in ways that are predicta
         \therefore\;\det(A)=5
     \end{gather*}
 \end{example}
+
 \section{Linear Transformations}\label{sec:Linear transformations}
 \begin{definition}[Function]
     Given two sets $A$ and $B$, a function $f:A\longrightarrow B$ is a rule that assigns to each element of $A$ a unique element of $B$.
@@ -1051,6 +1051,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
     \end{gather*}
     So, the function $\intextfunc{h}{3}{3}{(x,y,z)}{(x,y+z,0)}$ is a linear transformation in $\R{3}$.
 \end{example}
+\newpage
 \begin{theorem}[Zero property for linear transformations]
     If $f:\R{n}\to\R{m}$ is a linear transformation, then
     \begin{equation}
@@ -1097,6 +1098,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
         \end{aligned} \label{eq:Proof of kernal as subspace}
     \end{equation}
 \end{definition}
+\newpage
 \subsection{Range of a Function \textit{f}}\label{sec:Range of a function}
 \begin{definition}[Range of a function \textit{f}]
     If $f:\R{n}\to\R{m}$, then the \textit{range} of \textit{f} is the set of vectors
@@ -1141,6 +1143,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
 \begin{definition}[Range of linear transformation]
     The \textit{range} of a linear transformation $f:\R{n}\to\R{m}$ is the \textit{span} of the images of any basis of $\R{n}$.
 \end{definition}
+\newpage
 \begin{example}[Range of a linear transformation \textit{f}]
     \begin{gather*}
         \begin{aligned}
@@ -1170,7 +1173,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
 \end{example}
 The \textit{range} and \textit{kernel} of a linear transformation are \textit{subspaces}, in order to accurately describe, define and interpret
 these subspaces, we must first find a \textit{basis} for each.
-\begin{definition}[Basis for kernel and range]\leavevmode
+\begin{definition}[Basis for kernel and range]
     \newlength{\labelk}
     \settowidth{\labelk}{\textbf{Kernel}}
     \begin{enumerate}[
@@ -1183,6 +1186,7 @@ these subspaces, we must first find a \textit{basis} for each.
         \item[\textbf{Kernel}] In order to find a basis for the \textit{kernel}, we must solve $f(\bv{v})=\bv{0}.$
     \end{enumerate}
 \end{definition}
+\newpage
 \begin{example}[Finding a basis for the kernel and range, or image, of a linear transformation]
     \begin{gather*}
         \begin{aligned}
@@ -1312,7 +1316,7 @@ we get a $C$-\textit{coordinate vector} as the \textit{output}.
 \end{example}
 If $A=[f]_{SS}$, where $S$ is the standard basis $\{\bv{e}_1,\bv{e}_2,\cdots,\bv{e}_n\}$. Then the range of a linear transformation $f$
 can be found to be $\colsp{A}$, and the kernel of a linear transformation $f$ is the $\nullsp{A}$.
-\begin{definition}[Dimension of the domain and codomain of a linear transformation]\leavevmode
+\begin{definition}[Dimension of the domain and codomain of a linear transformation]
     \begin{enumerate}
         \item The number of \textit{rows} of $A$ is the dimension of the \textit{codomain} of $f$
         \item The number of \textit{columns} of $A$ is the dimension of the \textit{domain} of $f$
@@ -1478,8 +1482,8 @@ $\lambda\in\mathbb{R}$ if
         An \textit{eigenvalue} of $A$ is a scalar $\lambda$ such that $A\bv{v}=\lambda\bv{v}$ for some vector $\bv{v}\ne0$.
 \end{definition}
 \begin{example}[Finding eigenvalues]
+    Solve,
     \begin{gather*}
-        \intertext{Solve,}
         \begin{aligned}
             A\bv{v}=\begin{bmatrix}
                 1&2\\2&1
@@ -1556,7 +1560,7 @@ Given a matrix $A$, determine its \textit{eigenvalues} and find a basis for each
         \item Solve $A_{\lambda_n}\bv{v}=0$ and find basis for $E_{\lambda_n}$
     \end{enumerate}
 \end{enumerate}
-\begin{example}[Exam style question regarding eigenvalues and eigenspaces]~\\\\
+\begin{example}[Exam style question regarding eigenvalues and eigenspaces]
     The matrix $$A=\begin{bmatrix}1&3\\4&2\end{bmatrix}$$ has characteristic polynomial $\varphi_A(\lambda)=\lambda^2-3\lambda-10$. Find a basis
     for each of its eigenspaces.
     \begin{gather*}
@@ -1616,7 +1620,8 @@ Given a matrix $A$, determine its \textit{eigenvalues} and find a basis for each
         E_{5}=\setnot{\left(-\frac{3}{4}y,y\right)}{y\in\mathbb{R}}
     \end{gather*}
 \end{example}
-\begin{definition}[Properties of eigenvalues]~\\\\
+~\\
+\begin{definition}[Properties of eigenvalues]
     For an $\mxn{n}{n}$ square matrix $A$ with eigenvalues $\lambda_1,\cdots,\lambda_n$, denoted as $\Lambda(A)=\{\lambda_1,\cdots,\lambda_n\},$
     \begin{enumerate}
         \item The \textit{sum of the eigenvalues} equals the \textit{trace} of $A$,
@@ -1653,6 +1658,7 @@ Given a matrix $A$, determine its \textit{eigenvalues} and find a basis for each
         \end{equation}
     \end{enumerate}
 \end{definition}
+~\\
 \begin{theorem}[Cayley-Hamilton Theorem] A $\mxn{n}{n}$ square matrix $A$ satisfies its own \textit{characteristic equation}, that is,
     if the characteristic equation is $$\varphi_A(\lambda)=\lambda^n+c_{n-1}\lambda^{n-1}+\cdots+c_1\lambda^0+c_0=0.$$ Then substituting
     the matrix $A$ in place of the scalar variable $\lambda$ gives
@@ -1711,7 +1717,7 @@ exactly if we can find a basis for $\R{n}$ consisting of eigenvectors for $A$.
 \end{definition}
 There exists one special case for which a matrix $A$ is diagonalisable. That is, if the matrix has $n$ \textit{distinct} eigenvalues,
 then it is diagonalisable.
-\begin{definition}[Diagonalisation of a matrix]\leavevmode
+\begin{definition}[Diagonalisation of a matrix]
     \begin{enumerate}
         \item Find the eigenvalues $\Lambda(A)$ and their multiplicities, if there exists some $\lambda_i$\\with
         $\operatorname{gm}(\lambda_i)<\operatorname{am}(\lambda_i)$, then $A$ is \textit{not diagonalisable}.
@@ -1721,6 +1727,7 @@ then it is diagonalisable.
     Then $\Lambda=P^{-1}AP$, where $\Lambda$ is a diagonal matrix of eigenvalues. However, in order for $P$ to be invertible, there must exist
     $n$ linearly independent eigenvectors. If this is not the case, $A$ is not diagonalisable.
 \end{definition}
+~\\
 \begin{definition}[Symmetric matrices]
     A matrix is \textit{symmetric} if $A=A^T$. If $A$ is a symmetric matrix,
     \begin{enumerate}

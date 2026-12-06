@@ -4,7 +4,9 @@
     bodyfont=\normalfont,
     notefont=\mdseries\slshape,
     notebraces={}{},
-    headformat=\NAME\ \NUMBER\ifx\NOTE\empty\else\ --\NOTE\fi
+    headformat=\NAME\ \NUMBER\ifx\NOTE\empty\else\ --\NOTE\fi,
+    postheadhook = {\leavevmode\begin{quote}},
+    prefoothook  = {\end{quote}}
 ]{emdashstyle}
 
 \declaretheorem[
