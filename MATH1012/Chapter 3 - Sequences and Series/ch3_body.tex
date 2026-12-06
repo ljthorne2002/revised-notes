@@ -137,7 +137,7 @@ and for a \textbf{monotone decreasing} sequence,
     \begin{equation*}
         (d_n)=\left(1+\frac{c}{n}\right)^n \Rightarrow \lim_{n\to\infty}(d_n)=\lim_{n\to\infty}\left(1+\frac{c}{n}\right)^n=\exp{(c)}\,,\;c\in\mathbb{R}
     \end{equation*}
-    This sequence is monotone increasing and hence converges to a finite value. In this case, when $c=1$, the sequence converges to $e$.\end{example}
+    This sequence is monotone increasing and hence converges to a finite value. In this case, when $c=1$, the sequence converges to the constant $e$.\end{example}
 So, we can now list our collection of known limits:
 \begin{enumerate}
 	\item $\displaystyle \lim_{n\to\infty}\frac{1}{n^p}=0\,,\;p>0$
@@ -147,8 +147,49 @@ So, we can now list our collection of known limits:
 	\item $\displaystyle \lim_{n\to\infty}\left(1+\frac{c}{n}\right)^n=\exp{(c)}\,,\;c\in\mathbb{R}$
 \end{enumerate}
 \subsection{Iterative Sequences}\label{sec:Iterative sequences}
-TEST
+An interative sequence is one which is defined using the previous terms as inputs and starts from a known base term. An example of this is the
+Fibonacci Sequence,
+\begin{equation}
+	a_1 = 1 \,,\; a_n = 1 + \frac{1}{a_{n-1}} \text{ for } n>2. \label{eq:Fibonacci sequence}
+\end{equation}
+This specific sequence can be shown to have a limit. If we replace all the sequence terms in the equation with some constant $\alpha$,
+\begin{align*}
+	a_n = 1 + \frac{1}{a_{n-1}} &\Rightarrow \alpha = 1 + \frac{1}{\alpha}\\
+	&\Rightarrow \alpha^2 = \alpha + 1\\
+	&\Rightarrow \alpha^2 - \alpha - 1 = 0
+\end{align*}
+This is simply a quadratic and can be solved quite easily. So, solving for $\alpha$, we get the following,
+\begin{equation}
+	\alpha = \frac{1\pm\sqrt{5}}{2} = \frac{1+\sqrt{5}}{2}\,,\;\frac{1-\sqrt{5}}{2} \label{eq:Solutions to fib seq}
+\end{equation}
+Because our second solution is negative and we can see that the value $\alpha$ that our sequence must converge to is \textit{positive}, we only take the
+positive solution for $\alpha$. That is,
+\begin{equation}
+	\alpha=\frac{1+\sqrt{5}}{2}=1.618\dots=\phi \label{eq:Golden ratio}
+\end{equation}
+\begin{example}[Another Fibonacci sequence]
+	\begin{equation}
+		a_1 = 1 \,,\; a_n = \sqrt{1 + a_{n-1}} \text{ for }n>1
+	\end{equation}
+	So, we say that $\alpha = \lim_{n\to\infty}a_n$. And replacing all sequence terms in $a_n$ with $\alpha$ gives,
+	\begin{align*}
+	a_n = \sqrt{1 + a_{n-1}} &\Rightarrow \alpha = \sqrt{1 + \alpha}\\
+	&\Rightarrow \alpha^2 = \alpha + 1\\
+	&\Rightarrow \alpha^2 - \alpha - 1 = 0
+	\end{align*}
+	And we know the solutions to this quadratic from ealier. So, again, the limit $\alpha$ that the sequence $a_n$ converges to is the golden ration $\phi$,
+	seen in Eq \eqref{eq:Golden ratio}.
+\end{example}
 \section{Infinite Series}\label{sec:Infinte series}
+\begin{definition}[Infinite series]
+	An \textit{infinite series} is an expression of the form,
+	\begin{equation}
+		\sum_{n=1}^{\infty}a_n = a_1 + a_2 + \cdots + a_n + \cdots
+	\end{equation}
+	where $a_1,a_2,\cdots,a_n\cdots$ is a sequence of real numbers.\\\\
+	The sum may start from $n=0$ or $n=m$ for some value $m$.
+\end{definition}
+
 
 \section{Power Series}\label{sec:Power series}
 
