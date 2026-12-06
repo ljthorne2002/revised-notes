@@ -184,7 +184,7 @@ positive solution for $\alpha$. That is,
 \begin{definition}[Infinite series]
 	An \textit{infinite series} is an expression of the form,
 	\begin{equation}
-		\sum_{n=1}^{\infty}a_n = a_1 + a_2 + \cdots + a_n + \cdots \label{eq:Infinte series}
+		\sum_{n=1}^{\infty}a_n = a_1 + a_2 + \cdots + a_n + \cdots \label{eq:Infinite series}
 	\end{equation}
 	where $a_1,a_2,\cdots,a_n\cdots$ is a sequence of real numbers. The sum may start from $n=0$ or $n=m$ for some value $m$.
 \end{definition}
@@ -224,7 +224,7 @@ If the sequence of partial sums can be shown to converge to some value $L$ as $n
 	\begin{equation*}
 		s_n = a_1 + a_2 + \cdots + a_n
 	\end{equation*}
-	is called the \textit{partial sum} of the series in Eq \eqref{eq:Infinte series}. Then $(s_n)$ is a sequence. If
+	is called the \textit{partial sum} of the series in Eq \eqref{eq:Infinite series}. Then $(s_n)$ is a sequence. If
 	$\displaystyle \lim_{n\to\infty}s_n=L$ we say that the infinite series is \textit{convergent} and write
 	\begin{equation*}
 		\sum_{i=1}^{\infty}a_i = L.
@@ -232,6 +232,51 @@ If the sequence of partial sums can be shown to converge to some value $L$ as $n
 	The number $L$ is then called the \textit{sum of the series}. If $\displaystyle \lim_{n\to\infty}s_n$ does not exist,
 	we say that the infinite series is divergent.
 \end{definition}
+\begin{example}[Convergence of a series using partial sums]
+	\begin{equation*}
+		a_n = 1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \cdots
+	\end{equation*}
+	So the series is,
+	\begin{equation*}
+		\sum_{n=1}^{\infty}a_n = 1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots
+	\end{equation*}
+	Thus, our partial sums can be defined as follows,
+	\begin{equation*}
+		\left.\begin{array}{>{\displaystyle}l >{\displaystyle}l}
+			s_1 = 1 = 2 - 1\,, & s_2 = \frac{3}{2} = 2 - \frac{1}{2}\\
+			\\
+			s_3 = \frac{7}{4} = 2 - \frac{1}{4}\,, & s_4 = \frac{15}{8} = 2 - \frac{1}{8}\\
+		\end{array}\right\} s_n = 2 - \frac{1}{2^{n-1}}
+	\end{equation*}
+	So, as $n\to\infty$ we have $s_n\to2$. That is,
+	\begin{align*}
+		\lim_{n\to\infty}s_n &= 2\\
+		\Rightarrow \sum_{n=1}^{\infty}a_n &= 2
+	\end{align*}
+\end{example}
+In the case that we have some series $S=\sum_{n=1}^{\infty}a_n$ that does not converge, we can test it for divergence.
+That is, for a series $S$ to converge to some value $L$, we must have
+\begin{equation}
+	\lim_{n\to\infty}a_n=0. \label{eq:Condition for convergence}
+\end{equation}
+Hence, if we have
+\begin{equation}
+	\lim_{n\to\infty}a_n\ne0, \label{eq:Condition for divergence}
+\end{equation}
+then the series $S$ does not exist and diverges to infinity.
+\begin{example}[Using the test for divergence]
+    \begin{equation*}
+        S = \sum_{n=1}^{\infty}\frac{3n-5}{n+2}
+    \end{equation*}
+    So, we take the limit of the sequence within our series as $n$ goes to infinity and we get,
+    \begin{align*}
+        \lim_{n\to\infty}&=\lim_{n\to\infty}\frac{3n-5}{n+2}\\
+        &=\lim_{n\to\infty}\frac{3-(5/n)}{1+(2/n)}\\
+        &=\frac{3-0}{1+0}\\
+        &=3\ne0
+    \end{align*}
+    Hence, the series is \textit{divergent}.
+\end{example}
 
 \section{Power Series}\label{sec:Power series}
 
