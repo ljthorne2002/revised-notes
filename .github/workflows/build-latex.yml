@@ -60,6 +60,7 @@ jobs:
             if [ "$project_name" = "." ]; then
               project_name="main"
             fi
+            mkdir -p compiled-pdfs
             mv "$GITHUB_WORKSPACE/$dir/main.pdf" "$GITHUB_WORKSPACE/compiled-pdfs/${project_name}.pdf"
           done <<< "${{ steps.projects.outputs.dirs }}"
 
