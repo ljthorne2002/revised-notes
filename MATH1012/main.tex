@@ -29,7 +29,14 @@
   \NewCommandCopy{\oldltxlabel}{\ltx@label}%
   \renewcommand{\ltx@label}[1]{%
     \oldltxlabel{#1}%
-    \ifmmode\index{\detokenize{#1}}\fi
+    \ifmmode
+      \IfBeginWith{#1}{eq:}{%
+        \StrBehind{#1}{eq:}[\cleanlabel]%
+        \index{\detokenize\expandafter{\cleanlabel}}%
+      }{%
+        \index{\detokenize{#1}}%
+      }%
+    \fi
   }%
 }
 \makeatother
