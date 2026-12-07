@@ -336,3 +336,12 @@ preview/
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+
+# Ignore Fortran intermediate compiler files
+*.mod
+*.o
+*.obj
+
+# Explicitly allow compiled Fortran executables in fortran/build/
+!**/fortran/build/
+!**/fortran/build/*.exe

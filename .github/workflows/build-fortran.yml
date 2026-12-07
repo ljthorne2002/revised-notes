@@ -1,0 +1,58 @@
+name: Build Fortran
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**/fortran/**/*.f90'
+
+jobs:
+  build_fortran:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Set up Git repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up gfortran
+        uses: fortran-lang/setup-fortran@v1
+        with:
+          compiler: gcc
+
+      - name: Find and compile changed Fortran files
+        shell: pwsh
+        run: |
+          $changed = git diff --name-only HEAD^ HEAD -- '**/fortran/*.f90' '**/fortran/**/*.f90'
+          if (-not $changed) { exit 0 }
+
+          foreach ($file in $changed) {
+            if (Test-Path $file) {
+              # Find the unit's fortran/ directory (e.g., MATH1011/fortran)
+              $dir = Split-Path -Parent $file
+              while ($dir -and (Split-Path -Leaf $dir) -ne "fortran") {
+                $dir = Split-Path -Parent $dir
+              }
+              $buildDir = if ($dir) { Join-Path $dir "build" } else { "build" }
+              New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
+
+              $name = [System.IO.Path]::GetFileNameWithoutExtension($file)
+              $outExe = Join-Path $buildDir "$name.exe"
+              Write-Host "Compiling $file -> $outExe"
+              gfortran $file -o $outExe
+            }
+          }
+
+      - name: Commit compiled binaries
+        shell: pwsh
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add "**/fortran/build/*.exe"
+          git diff --quiet && git diff --staged --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "Auto-compile Fortran binaries"
+            git push
+          }
