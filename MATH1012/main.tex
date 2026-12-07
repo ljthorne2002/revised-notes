@@ -8,13 +8,11 @@
 
 \usepackage{hyperref}
 
-\AtBeginEnvironment{equation}{%
-  \let\oldlabel\label
-  \renewcommand{\label}[1]{%
-    \oldlabel{#1}%
-    \index{\detokenize{#1}}%
-  }%
+\makeatletter
+\AtBeginDocument{%
+  \pretocmd{\label@in@display}{\index{\detokenize{#1}}}{}{}%
 }
+\makeatother
 
 \title{Mathematical Theory and Methods}
 \author{Lachlan Thorne}
