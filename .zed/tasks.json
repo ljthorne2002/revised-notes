@@ -19,9 +19,11 @@
     "command": "powershell",
     "args": [
       "-Command",
-      "$unit = ($env:ZED_RELATIVE_FILE -split '[\\\\/]')[0];",
+      "$$unit = ($env:ZED_RELATIVE_FILE -split '[\\\\/]')[0];",
       "New-Item -ItemType Directory -Force -Path preview | Out-Null;",
-      "cd $unit; tectonic -X compile -o ..\\preview main.tex; tectonic -X watch -x \"compile -o ..\\preview main.tex\""
+      "cd $$unit;",
+      "tectonic -X compile -o ..\\preview main.tex;",
+      "tectonic -X watch -x 'compile -o ..\\preview main.tex'"
     ],
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": false,
