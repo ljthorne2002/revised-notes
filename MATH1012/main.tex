@@ -4,7 +4,8 @@
 
 \input{Preamble/packages.tex}
 
-\makeindex[title=Index of Equation, intoc]
+\renewcommand{\indexname}{Index of Equations}
+\makeindex
 
 \makeatletter
 \AtBeginDocument{%
@@ -29,15 +30,20 @@
 
 \usepackage{hyperref}
 
-\makeatletter
-\AtBeginDocument{%
-  \@ifundefined{H@old@label@in@display}{%
-    \pretocmd{\label@in@display}{\index{\detokenize{#1}}}{}{}%
-  }{%
-    \pretocmd{\H@old@label@in@display}{\index{\detokenize{#1}}}{}{}%
+\AddToHook{begindocument/end}{%
+  \AtBeginEnvironment{equation}{%
+    \let\origlabel\label
+    \renewcommand{\label}[1]{\origlabel{#1}\index{\detokenize{#1}}}%
+  }%
+  \AtBeginEnvironment{align}{%
+    \let\origlabel\label
+    \renewcommand{\label}[1]{\origlabel{#1}\index{\detokenize{#1}}}%
+  }%
+  \AtBeginEnvironment{gather}{%
+    \let\origlabel\label
+    \renewcommand{\label}[1]{\origlabel{#1}\index{\detokenize{#1}}}%
   }%
 }
-\makeatother
 
 \begin{document}
 

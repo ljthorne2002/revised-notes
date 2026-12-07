@@ -54,7 +54,7 @@ jobs:
             [ -z "$dir" ] && continue
             echo "Building project in '$dir'..."
             docker run --rm -v "$GITHUB_WORKSPACE/$dir:/workdir" -w /workdir texlive/texlive:latest \
-              sh -c "latexmk -pdf main.tex && latexmk -c main.tex"
+              sh -c "pdflatex -interaction=nonstopmode main.tex && makeindex main.idx && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex && latexmk -c main.tex"
 
             project_name=$(basename "$dir")
             if [ "$project_name" = "." ]; then
