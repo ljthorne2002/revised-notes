@@ -369,11 +369,18 @@ $p\le1$.
 	\end{enumerate}
 	Note that the \textit{comparison test} applies to series with \textit{non-negative terms}.
 \end{theorem}
-\begin{example}[Using the comparison test]
+\begin{example}[Using the comparison test]\label{ex:Using the comparison test}
 	\begin{equation*}
-		\sum_{n=1}^{\infty}\frac{1+\sin{n}}{n^2}
+		S = \sum_{n=1}^{\infty}\frac{1+\sin{n}}{n^2}
 	\end{equation*}
-	Since we know from \autoref{thm:Squeeze theorem for sequences}
+	Since we know from \autoref{thm:Squeeze theorem for sequences} that $-1\le\sin{n}\le1$, we have $0\le1+\sin{n}\le2$
+	for all $n$. It then follows that,
+	\begin{equation*}
+		0\le\frac{1+\sin{n}}{n^2}\le\frac{2}{n^2}\,,\;n\ge1.
+	\end{equation*}
+	Then the series $\sum_{n=1}^{\infty}1/n^2$ is convergent becasue it is a $p$-series with $p>1$. Thus, by
+	Eq \eqref{eq:Constant multiple of series} we can say that $\sum_{n=1}^{\infty}2/n^2$ is convergent. And so our comparison
+	test tells us that the series $S$ is also convergent.
 \end{example}
 
 \section{Power Series}\label{sec:Power series}
