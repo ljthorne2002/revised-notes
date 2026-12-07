@@ -60,7 +60,7 @@ jobs:
               $name = [System.IO.Path]::GetFileNameWithoutExtension($file)
               $outExe = Join-Path $buildDir "$name.exe"
               Write-Host "Compiling $file -> $outExe"
-              gfortran $file -o $outExe
+              gfortran -static $file -o $outExe
             }
           }
 
