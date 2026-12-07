@@ -7,12 +7,6 @@
 \renewcommand{\indexname}{Index of Equations}
 \makeindex
 
-\makeatletter
-\AtBeginDocument{%
-  \pretocmd{\label@in@display}{\index{\detokenize{#1}}}{}{}%
-}
-\makeatother
-
 \title{Mathematical Theory and Methods}
 \author{Lachlan Thorne}
 \date{}
@@ -30,18 +24,11 @@
 
 \usepackage{hyperref}
 
-\AddToHook{begindocument/end}{%
-  \AtBeginEnvironment{equation}{%
-    \let\origlabel\label
-    \renewcommand{\label}[1]{\origlabel{#1}\index{\detokenize{#1}}}%
-  }%
-  \AtBeginEnvironment{align}{%
-    \let\origlabel\label
-    \renewcommand{\label}[1]{\origlabel{#1}\index{\detokenize{#1}}}%
-  }%
-  \AtBeginEnvironment{gather}{%
-    \let\origlabel\label
-    \renewcommand{\label}[1]{\origlabel{#1}\index{\detokenize{#1}}}%
+\AtBeginDocument{%
+  \NewCommandCopy{\oldlabel}{\label}%
+  \renewcommand{\label}[1]{%
+    \oldlabel{#1}%
+    \ifmmode\index{\detokenize{#1}}\fi
   }%
 }
 
