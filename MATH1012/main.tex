@@ -4,7 +4,7 @@
 
 \input{Preamble/packages.tex}
 
-\makeindex[name=eqindex, title=Index of Equation, intoc]
+\makeindex[title=Index of Equation, intoc]
 
 \usepackage{hyperref}
 
@@ -12,7 +12,7 @@
   \let\oldlabel\label
   \renewcommand{\label}[1]{%
     \oldlabel{#1}%
-    \index[eqindex]{\detokenize{#1}}%
+    \index{\detokenize{#1}}%
   }%
 }
 
@@ -64,6 +64,6 @@
 
 \include{Chapter 5 - Laplace Transforms/ch5_body}
 
-\printindex[eqindex]
+\printindex
 
 \end{document}
