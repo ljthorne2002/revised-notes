@@ -415,7 +415,75 @@ compare the rates at which the two sequences approach zero.
 	that $T$ is convergent, we cannot say the same for $S$.
 \end{theorem}
 \begin{example}[Using the limit comparison test]\label{eg:Limit comparison test}
-	check 1
+	\begin{equation*}
+		S=\sum_{n=1}^{\infty}\frac{\sin^2{n}+n}{2n^2-1}
+	\end{equation*}
+	To check whether $S$ is convergent, we can compare it with the series $\sum_{n=1}^{\infty}b_n$, where $b_n=n^{-1}$. So,
+	from Eq \eqref{eq:Limit comparison test}, we have
+	\begin{align*}
+		\lim_{n\to\infty}\frac{a_n}{b_n}&=\lim_{n\to\infty}\frac{\sin^2{n}+n}{2n^2-1}\cdot{n}\\
+		                                &=\lim_{n\to\infty}\frac{n\sin^2{n}+n^2}{2n^2-1}\\
+										&=\lim_{n\to\infty}\frac{[(\sin^2{n})/n] + 1}{2 - (1/n^2)}\\
+										&=\frac{1}{2}.
+	\end{align*}
+	So, our limit comparison says that $(a_n)/(b_n)\to1/2$ as $n\to\infty$, and since we know that
+	$0\le(\sin^2{n})/n\le(b_n)$, by \autoref{thm:Squeeze theorem for sequences} we see that
+	\begin{equation*}
+	    \lim_{n\to\infty}\frac{\sin^2{n}}{n}=0.
+	\end{equation*}
+	We know that the series $\sum_{n=1}^{\infty}b_n$, where $b_n=n^{-1}$, is divergent so \autoref{thm:Limit comparison test}(i)
+	implies that $S$ is also divergent.
+\end{example}
+\subsection{Alternating Series}\label{sec:Alternating series}
+\begin{definition}[Alternating sum of a sequence]\label{def:Alternating series}
+	For a sequence $(a_n)$ with $a_n\ge0$ for all $n$, the \textit{alternating sum} of the sequence is an infinite series
+	such that the terms alternate sign, i.e.
+	\begin{equation*}
+		1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\frac{1}{5}-\cdots\,,
+	\end{equation*}
+	and is written in the form
+	\begin{equation}
+		\sum_{n=1}^{\infty}(-1)^{n-1}a_n~. \label{eq:Alternating series}
+	\end{equation}
+\end{definition}
+\begin{theorem}[Alternating series test]\label{thm:Alternating series test}
+	Let $(a_n)$ be a non-increasing sequence such that $\displaystyle \lim_{n\to\infty}a_n=0$. Then Eq
+	\eqref{eq:Alternating series} is convergent. And, if $s$ is the sum of the series and $s_n$ is the $n^{\text{th}}$
+	partial sum, then
+	\begin{equation}
+		n\ge1\Longrightarrow\big(|s-s_n| \ge a_{n+1}\big)
+	\end{equation}
+\end{theorem}
+\begin{example}[Using the alternating series test]\label{eg:Alternating series test}
+	\begin{equation*}
+		\ssum{n=1}{\infty}{\frac{(-1)^{n-1}\sqrt{n}}{n+10}} \Rightarrow a_n = \frac{\sqrt{n}}{n+10}
+	\end{equation*}
+	So, by evaluating the limit of $a_n$ as $n$ goes to infinity, we can determine whether the series is convergent.
+	\begin{align*}
+		\lim_{n\to\infty}a_n&=\lim_{n\to\infty}\frac{\sqrt{n}}{n+10}\\
+		                    &=\lim_{n\to\infty}\frac{1/\sqrt{n}}{1+(10/n)}\\
+							&=0.
+	\end{align*}
+	This means that, by \autoref{thm:Alternating series test}, the alternating sum of the sequence $a_n$ is convergent.
+\end{example}
+\subsection{Absolute Convergence and the Ratio Test}\label{sec:Abs convergence and ratio test}
+\begin{definition}[Absolute convergence]\label{def:Absolute convergence}
+	An infinite series $S=\sum_{n=1}^{\infty}a_n$ is called \textit{absolutely convergent} if the series
+	\begin{equation}
+		\sum_{n=1}^{\infty}|a_n| \label{eq:Absolute convergence}
+	\end{equation}
+	is convergent. If $S$ is convergent but Eq \eqref{eq:Absolute convergence} is divergent then we say that $S$ is
+	conditionally convergent. That is,
+	\begin{equation}
+		\left(\exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}|a_n|=\beta\right)
+		\Longrightarrow\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right). \label{eq:Absolute convergence condition}
+	\end{equation}
+\end{definition}
+\begin{example}[Absolute convergence]\label{eg:Absolute convergence}
+
+\end{example}
+\begin{example}[Conditional convergence]\label{eg:Conditional convergence}
+
 \end{example}
 
 \section{Power Series}\label{sec:Power series}
