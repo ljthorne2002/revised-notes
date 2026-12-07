@@ -42,7 +42,7 @@
     $\displaystyle\lim_{n\to\infty}a_n=\infty$ or $a_n\to\infty$. \\Similarly, we say that $(a_n)$ \textit{diverges} to $-\infty$ if given any negative number $M$ we can always find a point in the sequence after
     which all terms are less than $M$. We denote this by $\displaystyle\lim_{n\to\infty}a_n-\infty$ or $a_n\to-\infty$.
 \end{definition}
-\begin{example}[Checking convergence for a sequence]\label{ex:Checking convergence seq}
+\begin{example}[Checking convergence for a sequence]\label{eg:Checking convergence seq}
     \begin{equation*}
         a_n = \frac{1}{n^p}
     \end{equation*}
@@ -57,7 +57,7 @@
         \text{For } p=0 &\Longrightarrow \text{gives } \frac{1}{n^0} \to1 \text{ as } n\to\infty.
     \end{align*}
 \end{example}
-\begin{example}[Find the limit of the following function]\label{ex:Limit of a sequence}
+\begin{example}[Find the limit of the following function]\label{eg:Limit of a sequence}
     \begin{equation*}
         a_n = \frac{n^2 + 2n + 4}{3n^2 + 1}
     \end{equation*}
@@ -119,7 +119,7 @@ and for a \textbf{monotone decreasing} sequence,
         \end{equation}
     \end{enumerate}
 \end{theorem}
-\begin{example}[Harder standard limits]\label{ex:Harder standard limits}
+\begin{example}[Harder standard limits]\label{eg:Harder standard limits}
     \begin{equation*}
         (a_n)=n^{1/n} \Rightarrow \lim_{n\to\infty}(a_n)=\lim_{n\to\infty}n^{1/n}
     \end{equation*}
@@ -167,7 +167,7 @@ positive solution for $\alpha$. That is,
 \begin{equation}
 	\alpha=\frac{1+\sqrt{5}}{2}=1.618\dots=\phi \label{eq:Golden ratio}
 \end{equation}
-\begin{example}[Another Fibonacci sequence]\label{ex:Another Fib seq}
+\begin{example}[Another Fibonacci sequence]\label{eg:Another Fib seq}
 	\begin{equation}
 		a_1 = 1 \,,\; a_n = \sqrt{1 + a_{n-1}} \text{ for }n>1
 	\end{equation}
@@ -233,7 +233,7 @@ If the sequence of partial sums can be shown to converge to some value $L$ as $n
 	The number $L$ is then called the \textit{sum of the series}. If $\displaystyle \lim_{n\to\infty}s_n$ does not exist,
 	we say that the infinite series is divergent.
 \end{definition}
-\begin{example}[Convergence of a series using partial sums]\label{ex:Convergence of ser of part sums}
+\begin{example}[Convergence of a series using partial sums]\label{eg:Convergence of ser of part sums}
 	\begin{equation*}
 		a_n = 1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \cdots
 	\end{equation*}
@@ -265,7 +265,7 @@ Hence, if we have
 	\lim_{n\to\infty}a_n\ne0, \label{eq:Condition for divergence}
 \end{equation}
 then the series $S$ does not exist and diverges to infinity.
-\begin{example}[Using the test for divergence]\label{ex:Using divergence test}
+\begin{example}[Using the test for divergence]\label{eg:Using divergence test}
     \begin{equation*}
         S = \sum_{n=1}^{\infty}\frac{3n-5}{n+2}
     \end{equation*}
@@ -278,7 +278,7 @@ then the series $S$ does not exist and diverges to infinity.
     \end{align*}
     Hence, the series is \textit{divergent}.
 \end{example}
-\begin{example}[Convergence of a $p$-series]\label{ex:Convergence of p series}
+\begin{example}[Convergence of a $p$-series]\label{eg:Convergence of p series}
 	\begin{equation*}
 		S = \sum_{n=1}^{\infty}a_n\,,\;a_n = \frac{1}{n^p}\,,\;p=2
 	\end{equation*}
@@ -289,7 +289,7 @@ then the series $S$ does not exist and diverges to infinity.
 	So, our series converges. It can then be shown that this specific $p$-series, with $p=2$, converges to the value
 	$\pi^2/6$. However, we will not be proving this here.
 \end{example}
-\begin{example}[Convergence of a geometric series]\label{ex:Convergence of geo series}
+\begin{example}[Convergence of a geometric series]\label{eg:Convergence of geo series}
     Given a real number $r\in\mathbb{R}$, the \textit{geometric series} is,
 	\begin{equation*}
 	    \sum_{n=0}^{\infty}r^n=1 + r + r^2 + \cdots
@@ -345,7 +345,7 @@ So, we can say that
 \end{equation*}
 either both converge or diverge. It is important to note that if the integral, and hence the sum, converge, the value of
 the integral tells us \textit{nothing} about the value of the series.
-\begin{example}[Using the integral test]\label{ex:Using the integral test}
+\begin{example}[Using the integral test]\label{eg:Using the integral test}
 	\begin{equation*}
 		S = \sum_{n=2}^{\infty}\frac{1}{n\ln{n}}
 	\end{equation*}
@@ -369,7 +369,7 @@ $p\le1$.
 	\end{enumerate}
 	Note that the \textit{comparison test} applies to series with \textit{non-negative terms}.
 \end{theorem}
-\begin{example}[Using the comparison test]\label{ex:Using the comparison test}
+\begin{example}[Using the comparison test]\label{eg:Using the comparison test}
 	\begin{equation*}
 		S = \sum_{n=1}^{\infty}\frac{1+\sin{n}}{n^2}
 	\end{equation*}
@@ -381,6 +381,41 @@ $p\le1$.
 	Then the series $\sum_{n=1}^{\infty}1/n^2$ is convergent becasue it is a $p$-series with $p>1$. Thus, by
 	Eq \eqref{eq:Constant multiple of series} we can say that $\sum_{n=1}^{\infty}2/n^2$ is convergent. And so our comparison
 	test tells us that the series $S$ is also convergent.
+\end{example}
+We can also compare two series by taking the limit of the ratio of terms from the corresponding sequences. Allowing us to
+compare the rates at which the two sequences approach zero.
+\begin{theorem}[Limit comparison test]\label{thm:Limit comparison test}
+	Let $S=\sum_{n=1}^{\infty}a_n$ and $T=\sum_{n=1}^{\infty}$ be infinite series such that $a_n\ge0$ and $b>0$ for a
+	sufficiently large $n$, and let
+	\begin{equation}
+		c=\lim_{n\to\infty}\frac{a_n}{b_n}\ge0 \label{eq:Limit comparison test}
+	\end{equation}
+	\begin{enumerate}
+		\item If $0<c<\infty$, $S$ is convergent if and only if $T$ is convergent. That is,
+		\begin{equation}
+			c\in(0,\infty)\Longrightarrow %
+			\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha %
+			\Longleftrightarrow \exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta\right) \label{eq:Limit comparison test i}
+		\end{equation}
+		\item If c=0 and $T$ is convergent then $S$ is convergent. That is,
+		\begin{equation}
+			c=0\Longrightarrow %
+			\left(\exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta %
+			\Rightarrow \exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right) \label{eq:Limit comparison test ii}
+		\end{equation}
+		\item If $\displaystyle \lim_{n\to\infty}(a_n/b_n)=\infty$ and $S$ is convergent then $T$ is convergent. That is,
+		\begin{equation}
+			\lim_{n\to\infty}\frac{a_n}{b_n}=\infty\Longrightarrow %
+			\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha %
+			\Rightarrow \exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta\right) \label{eq:Limit comparison test iii}
+		\end{equation}
+	\end{enumerate}
+	This means that, for cases (ii) and (iii), we only know that both series are convergent if it satisfies the correct 
+	condition. So, for (ii), if we know that $S$ is convergent, we cannot say the same for $T$. And, for (iii), if we know 
+	that $T$ is convergent, we cannot say the same for $S$.
+\end{theorem}
+\begin{example}[Using the limit comparison test]\label{eg:Limit comparison test}
+	
 \end{example}
 
 \section{Power Series}\label{sec:Power series}

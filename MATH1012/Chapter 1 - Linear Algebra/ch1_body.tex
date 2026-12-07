@@ -26,7 +26,7 @@ From this explanation we can now describe a unique solution to any given SLE as 
 to an SLE, the set of equations within the SLE are equivalent.\\\\
 In the case that we have infinite solutions in 3-dimensions, we can describe the solution set by defining a parametric solution where each coordinate is either a \textit{constant},
 a \textit{free variable}, or a \textit{linear combination} of constants and free variables.
-\begin{example}[Parametric solution to an SLE]\label{ex:Parametric solution to an sle}
+\begin{example}[Parametric solution to an SLE]\label{eg:Parametric solution to an sle}
     \begin{align*}
         &\left.\begin{matrix}
             x&+&y&+&z&=&1\\
@@ -48,7 +48,7 @@ the system of linear equations but do not alter the solution set. There are thre
     \item Add a multiple of one equation to another
 \end{enumerate}
 In essence, ERO's remove variables from equations until they are as simple as possible. For the SLE in Example 1.1 we can use a more compact notation in order better apply ERO's.
-\begin{example}[Elementary row operations]\label{ex:Elementary row operations}
+\begin{example}[Elementary row operations]\label{eg:Elementary row operations}
     \begin{equation*}
     \left.\begin{matrix}
             x&+&y&+&z&=&1\\
@@ -122,7 +122,7 @@ the values right of the augmentation bar, and the coefficients of the variables 
 So, when we perform ERO's on a given matrix $A$ and reduce it to RE form, we can change how define the variables within the SLE. That is, they either become
 \textbf{basic} or \textbf{non-basic} variables depending on whether they sit in a \textit{pivot row} or not. A \textbf{pivot row} is a row which contains a
 leading entry.
-\begin{example}[Row echelon form]\label{ex:Row echelon form}
+\begin{example}[Row echelon form]\label{eg:Row echelon form}
     For the $3\times4$ matrix $A$ defined below, we can use ERO's to define our pivot rows and thus define the basic and non-basic variables within the
     solution set $S$ for the SLE.
     \begin{align*}
@@ -203,7 +203,7 @@ A matrix is said to be in \textbf{reduced row echelon} (RRE) form if it is RE fo
     \item The leading entry of each row is equal to one, and
     \item The leading entry of each row is the only non-zero entry in its column.
 \end{enumerate}
-\begin{example}[Reduced row echelon form]\label{ex:Reduced row echelon form}
+\begin{example}[Reduced row echelon form]\label{eg:Reduced row echelon form}
     By doing more ERO's, it is possible to make the back-substitution even easier.
     \begin{align*}
         A&=\begin{augma}[4]
@@ -228,7 +228,7 @@ in this case, refers to the number of components/dimensions that a \textit{real}
 $\mathbb{R}^n$ contains. $\mathbb{R}^n$ is used to denote the set of all $n$-dimensional real vectors.
 Any number of \textit{real} vectors with \textit{equivalent} arity can be summed together under the rules of
 vector addition, i.e.
-\begin{example}[Vector addition]\label{ex:Vector addition}
+\begin{example}[Vector addition]\label{eg:Vector addition}
     \begin{align*}
         \bv{v}_1 &= (1,0,-1)&\bv{v}_3 &= (2,-1,4)\\
         \bv{v}_2 &= (2,1,3)&\bv{v}_4 &= (4,6)\\
@@ -238,7 +238,7 @@ vector addition, i.e.
 \end{example}
 The second operation that can performed on any \textit{real} vector $\bv{v}\in\mathbb{R}^n$ is
 \textbf{scalar multiplication},
-\begin{example}[Scalar multiplication]\label{ex:Scalar multiplication}
+\begin{example}[Scalar multiplication]\label{eg:Scalar multiplication}
     \begin{align*}
         \bv{v} &= (1,2,3)\\
         2\cdot\bv{v} &= (2\cdot 1,2\cdot 2,2\cdot 3)\\
@@ -276,7 +276,7 @@ the set $S$ will produce a result that is still within the set.
     closed under the operation. Following from this reasoning, it is clear that it is easier to prove
     that a set is not closed under one of these operations than it is to prove that it is closed.
 \end{definition}
-\begin{example}[Closure under vector addition]\label{ex:Closure under vector addition}
+\begin{example}[Closure under vector addition]\label{eg:Closure under vector addition}
     \begin{align*}
         S&=\{(x,2x)\,|\,x\in\mathbb{R}\}&\text{let}\quad\bv{u}&=(x,2x)\\
         &&\bv{v}&=(y,2y)\\
@@ -289,7 +289,7 @@ the set $S$ will produce a result that is still within the set.
 The above example is a \textbf{symbolic proof} for a set $S$ to be closed under vector addition. A symbolic proof is one where
 symbols are used to represent arbitrary numbers. We can now develop a symbolic proof for whether this same set $S$ is closed under
 scalar multiplication.
-\begin{example}[Closure under scalar multiplication]\label{ex:Closure under scalar multiplication}
+\begin{example}[Closure under scalar multiplication]\label{eg:Closure under scalar multiplication}
     \begin{align*}
         S&=\{(x,2x)\,|\,x\in\mathbb{R}\}&\text{let}\quad\bv{u}&=(x,2x)\\
         &&c&\in\mathbb{R}\\
@@ -306,7 +306,7 @@ That is,
     S\subseteq\mathbb{R}^n \Longleftrightarrow \mathbf{0},\,\bv{u}+\bv{v},\,c\cdot\bv{u}\in{S}.
 \end{equation*}
 We can use the reasoning provided in the previous two examples to outline a symbolic proof for whether $S$ is a subspace of $\mathbb{R}^n$.
-\begin{example}[Determining if $S$ is a subspace of $\mathbb{R}^2$]\label{ex:Determining if S is a subspace}
+\begin{example}[Determining if $S$ is a subspace of $\mathbb{R}^2$]\label{eg:Determining if S is a subspace}
     \begin{align*}
         S&=\{(x,2x)\,|\,x\in\mathbb{R}\}&\text{let}\quad\bv{u}&=(a,2a)\\
         &&\bv{v}&=(b,2b)\\
@@ -332,7 +332,7 @@ We can use the reasoning provided in the previous two examples to outline a symb
         \therefore\;S\subseteq\mathbb{R}^2
     \end{equation*}
 \end{example}
-\begin{example}[Determining if $S$ is a subspace of $\mathbb{R}^3$]\label{ex:Determining if S is a subspace 2}
+\begin{example}[Determining if $S$ is a subspace of $\mathbb{R}^3$]\label{eg:Determining if S is a subspace 2}
     \begin{gather*}
         \begin{aligned}
             f&:x+2y-3z=0&\bv{u}&=(u_1,u_2,u_3)\\ &&\Rightarrow\,f(\bv{u})&=u_1+2u_2-3u_3\\
@@ -358,7 +358,7 @@ and then taking the sum of the results. So, given a set of vectors $$T=\{\bv{v}_
 then a linear combination of the vectors in $T$ is any vector of the form $$\bv{v}=\alpha_1\bv{v}_1+\alpha_2\bv{v}_2+\cdots+\alpha_n\bv{v}_n=\sum_{i=1}^{n}\alpha_i\bv{v}_i,$$
 where $\alpha_1,\alpha_2,\cdots,\alpha_n\in\mathbb{R}$ are arbitrary scalars. For a more general definition when $T=\{\bv{v},\bv{w}\}$, a linear
 combination of the two vectors $\bv{v}$ and $\bv{w}$ can be written as $$\alpha\bv{v}+\beta\bv{w},$$ where $\alpha,\beta\in\mathbb{R}.$
-\begin{example}[Linear combinations of $\bv{v}$ and $\bv{w}$]\label{ex:Linear combinations of v and w}
+\begin{example}[Linear combinations of $\bv{v}$ and $\bv{w}$]\label{eg:Linear combinations of v and w}
     \begin{align*}
         \bv{v}&=(1,0,1)&\bv{w}&=(0,1,1)\\\\
         (1,1,2)&=1\cdot(1,0,1)+1\cdot(0,1,1)&(0,0,0)&=0\cdot(1,0,1)+0\cdot(0,1,1)\\
@@ -370,7 +370,7 @@ combination of the two vectors $\bv{v}$ and $\bv{w}$ can be written as $$\alpha\
 \end{example}
 Given a set of vectors $T=\{v_1,v_2,\cdots,v_n\}$, then the \textit{span} of $T$ is $$\Span{T}=\setnot{\sum_{i=1}^{n}\alpha_1\bv{v}_i}{\alpha_i\in\mathbb{R}},$$
 that is, the span of $T$ is the set of linear combinations of the vectors in $T$.
-\begin{example}[Determining whether a vector is in $\Span{T}$ for a given $T$]\label{ex:Determining if a vector is in the span}
+\begin{example}[Determining whether a vector is in $\Span{T}$ for a given $T$]\label{eg:Determining if a vector is in the span}
     Is $(1,0,1)$ in $\Span{T}$ for $T=\{(1,2,3),(2,3,4)\}$? In order to determine this, we must show that there exists $\alpha,\beta$ s.t.
     \begin{align*}
         (1,0,1)&=\alpha(1,2,3)+\beta(2,3,4)\\\\
@@ -402,7 +402,7 @@ explain the two types of questions that you can expect regarding spanning sets.
 It is important to note that if $T=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\}$ then $\Span{T}$ is a \textit{subspace}
 of $T$.\\\\
 In the case that a set of vectors is $S$ is given in parametric form, then there is an easy way to find the spanning set $T$,
-\begin{example}[Finding the spanning set $T$ for a set $S$ given in parametric form]\label{ex:Finding the spanning set T for S}
+\begin{example}[Finding the spanning set $T$ for a set $S$ given in parametric form]\label{eg:Finding the spanning set T for S}
     \begin{align*}
         S&=\{(x,2x,z,-z)\mid x,z\in\mathbb{R}\}\\
         S&=\{x(1,2,0,0)+z(0,0,1,-1)\mid x,z\in\mathbb{R}\}\\
@@ -419,7 +419,7 @@ proves dependence.
     SLE \begin{equation}\sum_{i=1}^{n}\alpha_i\bv{v}_i=0\end{equation} in the unknowns $\alpha_1,\alpha_2,\cdots,\alpha_n$ has a unique solution
     $$\alpha_1=\alpha_2=\cdots=\alpha_n=0$$.
 \end{theorem}
-\begin{example}[Determing the linear independence of a given set $T$]\label{ex:Determining linear independence}
+\begin{example}[Determing the linear independence of a given set $T$]\label{eg:Determining linear independence}
     \begin{align*}
         T&=\{(1,0,0),(0,1,1),(1,1,2)\}\\\mathbf{0}&=\alpha_1(1,0,0)+\alpha_2(0,1,1)+\alpha_3(1,1,2)\\\\
         \Rightarrow A&=\begin{augma}[3]
@@ -481,7 +481,7 @@ and is the same as the identity matrix $I_n$. That is,
     \end{bmatrix}
     =I_n
 \end{equation}
-\begin{example}[Determining the basis $B$ for a set $S$ given a list of test bases]\label{ex:Determining basis B for S}
+\begin{example}[Determining the basis $B$ for a set $S$ given a list of test bases]\label{eg:Determining basis B for S}
     Let $S$ be the solution space to $x+y+z=0$. Which of the following are bases for $S$?
     \begin{enumerate}
         \item[] $B_1=\{(1,0,-1),(-1,1,0),(0,1,-1)\}$
@@ -510,7 +510,7 @@ In order to find the basis for some solution space that is defined by a homogeno
     \item Express solution space in parametric form
     \item Extract one basis vector for each parameter
 \end{enumerate}
-\begin{example}[Find a basis $B$ for the SLE]\label{ex:Finding a basis B}
+\begin{example}[Find a basis $B$ for the SLE]\label{eg:Finding a basis B}
     \begin{align*}
         f_1&:a+b+2c+d-e=0\\
         f_2&:2a+2b+5c+d-2e=0
@@ -595,7 +595,7 @@ In matrix algebra there are four basic operations that allow to manipulate matri
         \end{enumerate}
     \end{enumerate}
 \end{definition}
-\begin{example}[Matrix addition]\label{ex:Matrix addition}
+\begin{example}[Matrix addition]\label{eg:Matrix addition}
     \begin{align*}
         A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}
     \end{align*}
@@ -610,7 +610,7 @@ In matrix algebra there are four basic operations that allow to manipulate matri
         \end{bmatrix}
     \end{align*}
 \end{example}
-\begin{example}[Matrix multiplication]\label{ex:Matrix multiplication}
+\begin{example}[Matrix multiplication]\label{eg:Matrix multiplication}
     \begin{align*}
         A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\\\\
         \Rightarrow AB&=\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}&\Rightarrow BA&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\begin{bmatrix}1&2\\3&4\end{bmatrix}\\
@@ -630,7 +630,7 @@ In matrix algebra there are four basic operations that allow to manipulate matri
         \end{bmatrix}
     \end{align*}
 \end{example}
-\begin{example}[Matrix transposition]\label{ex:Matrix transposition}
+\begin{example}[Matrix transposition]\label{eg:Matrix transposition}
     \begin{align*}
         A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\\\\
         \Rightarrow A^T&=\begin{bmatrix}
@@ -641,7 +641,7 @@ In matrix algebra there are four basic operations that allow to manipulate matri
     In this case, the transpose of $B$ is equal to the original matrix because it is a \textbf{symmetric} square matrix. However, we can see from $A^T$ that
     matrix transposition swapped the \textbf{row space} of a matrix with its \textbf{column space}.
 \end{example}
-\begin{example}[Scalar multiplication of a matrix]\label{ex:Scalar multiplication of a matrix}
+\begin{example}[Scalar multiplication of a matrix]\label{eg:Scalar multiplication of a matrix}
     \begin{align*}
         A&=\begin{bmatrix}1&2\\3&4\end{bmatrix}&B&=\begin{bmatrix}0&1\\1&0\end{bmatrix}\\\\
         \Rightarrow\alpha{A}&=\alpha\begin{bmatrix}1&2\\3&4\end{bmatrix}&\Rightarrow\alpha{B}&=\alpha\begin{bmatrix}0&1\\1&0\end{bmatrix}\\
@@ -658,7 +658,7 @@ this expression is
     A\bv{x}=\bv{b},
 \end{equation}
 where $A$ is the coefficient matrix, $\bv{x}$ is the variable vector, and $\bv{b}$ is the output vector.
-\begin{example}[SLE's and matrices]\label{ex:SLEs and matrices}
+\begin{example}[SLE's and matrices]\label{eg:SLEs and matrices}
     \begin{align*}
         2x+3y+4z&=5\\3x+2y-z&=2
     \end{align*}
@@ -712,7 +712,7 @@ where $A$ is the coefficient matrix, $\bv{x}$ is the variable vector, and $\bv{b
         the column space is the subspace consisting of all the linear combinations of the columns of $A$. We denote this by $\colsp{A}$.
     \end{enumerate}
 \end{definition}
-\begin{example}[Row space and column space]\label{ex:Row space and col space}
+\begin{example}[Row space and column space]\label{eg:Row space and col space}
     Let $A$ be the $\mxn{3}{4}$ matrix
     \begin{equation*}
         A=\begin{bmatrix}
@@ -736,7 +736,7 @@ to $A\bv{x}=\bv{0}$.
     for the column rank, meaning that the row rank and column rank are always equal for any $\mxn{m}{n}$ matrix. For any square $\mxn{n}{n}$ matrix
     it can be said to be \textit{full rank}.
 \end{definition}
-\begin{example}[Row space, column space, and nullspace]\label{ex:rowsp colsp and nullsp}
+\begin{example}[Row space, column space, and nullspace]\label{eg:rowsp colsp and nullsp}
     \begin{equation*}
         A=\begin{bmatrix}
             1&0&1&1\\1&1&3&2\\2&1&4&3
@@ -948,7 +948,7 @@ However, ERO's do \textit{change the determinant}, but in ways that are predicta
     \item If $A'$ is obtained from $A$ by \textit{multiplying a row} by $\alpha$ then $$\det(A')=\alpha\det(A)$$
     \item If $A'$ is obtained from $A$ by \textit{adding a multiple of one row to another} then $$\det(A')=\det(A)$$
 \end{enumerate}
-\begin{example}[Determinant of a matrix reduced to RE form]\label{ex:Determinant of a matrix in RE form}
+\begin{example}[Determinant of a matrix reduced to RE form]\label{eg:Determinant of a matrix in RE form}
     \begin{gather*}
         \begin{bmatrix}
             1&2&1\\2&4&3\\3&1&0
@@ -988,7 +988,7 @@ However, ERO's do \textit{change the determinant}, but in ways that are predicta
 A common question regarding linear transformation will ask you to decide whether a given function $f$ is a linear transformation or not. In the case
 that it is not, one \textit{counterexample} is sufficient proof to show that, for example $f(\bv{u}+\bv{v})\ne f(\bv{u})+f(\bv{v})$. If it is a
 linear transformation, you are required to show via a \textit{symbolic proof} that it works for an arbitrary set of vectors.
-\begin{example}[Proofs of linear transformations]\label{ex:Proofs of linear transformations}
+\begin{example}[Proofs of linear transformations]\label{eg:Proofs of linear transformations}
     \begin{gather*}
         \begin{aligned}
             \function{f}{2}{2}{(x,y)}{(x+y,x+y)}
@@ -1069,7 +1069,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
     The kernel of a linear transformation $f:\R{n}\to\R{m}$ is the set $$\ker{(f)}=\setnot{\bv{x}\in\R{n}}{f(\bv{x})=\bv{0}}.$$
     That is, the \textit{kernel} of $f$ is the vectors in the \textit{domain} $\R{n}$ that are mapped to $\bv{0}$.
 \end{definition}
-\begin{example}[Kernel of a linear transformation]\label{ex:Kernel of linear transform}
+\begin{example}[Kernel of a linear transformation]\label{eg:Kernel of linear transform}
     \begin{gather*}
         \begin{aligned}
             \function{f}{2}{2}{(x,y)}{(2x-y,2y-4x)}
@@ -1146,7 +1146,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
     The \textit{range} of a linear transformation $f:\R{n}\to\R{m}$ is the \textit{span} of the images of any basis of $\R{n}$.
 \end{definition}
 \newpage
-\begin{example}[Range of a linear transformation \textit{f}]\label{ex:Range of linear transform}
+\begin{example}[Range of a linear transformation \textit{f}]\label{eg:Range of linear transform}
     \begin{gather*}
         \begin{aligned}
             \function{f}{2}{2}{(x,y)}{(2x-y,2y-4x)}
@@ -1189,7 +1189,7 @@ these subspaces, we must first find a \textit{basis} for each.
     \end{enumerate}
 \end{definition}
 \newpage
-\begin{example}[Finding a basis for the kernel and range, or image, of a linear transformation]\label{ex:Basis for kernel and image}
+\begin{example}[Finding a basis for the kernel and range, or image, of a linear transformation]\label{eg:Basis for kernel and image}
     \begin{gather*}
         \begin{aligned}
             \function{f}{3}{2}{(x,y,z)}{(x+y,y+z)}
@@ -1237,7 +1237,7 @@ Now, in order to describe a linear transformation using matrices, we can use the
         \end{bmatrix}
     \end{gather}
 \end{definition}
-\begin{example}[Linear transformation as matrix multiplication]\label{ex:Linear transform as matrix multiplication}
+\begin{example}[Linear transformation as matrix multiplication]\label{eg:Linear transform as matrix multiplication}
     \begin{gather*}
         \begin{aligned}
             \function{f}{3}{2}{(x,y,z)}{(x+y,y+z)}\\\\
@@ -1266,7 +1266,7 @@ Now, in order to describe a linear transformation using matrices, we can use the
 In order to represent a linear transformation as a matrix, we need to specify a \textit{basis} for the domain and codomain. That is, for
 some linear transformation $f:\R{n}\to\R{m}$, we need to specify a basis $B=\{v_1,v_2,\cdots,v_n\}$ for $\R{n}$ and $C=\{w_1,w_2,\cdots,w_m\}$ for
 $\R{m}$. The matrix denoted by $[f]_{CB}$ is an $\mxn{m}{n}$ matrix whose $i$-th column is the $C$-\textit{coordinate vector} of $f(v_i)$.
-\begin{example}[Finding the matrix of a linear transformation]\label{ex:Matrix of a linear tranform}
+\begin{example}[Finding the matrix of a linear transformation]\label{eg:Matrix of a linear tranform}
     \begin{gather*}
         \begin{aligned}
             \function{f}{2}{2}{(x,y)}{(x+y,x-y)}
@@ -1301,7 +1301,7 @@ So, if $[f]_{CB}$ is the matrix of the linear transformation $f$, then
 \end{equation}
 That is, if we multiply a $B$-\textit{coordinate vector} by the matrix of the linear transformation $[f]_{CB}$,
 we get a $C$-\textit{coordinate vector} as the \textit{output}.
-\begin{example}[Find the matrix of $g$ w.r.t bases $C,\,D$]\label{ex:Matrix wrt bases}
+\begin{example}[Find the matrix of $g$ w.r.t bases $C,\,D$]\label{eg:Matrix wrt bases}
     \begin{gather*}
         \begin{aligned}
             \function{g}{2}{2}{(x,y)}{(x+2y,2x+y)}
@@ -1337,7 +1337,7 @@ can be found to be $\colsp{A}$, and the kernel of a linear transformation $f$ is
         \end{aligned}
     \end{gather}
 \end{definition}
-\begin{example}[Matrix of composition]\label{ex:Matrix of composition}
+\begin{example}[Matrix of composition]\label{eg:Matrix of composition}
     \begin{gather*}
         \begin{aligned}
             \function{f}{2}{2}{(x,y)}{(x+y,x-y)}
@@ -1420,7 +1420,7 @@ This says that $[I]_{CB}$ takes a $B$-coordinate vector and produces a $C$-coord
 \begin{equation}
     P_{CB}^{-1}[\bv{w}]_C=[\bv{w}]_B. \label{eq:Inverse change of basis matrix}
 \end{equation}
-\begin{example}[Finding the change of basis matrix]\label{ex:Change of basis matrix}
+\begin{example}[Finding the change of basis matrix]\label{eg:Change of basis matrix}
     \begin{gather*}
         \begin{aligned}
             B&=\{(1,1),(1,-1)\} \\ C&=\{(2,1),(1,0)\}
@@ -1453,7 +1453,7 @@ We can also show that, for a given input in basis $B$, we get an output of the l
         \big(P_{CS}[f]_{SS}P_{SB}\big)[\bv{w}]_B&=\big(P_{CS}[f]_{SS}\big)[\bv{w}]_S\\&=\big(P_{CS}[f(\bv{w})]_S\big)\\&=[f(\bv{w})]_C
     \end{aligned} \label{eq:Another change of basis for output of a linear transformation}
 \end{equation}
-\begin{example}[Change of basis for a linear transformation]\label{ex:Change of basis for linear transform}
+\begin{example}[Change of basis for a linear transformation]\label{eg:Change of basis for linear transform}
     \begin{gather*}
         \begin{aligned}
             \function{f}{2}{2}{(x,y)}{(y-3x,2x-2y)}
@@ -1483,7 +1483,7 @@ $\lambda\in\mathbb{R}$ if
         Let $A$ be a square matrix. An \textit{eigenvector} of $A$ is a vector $\bv{v}\ne0$ such that $A\bv{v}=\lambda\bv{v}$ for some scalar $\lambda$.
         An \textit{eigenvalue} of $A$ is a scalar $\lambda$ such that $A\bv{v}=\lambda\bv{v}$ for some vector $\bv{v}\ne0$.
 \end{definition}
-\begin{example}[Finding eigenvalues]\label{ex:Finding eigenvalues}
+\begin{example}[Finding eigenvalues]\label{eg:Finding eigenvalues}
     Solve,
     \begin{gather*}
         \begin{aligned}
@@ -1525,7 +1525,7 @@ thus we require that this matrix be \textit{not invertible.} So, by Theorem 3, w
 This is the \textit{characteristic equation} of the matrix $A$. The output of this equation is a polynomial of degree $n$ in the unknown $\lambda$,
 this is the \textit{characteristic polynomial} of $A$. The solutions to this polynomial are all the possible values of $\lambda$ that satisfy Eq
 \eqref{eq:Eigenvector and eigenvalue condition}.
-\begin{example}[Using the characteristic equation to find eigenvalues]\label{ex:Characteristic equation to find eigenvalue}
+\begin{example}[Using the characteristic equation to find eigenvalues]\label{eg:Characteristic equation to find eigenvalue}
     \begin{gather*}
         A=\begin{bmatrix}1&2\\2&1\end{bmatrix}\,,\quad I=\begin{bmatrix}1&0\\0&1\end{bmatrix}\;
         \Longrightarrow\;A_\lambda=\begin{bmatrix}1-\lambda&2\\2&1-\lambda\end{bmatrix}\\\\
@@ -1562,7 +1562,7 @@ Given a matrix $A$, determine its \textit{eigenvalues} and find a basis for each
         \item Solve $A_{\lambda_n}\bv{v}=0$ and find basis for $E_{\lambda_n}$
     \end{enumerate}
 \end{enumerate}
-\begin{example}[Exam style question regarding eigenvalues and eigenspaces]\label{ex:Exam style question for eigenvalues}
+\begin{example}[Exam style question regarding eigenvalues and eigenspaces]\label{eg:Exam style question for eigenvalues}
     The matrix $$A=\begin{bmatrix}1&3\\4&2\end{bmatrix}$$ has characteristic polynomial $\varphi_A(\lambda)=\lambda^2-3\lambda-10$. Find a basis
     for each of its eigenspaces.
     \begin{gather*}
@@ -1741,7 +1741,7 @@ then it is diagonalisable.
     \end{enumerate}
     So, symmetric matrices are \textit{diagonalisable}.
 \end{definition}
-\begin{example}[Diagonalisation of a matrix]\label{ex:Diagonalisation of a matrix}
+\begin{example}[Diagonalisation of a matrix]\label{eg:Diagonalisation of a matrix}
     \begin{gather*}
         A=\begin{bmatrix}
             -2&2&-3\\2&1&-6\\-1&-2&0

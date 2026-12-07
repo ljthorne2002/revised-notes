@@ -4,6 +4,18 @@
 
 \input{Preamble/packages.tex}
 
+\makeindex[name=eqindex, title=Index of Equation, intoc]
+
+\usepackage{hyperref}
+
+\AtBeginEnvironment{equation}{%
+  \let\oldlabel\label
+  \renewcommand{\label}[1]{%
+    \oldlabel{#1}%
+    \index[eqindex]{\detokenize{#1}}%
+  }%
+}
+
 \title{Mathematical Theory and Methods}
 \author{Lachlan Thorne}
 \date{}
@@ -51,5 +63,7 @@
 \include{Chapter 4 - Differential Equations/ch4_body}
 
 \include{Chapter 5 - Laplace Transforms/ch5_body}
+
+\printindex[eqindex]
 
 \end{document}
