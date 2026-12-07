@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - '**/fortran/**/*.f90'
+      - '**/fortran/**/*.{f,for,f77,f90,f95,f03,f08,f18,f23,F,FOR,F77,F90,F95,F03,F08,F18,F23}'
 
 jobs:
   build_fortran:
@@ -25,7 +25,9 @@ jobs:
       - name: Find and compile changed Fortran files
         shell: pwsh
         run: |
-          $changed = git diff --name-only HEAD^ HEAD -- '**/fortran/*.f90' '**/fortran/**/*.f90'
+          $exts = @("*.f", "*.for", "*.f77", "*.f90", "*.f95", "*.f03", "*.f08", "*.f18", "*.f23")
+          $pathspecs = $exts | ForEach-Object { ":(icase)**/fortran/$_", ":(icase)**/fortran/**/$_" }
+          $changed = git diff --name-only HEAD^ HEAD -- @pathspecs
           if (-not $changed) { exit 0 }
 
           foreach ($file in $changed) {
