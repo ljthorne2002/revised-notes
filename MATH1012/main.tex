@@ -13,6 +13,8 @@
 
 \setlist[enumerate]{label=\roman*.}
 
+\usepackage{hyperref}
+
 \input{Preamble/theorem-environments.tex}
 
 \input{Preamble/commands.tex}
@@ -22,15 +24,15 @@
 
 \pgfplotsset{compat = 1.18}
 
-\usepackage{hyperref}
-
-\AtBeginDocument{%
-  \NewCommandCopy{\oldlabel}{\label}%
-  \renewcommand{\label}[1]{%
-    \oldlabel{#1}%
+\makeatletter
+\AddToHook{begindocument/end}{%
+  \NewCommandCopy{\oldltxlabel}{\ltx@label}%
+  \renewcommand{\ltx@label}[1]{%
+    \oldltxlabel{#1}%
     \ifmmode\index{\detokenize{#1}}\fi
   }%
 }
+\makeatother
 
 \begin{document}
 
