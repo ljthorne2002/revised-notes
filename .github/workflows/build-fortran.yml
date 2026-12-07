@@ -4,7 +4,24 @@ on:
   push:
     branches: [ main ]
     paths:
-      - '**/fortran/**/*.{f,for,f77,f90,f95,f03,f08,f18,f23,F,FOR,F77,F90,F95,F03,F08,F18,F23}'
+      - '**/fortran/**/*.f'
+      - '**/fortran/**/*.F'
+      - '**/fortran/**/*.for'
+      - '**/fortran/**/*.FOR'
+      - '**/fortran/**/*.f77'
+      - '**/fortran/**/*.F77'
+      - '**/fortran/**/*.f90'
+      - '**/fortran/**/*.F90'
+      - '**/fortran/**/*.f95'
+      - '**/fortran/**/*.F95'
+      - '**/fortran/**/*.f03'
+      - '**/fortran/**/*.F03'
+      - '**/fortran/**/*.f08'
+      - '**/fortran/**/*.F08'
+      - '**/fortran/**/*.f18'
+      - '**/fortran/**/*.F18'
+      - '**/fortran/**/*.f23'
+      - '**/fortran/**/*.F23'
 
 jobs:
   build_fortran:
