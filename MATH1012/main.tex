@@ -6,8 +6,6 @@
 
 \makeindex[title=Index of Equation, intoc]
 
-\usepackage{hyperref}
-
 \makeatletter
 \AtBeginDocument{%
   \pretocmd{\label@in@display}{\index{\detokenize{#1}}}{}{}%
@@ -28,6 +26,18 @@
 \pgfsetlayers{pre main, main}
 
 \pgfplotsset{compat = 1.18}
+
+\usepackage{hyperref}
+
+\makeatletter
+\AtBeginDocument{%
+  \@ifundefined{H@old@label@in@display}{%
+    \pretocmd{\label@in@display}{\index{\detokenize{#1}}}{}{}%
+  }{%
+    \pretocmd{\H@old@label@in@display}{\index{\detokenize{#1}}}{}{}%
+  }%
+}
+\makeatother
 
 \begin{document}
 
