@@ -19,9 +19,8 @@
     "command": "powershell",
     "args": [
       "-Command",
-      "$$unit = ($env:ZED_RELATIVE_FILE -split '[\\\\/]')[0];",
       "New-Item -ItemType Directory -Force -Path preview | Out-Null;",
-      "cd $$unit;",
+      "cd ($env:ZED_RELATIVE_FILE -split '[\\\\/]')[0];",
       "tectonic -X compile -o ..\\preview main.tex;",
       "tectonic -X watch -x 'compile -o ..\\preview main.tex'"
     ],
