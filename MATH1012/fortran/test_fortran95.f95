@@ -10,7 +10,7 @@ program test_f95
     d = 0.5_dp * g * (t ** 2)
 
     print *, "========================================="
-    print *, " Fortran 95 Cloud Compile Test Successful!"
+    print *, " Fortran 95 Cloud Compile Test 1 Successful!"
     print *, "========================================="
     print *, "   Time (s)      Distance (m)"
 
