@@ -181,7 +181,7 @@ positive solution for $\alpha$. That is,
 	seen in Eq \eqref{eq:Golden ratio}.
 \end{example}
 \section{Infinite Series}\label{sec:Infinte series}
-\begin{definition}[Infinite series]\label{def:Inifinite series}
+\begin{definition}[Infinite series]\label{def:Infinite series}
 	An \textit{infinite series} is an expression of the form,
 	\begin{equation}
 		\sum_{n=1}^{\infty}a_n = a_1 + a_2 + \cdots + a_n + \cdots \label{eq:Infinite series}
@@ -476,7 +476,8 @@ compare the rates at which the two sequences approach zero.
 	conditionally convergent. That is,
 	\begin{equation}
 		\left(\exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}|a_n|=\beta\right)
-		\Longrightarrow\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right). \label{eq:Absolute convergence condition}
+		\Longrightarrow
+		\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right). \label{eq:Absolute convergence condition}
 	\end{equation}
 \end{definition}
 \newpage
@@ -488,10 +489,57 @@ compare the rates at which the two sequences approach zero.
     \begin{equation*}
         0\le\left|\frac{\sin{n}}{n^2}\right|\le\frac{1}{n^2},
     \end{equation*}
-    and the series $\sum_{n=1}^{\infty}(1/n^2)$ is convergent because it is a $p$-series with $p>1$. So, \autoref{thm:Comparison test} implies that
-    $S$ is convergent
+    and the series $\sum_{n=1}^{\infty}(1/n^2)$ is convergent because it is a $p$-series with $p>1$. So,
+    \autoref{thm:Comparison test} implies that $\sum_{n=1}^{\infty}|(\sin{n})/(n^2)|$ is convergent.
+    This means that $S$ is \textit{absolutely convergent} and is therefore convergent.
 \end{example}
 \begin{example}[Conditional convergence]\label{eg:Conditional convergence}
+    \begin{equation*}
+        S=\ssum{n=1}{\infty}{\frac{(-1)^{n-1}}{n}}
+    \end{equation*}
+    We know that $S$ converges to $\ln{2}$ as $n$ goes to infinity. However,
+    \begin{equation*}
+        \ssum{n=1}{\infty}{\left|\frac{(-1)^{n-1}}{n}\right|}=\ssum{n=1}{\infty}{\frac{1}{n}},
+    \end{equation*}
+    and we know that the harmonic series, see \autoref{def:Infinite series}(ii), diverges to infinity as $n$ goes to infinity. Thus,
+    the series $S$ is only \textit{conditionally convergent}.
+\end{example}
+\begin{theorem}[Ratio test]\label{thm:Ratio test}
+	Let $S=\sum_{n=1}^{\infty}a_n$ be an infinite series such that
+	\begin{equation}
+		\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=L \label{eq:Ratio test}
+	\end{equation}
+	\begin{enumerate}
+		\item If $L<1$, then $S$ is absolutely convergent. That is,
+		\begin{equation}
+			L<1 \Longrightarrow \exists\,\beta,\alpha\in\mathbb{R}:
+			\left\{\begin{array}{l}
+				\displaystyle\sum_{n=1}^{\infty}|a_n|=\beta\\
+				\displaystyle\sum_{n=1}^{\infty}a_n=\alpha
+			\end{array}\right. \label{eq:Ratio test i}
+		\end{equation}
+		\item If $L>1$, then $S$ is divergent. That is,
+		\begin{equation}
+			L>1\Longrightarrow\neg\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right) \label{eq:Ratio test ii}
+		\end{equation}
+		\item If $L=1$, then the ratio test provides \textit{no information}.
+	\end{enumerate}
+\end{theorem}
+\newpage
+\begin{example}[Using the ratio test with $L<1$]\label{eg:Using the ratio test i}
+	\begin{equation*}
+		S=\ssum{n=1}{\infty}{\frac{n^2}{2^n}}
+	\end{equation*}
+	So, from \autoref{thm:Ratio test}, we have
+	\begin{align*}
+		\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|=\lim_{n\to\infty}\left|a_{n+1}\cdot\frac{1}{a_n}\right|
+		&=\lim_{n\to\infty}\left|\frac{(n+1)^2}{2^{(n+1)}}\cdot\frac{2^n}{n^2}\right|\\
+		&=\lim_{n\to\infty}\frac{1}{2}\left(\frac{n+1}{n}\right)^2\\
+		&=\lim_{n\to\infty}\frac{1}{2}\left(1+\frac{1}{n}\right)\\
+		&=\frac{1}{2}
+	\end{align*}
+\end{example}
+\begin{example}[Using the ratio test with $L>1$]\label{eg:Using the ratio test ii}
 
 \end{example}
 
