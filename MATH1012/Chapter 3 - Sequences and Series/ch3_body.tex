@@ -479,8 +479,17 @@ compare the rates at which the two sequences approach zero.
 		\Longrightarrow\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right). \label{eq:Absolute convergence condition}
 	\end{equation}
 \end{definition}
+\newpage
 \begin{example}[Absolute convergence]\label{eg:Absolute convergence}
-
+    \begin{equation*}
+        S=\ssum{n=1}{\infty}{\frac{\sin{n}}{n^2}}
+    \end{equation*}
+    We know from \autoref{thm:Comparison test} that
+    \begin{equation*}
+        0\le\left|\frac{\sin{n}}{n^2}\right|\le\frac{1}{n^2},
+    \end{equation*}
+    and the series $\sum_{n=1}^{\infty}(1/n^2)$ is convergent because it is a $p$-series with $p>1$. So, \autoref{thm:Comparison test} implies that
+    $S$ is convergent
 \end{example}
 \begin{example}[Conditional convergence]\label{eg:Conditional convergence}
 
