@@ -540,9 +540,171 @@ compare the rates at which the two sequences approach zero.
 	\end{align*}
 \end{example}
 \begin{example}[Using the ratio test with $L>1$]\label{eg:Using the ratio test ii}
-
+    \begin{equation*}
+        S=\ssum{n=1}{\infty}{\frac{n4^n}{(-3)^n}}
+    \end{equation*}
+    Using \autoref{thm:Ratio test}, we get the following result,
+    \begin{align*}
+        \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|
+        =\lim_{n\to\infty}\left|\frac{(n+1)4^{n+1}}{(-3)^{n+1}}\cdot\frac{(-3)^n}{n4^n}\right|
+        &=\lim_{n\to\infty}\left|\frac{(-3)^n(n+1)4^{n+1}}{n4^n(-3)^{n+1}}\right|\\
+        &=\lim_{n\to\infty}\frac{4}{3}\left(1+\frac{1}{n}\right)\\
+        &=\frac{4}{3}>1.
+    \end{align*}
+    So, by the \hyperref[thm:Ratio Test]{Ratio test}, we can see that the series $S$ is \textit{divergent}.
 \end{example}
-
+\begin{example}[Finding the value of an infinite sum]\label{eg:Value of an infinite sum}
+	\begin{equation*}
+		S=\ssum{n=0}{\infty}{\frac{2^n + 5}{3^n}}
+	\end{equation*}
+	From the \hyperref[eq:Geometric series]{geometric series} we know that,
+	\begin{equation*}
+		\sum_{n=0}^{\infty}r^n = \frac{1}{1-r}\,,\;r\in(-1,1),
+	\end{equation*}
+	So, we have,
+	\begin{align*}
+		S&=\sum_{n=0}^{\infty}\frac{2^n}{3^n} + 5\sum_{n=0}^{\infty}\frac{1}{3^n}\\
+		&=\sum_{n=0}^{\infty}\left(\frac{2}{3}\right)^n + 5\sum_{n=0}^{\infty}\left(\frac{1}{3}\right)^n\\
+		&=\frac{1}{1-(2/3)} + 5\frac{1}{1-(1/3)}\\
+		&=\frac{3}{1}+\frac{15}{2}\\
+		&=\frac{21}{2}
+	\end{align*}
+\end{example}
 \section{Power Series}\label{sec:Power series}
-
+\begin{definition}[Power series]\label{def:Power series}
+	Let $a\in\mathbb{R}$ be a given number, $(b_n)_{n=0}^{\infty}$ be a given sequence of real numbers and $x\in\mathbb{R}$ a variable. Then a series of
+	the form,
+	\begin{equation}
+		\sum_{n=0}^{\infty}b_n(x-a)^n = b_0 + b_1(x-a) + b_2(x-a)^2 + \cdots + b_n(x-a)^n + \cdots \label{eq:Power series}
+	\end{equation}
+	is a \textit{power series} centred at the point $a$. When $a=0$, it is simply called a power series.
+\end{definition}
+So, we can clearly state that a power series is function of $x$ that is defined for all $x\in\mathbb{R}$ for which the infinite series converges. We can
+now consider the application of some of our tests for convergence, starting with the \hyperref[thm:Ratio test]{Ratio Test}. For this, we must recognise
+that $a_n=b_n(x-a)^n$, which gives the following limit as $n$ approaches infinity,
+\begin{equation}
+	L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|
+	=\lim_{n\to\infty}\left|\frac{b_{n+1}(x-a)^{n+1}}{b_n(x-a)^n}\right|
+	=|x-a|\cdot\lim_{n\to\infty}\left|\frac{b_{n+1}}{b_n}\right| \label{eq:Power series ratio test}
+\end{equation}
+\subsection{Radius of Convergence}\label{sec:Radius of convergence}
+Let,
+\begin{equation}
+	R=\lim_{n\to\infty}\left|\frac{b_n}{b_{n+1}}\right| \Rightarrow L=\frac{|x-a|}{R}. \label{eq:Radius of convergence}
+\end{equation}
+The expression in Eq \eqref{eq:Radius of convergence} is known as the \textit{radius of convergence} of the power series.
+From this, we have three cases to consider,
+\begin{enumerate}
+	\item If $R=\infty$, then $L=0$ and so by the \hyperref[thm:Ratio test]{Ratio Test} the power series is absolutely convergent for all $x$. That is,
+	\begin{equation}
+		\forall\,x\in\mathbb{R}\,,\;R=\infty\Longrightarrow\exists\,\beta,\alpha\in\mathbb{R}:
+		\left\{\begin{array}{l}
+			\displaystyle\sum_{n=0}^{\infty}|b_n(x-a)^n|=\beta\\
+			\displaystyle\sum_{n=0}^{\infty}b_n(x-a)^n=\alpha
+		\end{array}\right. \label{eq:Radius of convergence i}
+	\end{equation}
+	\item If $R\in\mathbb{R}^+$; then for $|x-a|<R$, we have $L<1$; for $|x-a|>R$, the series is divergent; and for $|x-a|=R$, convergence must be
+	determined on a case-by-case basis. That is,
+	\begin{equation}
+	    \begin{aligned}
+    		\forall\,R\in\mathbb{R}^+\,,\;|x-a|<R&\Longrightarrow\exists\,\beta,\alpha\in\mathbb{R}:
+    		\left\{\begin{array}{l}
+        		\displaystyle\sum_{n=0}^{\infty}|b_n(x-a)^n|=\beta\\
+        		\displaystyle\sum_{n=0}^{\infty}b_n(x-a)^n=\alpha
+    		\end{array}\right.\\\\
+            |x-a|>R&\Longrightarrow\neg\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=0}^{\infty}|b_n(x-a)^n|=\alpha\right)\\\\
+            |x-a|=R&\Longrightarrow\left[\left(\sum_{n=0}^{\infty}|b_n(x-a)^n|<\infty\right)\lor\left(\sum_{n=0}^{\infty}|b_n(x-a)^n|=\infty\right)\right]
+		\end{aligned}\label{eq:Radius of convergence ii}
+	\end{equation}
+	\item If $R=0$, then $L=\infty$ and so by the \hyperref[thm:Ratio test]{Ratio Test} the power series diverges for all $x$ except for $|x-a|=0$, where it
+	is absolutely convergent. That is,
+	\begin{equation}
+		\begin{aligned}
+			\forall\,a\in\mathbb{R}\,,\;x=a&\Longrightarrow|x-a|=0\\
+			&\Longrightarrow\left\{\begin{array}{l}
+				\displaystyle\sum_{n=0}^{\infty}|b_n(x-a)^n|=|b_0|<\infty\\
+				\displaystyle\sum_{n=0}^{\infty}b_n(x-a)^n=b_0
+			\end{array}\right.\\\\
+			R=0\,,\;L=\frac{|x-a|}{R}=\infty\,,\;x\ne{a}&\Longrightarrow\neg\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=0}^{\infty}b_n(x-a)^n=\alpha\right)
+		\end{aligned}\label{eq:Radius of convergence iii}
+	\end{equation}
+\end{enumerate}
+\begin{example}[Determining values for convergence of a series]\label{eg:Values for convergence}
+	\begin{equation*}
+		S=\ssum{n=0}{\infty}{\frac{(x+3)^n}{(n+1)4^n}}
+	\end{equation*}
+	So, from the series $S$, we have $c=-3$ and $b_n=1/[(n+1)4^n]$. This means that the radius of convergence is,
+	\begin{align*}
+		R=\lim_{n\to\infty}\left|\frac{1/[(n+1)4^n]}{1/[(n+2)4^{n+1}]}\right|&=\lim_{n\to\infty}\left|\frac{1}{(n+1)4^n}\cdot\frac{(n+2)4^{n+1}}{1}\right|\\
+		&=\lim_{n\to\infty}\left|\frac{(n+2)4^{n+1}}{(n+1)4^n}\right|\\&=4\cdot\lim_{n\to\infty}\left|\frac{n+2}{n+1}\right|\\
+		&=4\cdot\lim_{n\to\infty}\left|\frac{1+(2/n)}{1+(1/n)}\right|\\&=4
+	\end{align*}
+	So, with $R=4$, we have the following statements to determing values for $x$ where the series $S$ will converge. That is, $|x+3|<4$ means the
+	series converges and has a radius centred around the point $x=-3$. Using these facts we can find out what happens at the boundary of the radius of
+	convergence. So,
+	\begin{align*}
+		x+3=4 \Rightarrow x=1 \Rightarrow S&=\sum_{n=0}^{\infty}\frac{4^n}{(n+1)4^n}\\
+		&=\sum_{n=0}^{\infty}\frac{1}{n+1},
+	\end{align*}
+	the sum diverges at $x=1$. However, at $x=-7$ we have,
+	\begin{align*}
+		x+3=-4 \Rightarrow x=-7 \Rightarrow S&=\sum_{n=0}^{\infty}\frac{(-4)^n}{(n+1)4^n}\\
+		&=\sum_{n=0}^{\infty}(-1)^n\frac{1}{n+1},
+	\end{align*}
+	an alternating series, which we know, from the \hyperref[thm:Alternating series test]{Alternating Series Test} and the
+	nature of the \hyperref[eq:Harmonic series]{Harmonic Series}, converges conditionally.\\\\
+	So, the interval of convergence for the series $S$ around the point $x=-3$ is $x\in[-7,1)$.
+\end{example}
+A useful property of the power series is that you can differentiate them term-by-term.
+\begin{theorem}[Term-by-term differentiation of a power series]\label{thm:Power series diff}
+	For a power series,
+	\begin{equation*}
+		S=\sum_{n=0}^{\infty}b_n(x-a)^n,
+	\end{equation*}
+	we can assume a radius of convergence $R>0$ and let $f(x)$ be defined such that
+	\begin{equation}
+		f(x)=a_0+a_1(x-a)+a_2(x-a)^2+\cdots+a_n(x-a)^n+\cdots \label{eq:Power series of f}
+	\end{equation}
+	for a series with $|x-a|<R$. Then the function $f(x)$ is differentiable, and hence continuous, for $|x-a|<R$ and
+	\begin{equation}
+		f'(x)=a_1+2a_2(x-a)+3a_3(x-a)^2+\cdots+na_n(x-a)^{n-1}+\cdots \label{eq:Diff of power series}
+	\end{equation}
+for $|x-a|<R$. And importantly, the radius of convergence for the power series representation of $f'(x)$ is $R$.
+\end{theorem}
+\subsection{Taylor and Maclaurin Series}
+\begin{definition}[Power series representation]\label{def:Power series representation}
+	If for a function $f(x)$ we have Eq \eqref{eq:Power series of f} for all $x$ in some interval $I$ containing $a$, we say that this representation is a
+	\textit{power series representation} for $f$ about $a$ on $I$. When $a=0$ this is simply called a \textit{power series representation} for $f$ on $I$.
+\end{definition}
+Using these definitions, we can describe one of the most useful applications of the power series, namely the \textbf{Taylor and Maclaurin Series}. That is,
+using the power series representation of a function $f$ and it's ability to be differentiated term-by-term, we can approximate the value of functions around
+a point $a$.
+\begin{definition}[Taylor and Maclaurin series]\label{def:Taylor and maclaurin series}
+	Assume that $f(x)$ has derivatives of all orders on some interval $I$ containing the point $a$ in its interior. Then the power series
+	\begin{equation}
+		T_a(x)=\ssum{n=0}{\infty}{\frac{f^{(n)}(a)}{n!}(x-a)^n}. \label{eq:Taylor series}
+	\end{equation}
+	Expanded out, we get the following,
+	\begin{equation}
+		T_a(x)=f(a)+f^{'}(a)(x-a)+\frac{f^{''}(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n+\cdots \label{eq:Expanded taylor series}
+	\end{equation}
+	This is the the \textit{Taylor series} $T_a(x)$ of $f$ centred around the point $a$. In order to actually make these approximations calculable,
+	we take the partial sum up to some value $N$. That is,
+	\begin{equation}
+		T_{N,a}(x)=\ssum{n=0}{N}{\frac{f^{(n)}(a)}{n!}(x-a)^n}, \label{eq:Partial taylor series}
+	\end{equation}
+	which is called the Taylor polynomial of degree $N$. So, the closer that $x$ is to the centre of our approximation $a$ and for a sufficiently large $N$,
+	then our approximation of $f(x)$ at $a$ by $T_{N,c}(x)$ gets closer and closer to the true value of $f$.\\\\
+	The Taylor series $T_{0}(x)$ centred around $a=0$ is called the \textit{Maclaurin series} of $f(x)$, and has the following expansion,
+	\begin{equation}
+		T_0(x)=\ssum{n=0}{\infty}{\frac{f^{(n)}(0)}{n!}x^n}
+		=f(0)+f'(0)\cdot{x}+\frac{f''(0)}{2!}\cdot{x^2}+\cdots+\frac{f^{(n)}(0)}{n!}\cdot{x^n}+\cdots \label{eq:Maclaurin series}
+	\end{equation}
+\end{definition}
+The radius of convergence for a Taylor series centred around any point can be found using Eq \eqref{eq:Radius of convergence}, this gives us the following
+expression for the radius of convergence of a Taylor series,
+\begin{equation}
+	R=\lim_{n\to\infty}\left|\frac{f^{(n)}(a)}{n!}\cdot\frac{(n+1)!}{f^{(n+1)}(a)}\right|=\lim_{n\to\infty}\left|(x+1)\cdot\frac{f^{(n)}(a)}{f^{(n+1)}(a)}\right|. \label{eq:Taylor radius of convergence}
+\end{equation}
+%Remainder term and approximation
 \section{Fourier Series}\label{sec:Fourier series}
