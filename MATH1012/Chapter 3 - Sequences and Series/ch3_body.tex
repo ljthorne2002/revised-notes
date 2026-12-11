@@ -395,19 +395,19 @@ compare the rates at which the two sequences approach zero.
 		\begin{equation}
 			c\in(0,\infty)\Longrightarrow %
 			\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha %
-			\Longleftrightarrow \exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta\right) \label{eq:Limit comparison test i}
+			\Longleftrightarrow \exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta\right) \label{eq:Limit comparison test (i)}
 		\end{equation}
 		\item If c=0 and $T$ is convergent then $S$ is convergent. That is,
 		\begin{equation}
 			c=0\Longrightarrow %
 			\left(\exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta %
-			\Rightarrow \exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right) \label{eq:Limit comparison test ii}
+			\Rightarrow \exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right) \label{eq:Limit comparison test (ii)}
 		\end{equation}
 		\item If $\displaystyle \lim_{n\to\infty}(a_n/b_n)=\infty$ and $S$ is convergent then $T$ is convergent. That is,
 		\begin{equation}
 			\lim_{n\to\infty}\frac{a_n}{b_n}=\infty\Longrightarrow %
 			\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha %
-			\Rightarrow \exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta\right) \label{eq:Limit comparison test iii}
+			\Rightarrow \exists\,\beta\in\mathbb{R}:\sum_{n=1}^{\infty}b_n=\beta\right) \label{eq:Limit comparison test (iii)}
 		\end{equation}
 	\end{enumerate}
 	This means that, for cases (ii) and (iii), we only know that both series are convergent if it satisfies the correct
@@ -516,17 +516,17 @@ compare the rates at which the two sequences approach zero.
 			\left\{\begin{array}{l}
 				\displaystyle\sum_{n=1}^{\infty}|a_n|=\beta\\
 				\displaystyle\sum_{n=1}^{\infty}a_n=\alpha
-			\end{array}\right. \label{eq:Ratio test i}
+			\end{array}\right. \label{eq:Ratio test (i)}
 		\end{equation}
 		\item If $L>1$, then $S$ is divergent. That is,
 		\begin{equation}
-			L>1\Longrightarrow\neg\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right) \label{eq:Ratio test ii}
+			L>1\Longrightarrow\neg\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=1}^{\infty}a_n=\alpha\right) \label{eq:Ratio test (ii)}
 		\end{equation}
 		\item If $L=1$, then the ratio test provides \textit{no information}.
 	\end{enumerate}
 \end{theorem}
 \newpage
-\begin{example}[Using the ratio test with $L<1$]\label{eg:Using the ratio test i}
+\begin{example}[Using the ratio test with $L<1$]\label{eg:Using the ratio test (i)}
 	\begin{equation*}
 		S=\ssum{n=1}{\infty}{\frac{n^2}{2^n}}
 	\end{equation*}
@@ -539,7 +539,7 @@ compare the rates at which the two sequences approach zero.
 		&=\frac{1}{2}
 	\end{align*}
 \end{example}
-\begin{example}[Using the ratio test with $L>1$]\label{eg:Using the ratio test ii}
+\begin{example}[Using the ratio test with $L>1$]\label{eg:Using the ratio test (ii)}
     \begin{equation*}
         S=\ssum{n=1}{\infty}{\frac{n4^n}{(-3)^n}}
     \end{equation*}
@@ -601,7 +601,7 @@ From this, we have three cases to consider,
 		\left\{\begin{array}{l}
 			\displaystyle\sum_{n=0}^{\infty}|b_n(x-a)^n|=\beta\\
 			\displaystyle\sum_{n=0}^{\infty}b_n(x-a)^n=\alpha
-		\end{array}\right. \label{eq:Radius of convergence i}
+		\end{array}\right. \label{eq:Radius of convergence (i)}
 	\end{equation}
 	\item If $R\in\mathbb{R}^+$; then for $|x-a|<R$, we have $L<1$; for $|x-a|>R$, the series is divergent; and for $|x-a|=R$, convergence must be
 	determined on a case-by-case basis. That is,
@@ -614,7 +614,7 @@ From this, we have three cases to consider,
     		\end{array}\right.\\\\
             |x-a|>R&\Longrightarrow\neg\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=0}^{\infty}|b_n(x-a)^n|=\alpha\right)\\\\
             |x-a|=R&\Longrightarrow\left[\left(\sum_{n=0}^{\infty}|b_n(x-a)^n|<\infty\right)\lor\left(\sum_{n=0}^{\infty}|b_n(x-a)^n|=\infty\right)\right]
-		\end{aligned}\label{eq:Radius of convergence ii}
+		\end{aligned}\label{eq:Radius of convergence (ii)}
 	\end{equation}
 	\item If $R=0$, then $L=\infty$ and so by the \hyperref[thm:Ratio test]{Ratio Test} the power series diverges for all $x$ except for $|x-a|=0$, where it
 	is absolutely convergent. That is,
@@ -626,7 +626,7 @@ From this, we have three cases to consider,
 				\displaystyle\sum_{n=0}^{\infty}b_n(x-a)^n=b_0
 			\end{array}\right.\\\\
 			R=0\,,\;L=\frac{|x-a|}{R}=\infty\,,\;x\ne{a}&\Longrightarrow\neg\left(\exists\,\alpha\in\mathbb{R}:\sum_{n=0}^{\infty}b_n(x-a)^n=\alpha\right)
-		\end{aligned}\label{eq:Radius of convergence iii}
+		\end{aligned}\label{eq:Radius of convergence (iii)}
 	\end{equation}
 \end{enumerate}
 \begin{example}[Determining values for convergence of a series]\label{eg:Values for convergence}
@@ -814,23 +814,23 @@ multiple of the argument of the sinusoid, returns a value of zero. That is,
 \end{equation*}
 So, we can now set
 \begin{equation}
-	a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)~dt. \label{eq:Fourier coefficients i}
+	a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)~dt. \label{eq:Fourier coefficients (i)}
 \end{equation}
 From this, we can see that $a_0$ is twice the average value of $f(t)$, in otherwords $a_0/2$ is the average value of the
 function $f(t)$. Using some of the properties of trigonometric functions and their integrals from $-\pi$ to $\pi$, we can
-now calculate the other Fourier coefficients. So, by multiplying the integrand in Eq \eqref{eq:Fourier coefficients i}
+now calculate the other Fourier coefficients. So, by multiplying the integrand in Eq \eqref{eq:Fourier coefficients (i)}
 by $\cos(nt)$ and then integrating from $-\pi$ to $\pi$, we get the following,
 \begin{equation*}
 	\int_{-\pi}^{\pi}FS_f(t)\cos(nt)~dt=a_n\pi.
 \end{equation*}
 So, we can find an expression for $a_n$ using
 \begin{equation}
-	a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\cos(nt)~dt. \label{eq:Fourier coefficients ii}
+	a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\cos(nt)~dt. \label{eq:Fourier coefficients (ii)}
 \end{equation}
-And it then follows that to obtain $b_n$ we multiply the integrand if Eq \eqref{eq:Fourier coefficients i} by $\sin(nt)$,
+And it then follows that to obtain $b_n$ we multiply the integrand if Eq \eqref{eq:Fourier coefficients (i)} by $\sin(nt)$,
 giving the following,
 \begin{equation*}
-	\int_{-\pi}^{\pi}FS_f(t)\sin(nt)~dt=b_n\pi.
+	\int_{-\pi}^{\pi}FS_f(t)\sin(nt)~dt=b_n\pi. \label{eq:Fourier coefficients (iii)}
 \end{equation*}
 This then gives us the following expression for $b_n$,
 \begin{equation}
