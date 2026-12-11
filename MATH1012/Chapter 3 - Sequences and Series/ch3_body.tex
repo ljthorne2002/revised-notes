@@ -762,6 +762,95 @@ then $0\le\abs{R_{n,a}(x)}\le{S_{n,a}(x)}\to0$, therefore we can use \autoref{th
 			0 \le \abs{R_{n,0}(x)} \le \frac{\exp(x)x^{n+1}}{(n+1)!} \to 0,
 		\end{equation*}
 		as $n\to\infty$. We know from our list of collection of \hyperlink{list of known limits}{known limits}.
+		\item If $x<0$ then $x \le z < 0$, so $\exp(z)\le1$. Therefore,
+		\begin{equation*}
+			0 \le \abs{R_{n,0}(x)} \le \frac{x^{n+1}}{(n+1)!} \to 0,
+		\end{equation*}
+		as $n\to\infty$. Again, from the list of \hyperlink{list of known limits}{known limits}.
 	\end{enumerate}
 \end{example}
 \section{Fourier Series}\label{sec:Fourier series}
+Many naturally occurring functions exhibit periodic behaviour. Although Taylor series can be used to represent
+certain periodic functions, they are not always the most suitable representation. Instead, a periodic function
+can be expressed as a sum of sinusoidal functions using a \textbf{Fourier series}.
+\begin{definition}[Period of a function]\label{def:Period of a function}
+	We say that a function $f$ from $\mathbb{R}$ to $\mathbb{R}$ has period $P$ if $f(t+P)=f(t)$ for all $t$ in $\mathbb{R}$.
+	In this case, we can also say that $f$ is $P$-periodic. That is,
+	\begin{equation}
+		\exists\,P\in\mathbb{R}^+:f(t+P)=f(t)\,,\;\forall\,t\in\mathbb{R} \label{eq:Period of a function}
+	\end{equation}
+\end{definition}
+The aim is to express any given $P$-periodic function $f$ with as being a linear combination of sines and
+cosines. That is, for a sufficiently large $N$, we have the following approximation for $f(t)$
+\begin{equation}
+    \begin{aligned}
+    	S_Nf(t)&=\frac{a_0}{2}+a_1\cos(t)+b_1\sin(t)+a_2\cos(2t)+b_2\sin(2t)+\cdots+a_N\cos(Nt)+b_N\sin(Nt)\\
+        &=\frac{a_0}{2}+\sum_{n=1}^{N}\left(a_n\cos(nt)+b_n\sin(nt)\right)\\
+        &=\frac{a_0}{2}+\sum_{n=1}^{N}a_n\cos(nt)+\sum_{n=1}^{N}b_n\sin(nt)
+    \end{aligned}\label{eq:Approximation of periodic function}
+\end{equation}
+So, if the series for the approximation is good enough, then we should it expect it to get more accurate as $N$ goes to
+infinity.
+\begin{definition}[Fourier series]\label{def:Fourier series}
+    The infinite series $FS_f(t)$ is defined as the limit of the periodic approximation $S_Nf(t)$ as $N$ goes to infinity.
+    That is,
+    \begin{equation}
+        FS_f(t)=\lim_{N\to\infty}S_Nf(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos(nt)+\sum_{n=1}^{\infty}b_n\sin(nt). \label{eq:Fourier series expansion}
+    \end{equation}
+    This is called the \textit{Fourier series} expansion of $f$ where $\{a_n\}_{n=0}^{\infty},\{b_n\}_{n=1}^{\infty}$
+    are the \textit{Fourier coefficients}. The various functions defined by $S_Nf(t)$ are the partial sums of the
+    Fourier series expansion.
+\end{definition}
+\subsection{Calculation of Fourier Coefficients}\label{sec:Calc fourier coefficients}
+Firstly, we want to consider how to find $a_0$. This can be rather trivially using some key properties of sine and cosine,
+namely
+\begin{equation*}
+	\int_{-\pi}^{\pi}f(t)~dt=\int_{-\pi}^{\pi}FS_f(t)~dt=\int_{-\pi}^{\pi}\frac{a_0}{2}~dt=a_0\pi.
+\end{equation*}
+This is because applying this same integral with the same bounds to a sine and cosine function, regardless of the
+multiple of the argument of the sinusoid, returns a value of zero. That is,
+\begin{equation*}
+	\int_{-\pi}^{\pi}\cos(nt)~dt=0\quad\text{and}\quad\int_{-\pi}^{\pi}\sin(nt)~dt=0.
+\end{equation*}
+So, we can now set
+\begin{equation}
+	a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)~dt. \label{eq:Fourier coefficients i}
+\end{equation}
+From this, we can see that $a_0$ is twice the average value of $f(t)$, in otherwords $a_0/2$ is the average value of the
+function $f(t)$. Using some of the properties of trigonometric functions and their integrals from $-\pi$ to $\pi$, we can
+now calculate the other Fourier coefficients. So, by multiplying the integrand in Eq \eqref{eq:Fourier coefficients i}
+by $\cos(nt)$ and then integrating from $-\pi$ to $\pi$, we get the following,
+\begin{equation*}
+	\int_{-\pi}^{\pi}FS_f(t)\cos(nt)~dt=a_n\pi.
+\end{equation*}
+So, we can find an expression for $a_n$ using
+\begin{equation}
+	a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\cos(nt)~dt. \label{eq:Fourier coefficients ii}
+\end{equation}
+And it then follows that to obtain $b_n$ we multiply the integrand if Eq \eqref{eq:Fourier coefficients i} by $\sin(nt)$,
+giving the following,
+\begin{equation*}
+	\int_{-\pi}^{\pi}FS_f(t)\sin(nt)~dt=b_n\pi.
+\end{equation*}
+This then gives us the following expression for $b_n$,
+\begin{equation}
+	b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\sin(nt)~dt.
+\end{equation}
+These expressions for the coefficients of a Fourier series are called \textbf{Euler's formulae}.
+\begin{theorem}[Euler's formulae]\label{thm:Euelers formulae}
+    For a function $f(t)$ which is sufficiently regular such that $f$ can be piecewise continuous on $[-\pi,\pi]$,
+	\begin{enumerate}
+		\item The Fourier coefficient $a_0$ is found by $\displaystyle a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)~dt$
+		\item The Fourier coefficient $a_n$ is found by $\displaystyle a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\cos(nt)~dt$
+		\item The Fourier coefficient $b_n$ is found by $\displaystyle b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\sin(nt)~dt$
+	\end{enumerate}
+\end{theorem}
+It is important to note that $\sin(n\pi)=0$ and $\cos(n\pi)=(-1)^n$ for $n\in\mathbb{Z}$. That is, the cosine function,
+when its argument is restricted to integer multiples of $\pi$, is equal to the alterating sequence $(-1)^n$. So,
+\begin{equation}
+	\forall\,n\in\mathbb{Z}\,,\;\cos(n\pi)=(-1)^n. \label{eq:Cosine as alternating sequence}
+\end{equation}
+\begin{example}[Finding Fourier series for a function]\label{eg:Finding fourier series}
+
+\end{example}
+\subsection{Functions of an Arbitrary Period}\label{sec:Functions of an arbitrary period}
