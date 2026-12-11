@@ -991,7 +991,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
 \begin{example}[Proofs of linear transformations]\label{eg:Proofs of linear transformations}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{2}{2}{(x,y)}{(x+y,x+y)}
+            \func{f}[2][2]{(x,y)}{(x+y,x+y)}
         \end{aligned}\\\\
         \bv{u}=(u_1,u_2)\qquad\bv{v}=(v_1,v_2)\\
         \bv{u}+\bv{v}=(u_1+v_1,u_2+v_2)\\\\
@@ -1006,13 +1006,13 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
         \therefore\;f(\bv{u}+\bv{v})=f(\bv{u})+f(\bv{v})\;\forall\;\bv{u},\bv{v}\in\R{2}\\
         \text{and }\alpha f(\bv{v})=f(\alpha\bv{v})\;\forall\;\bv{v}\in\R{2},\;\alpha\in\mathbb{R}\\
         \begin{aligned}
-            \text{for }\function{f}{2}{2}{(x,y)}{(x+y,x+y)}
+            \text{for }\func{f}[2][2]{(x,y)}{(x+y,x+y)}
         \end{aligned}
     \end{gather*}
-    So, the function $\intextfunc{f}{\R{2}}{\R{2}}{(x,y)}{(x+y,x+y)}$ is a linear transformation in $\R{2}$.\\
+    So, the function $\textfunc{f}[2][2]{(x,y)}{(x+y,x+y)}$ is a linear transformation in $\R{2}$.\\
     \begin{gather*}
         \begin{aligned}
-            \function{g}{2}{2}{(x,y)}{(x^2,y^2)}
+            \func{g}[2][2]{(x,y)}{(x^2,y^2)}
         \end{aligned}\\\\
         \bv{u}=(u_1,u_2)\qquad\bv{v}=(v_1,v_2)\\
         \bv{u}+\bv{v}=(u_1+v_1,u_2+v_2)\\\\
@@ -1027,13 +1027,13 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
         \therefore\;g(\bv{u}+\bv{v})\ne g(\bv{u})+g(\bv{v})\;\forall\;\bv{u},\bv{v}\in\R{2}\\
         \text{and }\alpha g(\bv{v})\ne g(\alpha\bv{v})\;\forall\;\bv{v}\in\R{2},\;\alpha\in\mathbb{R}\\
         \begin{aligned}
-            \text{for }\function{g}{2}{2}{(x,y)}{(x^2,y^2)}
+            \text{for }\func{g}[2][2]{(x,y)}{(x^2,y^2)}
         \end{aligned}
     \end{gather*}
-    So, the function $\intextfunc{g}{2}{2}{(x,y)}{(x^2,y^2)}$ is \textit{not} a linear transformation in $\R{2}$.\\
+    So, the function $\textfunc{g}[2][2]{(x,y)}{(x^2,y^2)}$ is \textit{not} a linear transformation in $\R{2}$.\\
     \begin{gather*}
         \begin{aligned}
-            \function{h}{3}{3}{(x,y,z)}{(x,y+z,0)}
+            \func{h}[3][3]{(x,y,z)}{(x,y+z,0)}
         \end{aligned}\\\\
         \bv{u}=(u_1,u_2,u_3)\qquad\bv{v}=(v_1,v_2,v_3)\\
         \bv{u}+\bv{v}=(u_1+v_1,u_2+v_2,u_3+v_3)\\\\
@@ -1048,10 +1048,10 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
         \therefore\;h(\bv{u}+\bv{v})= h(\bv{u})+h(\bv{v})\;\forall\;\bv{u},\bv{v}\in\R{2}\\
         \text{and }\alpha h(\bv{v})= h(\alpha\bv{v})\;\forall\;\bv{v}\in\R{2},\;\alpha\in\mathbb{R}\\
         \begin{aligned}
-            \text{for }\function{h}{3}{3}{(x,y,z)}{(x,y+z,0)}
+            \text{for }\func{h}[3][3]{(x,y,z)}{(x,y+z,0)}
         \end{aligned}
     \end{gather*}
-    So, the function $\intextfunc{h}{3}{3}{(x,y,z)}{(x,y+z,0)}$ is a linear transformation in $\R{3}$.
+    So, the function $\textfunc{h}[3][3]{(x,y,z)}{(x,y+z,0)}$ is a linear transformation in $\R{3}$.
 \end{example}
 \newpage
 \begin{theorem}[Zero Property for Linear Transformations]\label{thm:Zero property for linear trans}
@@ -1072,7 +1072,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
 \begin{example}[Kernel of a linear transformation]\label{eg:Kernel of linear transform}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{2}{2}{(x,y)}{(2x-y,2y-4x)}
+            \func{f}[2][2]{(x,y)}{(2x-y,2y-4x)}
         \end{aligned}\\\\
         A=\begin{augma}[2]
             2&-1&0\\-4&2&0
@@ -1126,7 +1126,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
     transformation such that,
     \begin{gather*}
         \begin{aligned}
-            \function{f}{2}{3}{(1,0)}{(1,1,1)}\\(0,1)&\longmapsto(0,0,1)
+            \func{f}[2][3]{(1,0)}{(1,1,1)}\\(0,1)&\longmapsto(0,0,1)
         \end{aligned}\\\\
         \begin{aligned}
             f(1,1)&=f(1,0)+f(0,1) & f(2,4)&=2f(1,0)+4f(0,1) \\ &=(1,1,2) & &=(2,2,6)
@@ -1139,7 +1139,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
     \end{gather*}
     So,
     \begin{align*}
-       \function{f}{2}{3}{(x,y)}{(x,x,x+y)}
+       \func{f}[2][3]{(x,y)}{(x,x,x+y)}
     \end{align*}
 \end{definition}
 \begin{definition}[Range of linear transformation]\label{def:Range of linear transform}
@@ -1149,7 +1149,7 @@ linear transformation, you are required to show via a \textit{symbolic proof} th
 \begin{example}[Range of a linear transformation \textit{f}]\label{eg:Range of linear transform}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{2}{2}{(x,y)}{(2x-y,2y-4x)}
+            \func{f}[2][2]{(x,y)}{(2x-y,2y-4x)}
         \end{aligned}\\\\
         f(x,y)=\begin{bmatrix}2&-1\\-4&2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=A\bv{x}\Rightarrow R_f=\colsp{A}\\\\
         \therefore\;R_f=\Span{\{[2\;\;-4]^T,[-1\;\;2]^T\}}
@@ -1192,7 +1192,7 @@ these subspaces, we must first find a \textit{basis} for each.
 \begin{example}[Finding a basis for the kernel and range, or image, of a linear transformation]\label{eg:Basis for kernel and image}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{3}{2}{(x,y,z)}{(x+y,y+z)}
+            \func{f}[3][2]{(x,y,z)}{(x+y,y+z)}
         \end{aligned}\\\\
         \begin{aligned}
             \ker(f)&:
@@ -1240,7 +1240,7 @@ Now, in order to describe a linear transformation using matrices, we can use the
 \begin{example}[Linear transformation as matrix multiplication]\label{eg:Linear transform as matrix multiplication}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{3}{2}{(x,y,z)}{(x+y,y+z)}\\\\
+            \func{f}[3][2]{(x,y,z)}{(x+y,y+z)}\\\\
             \because\;f(\bv{v}) &\Longrightarrow A=\begin{bmatrix}
                 f(\bv{e}_1)&f(\bv{e}_2)&f(\bv{e}_3)
             \end{bmatrix}
@@ -1269,7 +1269,7 @@ $\R{m}$. The matrix denoted by $[f]_{CB}$ is an $\mxn{m}{n}$ matrix whose $i$-th
 \begin{example}[Finding the matrix of a linear transformation]\label{eg:Matrix of a linear tranform}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{2}{2}{(x,y)}{(x+y,x-y)}
+            \func{f}[2][2]{(x,y)}{(x+y,x-y)}
         \end{aligned}\\
         \text{Let } B=\{(1,1),(2,1)\} \text{ and } C=\{(1,1),(1,0)\}\\\\
         \begin{aligned}
@@ -1304,7 +1304,7 @@ we get a $C$-\textit{coordinate vector} as the \textit{output}.
 \begin{example}[Find the matrix of $g$ w.r.t bases $C,\,D$]\label{eg:Matrix wrt bases}
     \begin{gather*}
         \begin{aligned}
-            \function{g}{2}{2}{(x,y)}{(x+2y,2x+y)}
+            \func{g}[2][2]{(x,y)}{(x+2y,2x+y)}
         \end{aligned}\\\\
          C=\{(1,1),(1,0)\}\text{ and }D=\{(1,0),(0,1)\}\\\\
         \begin{aligned}
@@ -1333,20 +1333,20 @@ can be found to be $\colsp{A}$, and the kernel of a linear transformation $f$ is
 \begin{definition}[Composition of functions]\label{def:Composition of functions}
     If $f:\R{\ell}\to\R{m}$ and $g:\R{m}\to\R{n}$ then \begin{gather}
         \begin{aligned}
-            \function{\comp{g}{f}}{\ell}{n}{f(\bv{v})}{g(f(\bv{v}))}
+            \func{\comp{g}{f}}[\ell][n]{f(\bv{v})}{g(f(\bv{v}))}
         \end{aligned}
     \end{gather}
 \end{definition}
 \begin{example}[Matrix of composition]\label{eg:Matrix of composition}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{2}{2}{(x,y)}{(x+y,x-y)}
+            \func{f}[2][2]{(x,y)}{(x+y,x-y)}
         \end{aligned}\qquad
         \begin{aligned}
-            \function{g}{2}{2}{(x,y)}{(x+2y,2x+y)}
+            \func{g}[2][2]{(x,y)}{(x+2y,2x+y)}
         \end{aligned}\\\\
         \begin{aligned}
-            \Rightarrow\function{\comp{g}{f}}{2}{2}{(x,y)}{(3x-y,3x+y)}
+            \Rightarrow\func{\comp{g}{f}}[2][2]{(x,y)}{(3x-y,3x+y)}
         \end{aligned}
         \intertext{for bases,}
         \begin{aligned}
@@ -1456,7 +1456,7 @@ We can also show that, for a given input in basis $B$, we get an output of the l
 \begin{example}[Change of basis for a linear transformation]\label{eg:Change of basis for linear transform}
     \begin{gather*}
         \begin{aligned}
-            \function{f}{2}{2}{(x,y)}{(y-3x,2x-2y)}
+            \func{f}[2][2]{(x,y)}{(y-3x,2x-2y)}
         \end{aligned}\\\\
         \begin{aligned}
             S&=\{\bv{e}_1,\bv{e}_2\}=\{(1,0),(0,1)\}\,,&               B&=\{(-1,1),(1,2)\}\\
@@ -1472,7 +1472,7 @@ We can also show that, for a given input in basis $B$, we get an output of the l
     \end{gather*}
 \end{example}
 In this example, the basis $B=\{(-1,1),(1,2)\}$ was particularly good because applying the linear transformation
-$\intextfunc{f}{2}{2}{(x,y)}{(y-3x,2x-2y)}$ to the vectors in the basis just scaled them.
+$\textfunc{f}[2][2]{(x,y)}{(y-3x,2x-2y)}$ to the vectors in the basis just scaled them.
 \subsection{Eigenvalues and Eiegenvectors}\label{sec:Eigenvalues and eigenvectors}
 If $A$ is an $\mxn{n}{n}$ matrix, then a \textit{non-zero vector} $\bv{v}\in\R{n}$ is called an \textbf{eigenvector} of $A$ with \textbf{eigenvalue}
 $\lambda\in\mathbb{R}$ if

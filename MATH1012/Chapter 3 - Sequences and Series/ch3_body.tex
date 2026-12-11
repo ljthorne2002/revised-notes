@@ -336,7 +336,7 @@ Any series can be associated with \textit{two sequences}, specifically the seque
 sequences of its partial sums and of its terms, respectively. The sequence of its terms $(a_n)$ can be expressed
 as a function whose domain is the set of positive integers $\mathbb{Z}^+$,
 \begin{align*}
-	\function{f}{N}{}{}{n}{a_n}
+	\func{f}[][][N]{n}{a_n}
 \end{align*}
 That is, $a_n = f(n)$ for each positive integer $n$.\\\\
 So, we can say that
@@ -704,7 +704,15 @@ a point $a$.
 The radius of convergence for a Taylor series centred around any point can be found using Eq \eqref{eq:Radius of convergence}, this gives us the following
 expression for the radius of convergence of a Taylor series,
 \begin{equation}
-	R=\lim_{n\to\infty}\left|\frac{f^{(n)}(a)}{n!}\cdot\frac{(n+1)!}{f^{(n+1)}(a)}\right|=\lim_{n\to\infty}\left|(x+1)\cdot\frac{f^{(n)}(a)}{f^{(n+1)}(a)}\right|. \label{eq:Taylor radius of convergence}
+	R=\lim_{n\to\infty}\left|\frac{f^{(n)}(a)}{n!}\cdot\frac{(n+1)!}{f^{(n+1)}(a)}\right|=\lim_{n\to\infty}\left|(n+1)\cdot\frac{f^{(n)}(a)}{f^{(n+1)}(a)}\right|. \label{eq:Taylor radius of convergence}
 \end{equation}
-%Remainder term and approximation
+It is important to note that this expression is derived from the \hyperref[thm:Ratio test]{Ratio Test} and is subsequently
+subject to its conditions, outlined in \autoref{thm:Ratio test}. In particular,
+\begin{equation}
+	\exists\,R\in[0,\infty):\lim_{n\to\infty}\left|(n+1)\cdot\frac{f^{(n)}(a)}{f^{(n+1)}(a)}\right|=R, \label{eq:Condition for taylor radius of converegence}
+\end{equation}
+where $f^{(n+1)}(a)\ne0$ for all sufficiently large $n$.
+\begin{definition}[Remainder term]\label{thm:Remainder term}
+	For any given $x\in{I}$,
+\end{definition}
 \section{Fourier Series}\label{sec:Fourier series}
