@@ -837,7 +837,7 @@ This then gives us the following expression for $b_n$,
 	b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\sin(nt)~dt.
 \end{equation}
 These expressions for the coefficients of a Fourier series are called \textbf{Euler's formulae}.
-\begin{theorem}[Euler's formulae]\label{thm:Euelers formulae}
+\begin{theorem}[Euler's formulae]\label{thm:Eulers formulae}
     For a function $f(t)$ which is sufficiently regular such that $f$ can be piecewise continuous on $[-\pi,\pi]$,
 	\begin{enumerate}
 		\item The Fourier coefficient $a_0$ is found by $\displaystyle a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)~dt$
@@ -856,4 +856,26 @@ when its argument is restricted to integer multiples of $\pi$, is equal to the a
 \subsection{Functions of an Arbitrary Period}\label{sec:Functions of an arbitrary period}
 The analysis of periodic functions outlined in \S\ref{sec:Calc fourier coefficients} can be extended to functions of an
 \textit{arbitrary period} $2L$, rather than the special value of $P=2\pi$ that was used earlier. In this case, we get a
-general form for \hyperref[thm:Eulers formulae]{Euler's formulae}
+general form for \hyperref[thm:Eulers formulae]{Euler's formulae}.
+\begin{theorem}[Euler's formulae for an arbitrary period]\label{thm:General Eulers formulae}
+    For a function $f(t)$ which is sufficiently regular such that $f$ can be piecewise continuous on $[-\pi,\pi]$
+	\begin{equation}
+		FS_f(t)=\frac{a_0}{2}+
+		\sum_{n=1}^{\infty}a_n\cos\left(\frac{n\pi t}{L}\right)+
+		\sum_{n=1}^{\infty}b_n\sin\left(\frac{n\pi t}{L}\right) \label{eq:General Fourier series}
+	\end{equation}
+	\begin{enumerate}
+    	\item The Fourier coefficient $a_0$ is found by
+        \begin{equation}
+            a_0=\frac{1}{L}\int_{-L}^{L}f(t)~dt \label{eq:General Fourier coefficients (i)}
+        \end{equation}
+    	\item The Fourier coefficient $a_n$ is found by
+        \begin{equation}
+            a_n=\frac{1}{L}\int_{-L}^{L}f(t)\cos\left(\frac{n\pi t}{L}\right)~dt \label{eq:General Fourier coefficients (ii)}
+        \end{equation}
+    	\item The Fourier coefficient $b_n$ is found by
+        \begin{equation}
+            b_n=\frac{1}{L}\int_{-L}^{L}f(t)\sin\left(\frac{n\pi t}{L}\right)~dt \label{eq:General Fourier coefficients (iii)}
+        \end{equation}
+	\end{enumerate}
+\end{theorem}
