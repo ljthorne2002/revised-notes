@@ -138,7 +138,7 @@ and for a \textbf{monotone decreasing} sequence,
         (d_n)=\left(1+\frac{c}{n}\right)^n \Rightarrow \lim_{n\to\infty}(d_n)=\lim_{n\to\infty}\left(1+\frac{c}{n}\right)^n=\exp{(c)}\,,\;c\in\mathbb{R}
     \end{equation*}
     This sequence is monotone increasing and hence converges to a finite value. In this case, when $c=1$, the sequence converges to the constant $e$.\end{example}
-So, we can now list our collection of known limits:
+So, we can now list our \hypertarget{list of known limits}{collection of known limits}:
 \begin{enumerate}
 	\item $\displaystyle \lim_{n\to\infty}\frac{1}{n^p}=0\,,\;p>0$
 	\item $\displaystyle \lim_{n\to\infty}n^{1/n}=1$
@@ -686,15 +686,15 @@ a point $a$.
 	\end{equation}
 	Expanded out, we get the following,
 	\begin{equation}
-		T_a(x)=f(a)+f^{'}(a)(x-a)+\frac{f^{''}(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n+\cdots \label{eq:Expanded taylor series}
+		T_{n,a}(x)=f(a)+f^{'}(a)(x-a)+\frac{f^{''}(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n+\cdots \label{eq:Expanded taylor series}
 	\end{equation}
-	This is the the \textit{Taylor series} $T_a(x)$ of $f$ centred around the point $a$. In order to actually make these approximations calculable,
+	This is the the \textit{Taylor series} $T_{n,a}(x)$ of $f$ centred around the point $a$. In order to actually make these approximations calculable,
 	we take the partial sum up to some value $N$. That is,
 	\begin{equation}
 		T_{N,a}(x)=\ssum{n=0}{N}{\frac{f^{(n)}(a)}{n!}(x-a)^n}, \label{eq:Partial taylor series}
 	\end{equation}
 	which is called the Taylor polynomial of degree $N$. So, the closer that $x$ is to the centre of our approximation $a$ and for a sufficiently large $N$,
-	then our approximation of $f(x)$ at $a$ by $T_{N,c}(x)$ gets closer and closer to the true value of $f$.\\\\
+	then our approximation of $f(x)$ at $a$ by $T_{N,a}(x)$ gets closer and closer to the true value of $f$.\\\\
 	The Taylor series $T_{0}(x)$ centred around $a=0$ is called the \textit{Maclaurin series} of $f(x)$, and has the following expansion,
 	\begin{equation}
 		T_0(x)=\ssum{n=0}{\infty}{\frac{f^{(n)}(0)}{n!}x^n}
@@ -712,7 +712,56 @@ subject to its conditions, outlined in \autoref{thm:Ratio test}. In particular,
 	\exists\,R\in[0,\infty):\lim_{n\to\infty}\left|(n+1)\cdot\frac{f^{(n)}(a)}{f^{(n+1)}(a)}\right|=R, \label{eq:Condition for taylor radius of converegence}
 \end{equation}
 where $f^{(n+1)}(a)\ne0$ for all sufficiently large $n$.
-\begin{definition}[Remainder term]\label{thm:Remainder term}
-	For any given $x\in{I}$,
-\end{definition}
+\begin{theorem}[Remainder term]\label{thm:Remainder term}
+	For any given $x\in{I}$ we have
+	\begin{equation*}
+		f(x)=T_{n,a}(x) + R_{n,a}(x),
+	\end{equation*}
+	where $R_{n,a}(x)$ is the \textit{remainder} (or error term) given by,
+	\begin{equation}
+		R_{n,a}(x)=\frac{f^{(n+1)}(z)}{(n+1)!}(x-a)^{n+1}, \label{eq:Remainder for a taylor series}
+	\end{equation}
+	for some $z\in(a,x)$ when $a<x$, or $z\in(x,a)$ when $x<a$.
+\end{theorem}
+So, if for some $x$ in the interval $I$ the \textit{error term} goes to zero as $n$ goes to infinity, then
+\begin{equation*}
+	f(x)=\lim_{n\to\infty}T_{n,a}(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n.
+\end{equation*}
+So, when $R_{n,a}(x)\to0$ as $n\to\infty$, the Taylor series is convergent at $x$ and its sum is equal to $f(x)$. That is,
+\begin{equation}
+	\exists\,x\in{I}:\lim_{n\to\infty}R_{n,a}(x)=0\Longrightarrow\exists\,x\in{I}:\lim_{n\to\infty}T_{n,a}(x)=f(x). \label{eq:Convergence of a taylor series}
+\end{equation}
+In order to show that the error term goes to zero we can determine an upper bound $S_{n,a}(x)$ for $\abs{R_{n_a}(x)}$. If the limit of the upper bound is zero,
+then $0\le\abs{R_{n,a}(x)}\le{S_{n,a}(x)}\to0$, therefore we can use \autoref{thm:Squeeze theorem for sequences} to get the fact that $R_{n,a}(x)\to0$.
+\begin{example}[Maclaurin series]\label{eg:Maclaurin series}
+    For the following function,
+	\begin{align*}
+		\func{f}[][+]{x}{\exp(x)}
+	\end{align*}
+	we have $f^{(n)}(x)=\exp(x)$ for all integers $n\in\mathbb{R}^+$, so $f^{(n)}(0)=1$ for all $n$. That is,
+	\begin{equation*}
+		\left[f^{(n)}(x)=\exp(x)\,,\;\forall\,n\in\mathbb{N}\right] \Longrightarrow f^{(n)}(0)=1.
+	\end{equation*}
+	Therefore, the Taylor series for $\exp(x)$ about the point $x=0$ has the form
+	\begin{equation}
+		\sum_{n=0}^{\infty}\frac{x^n}{n!}=1+\frac{x}{1!}+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}+\cdots. \label{eq:Taylor expansion for exp(x)}
+	\end{equation}
+	Now, we can determine the radius of convergence for this series,
+	\begin{equation*}
+		R=\lim_{n\to\infty}\abs{\frac{b_n}{b_{n+1}}}=\lim_{n\to\infty}\frac{(n+1)!}{n!}=\lim_{n\to\infty}n+1=\infty.
+	\end{equation*}
+	So, the series is absolutely convergent for all $x$, that is $I=\mathbb{R}$. We can now show that the sum of this series is equal to $\exp(x)$ for
+	all $x\in\mathbb{R}$. By \autoref{thm:Remainder term}, we have $f(x)=T_{n,0}(x)+R_{n,0}(x)$ for all $x$, where
+	\begin{equation*}
+		R_{n,0}(x)=\frac{\exp(z)}{(n+1)!}x^{n+1}
+	\end{equation*}
+	for some $z$ between zero and $x$. From this, we can now consider two cases.
+	\begin{enumerate}
+		\item If $x\ge0$, then $0 \le z \le x$, so $\exp(z)\le\exp(x)$. Therefore,
+		\begin{equation*}
+			0 \le \abs{R_{n,0}(x)} \le \frac{\exp(x)x^{n+1}}{(n+1)!} \to 0,
+		\end{equation*}
+		as $n\to\infty$. We know from our \hyperref[list of known limits]{list of collection of known limits}.
+	\end{enumerate}
+\end{example}
 \section{Fourier Series}\label{sec:Fourier series}
