@@ -416,8 +416,8 @@ linearly independent. However, if only one vector in a set can be found to be a 
 proves dependence.
 \begin{theorem}[Linear Independence Test]\label{thm:Linear independence test}
     For some set $T=\{\bv{v}_1,\bv{v}_2,\cdots,\bv{v}_n\} \in \mathbb{R}^n$ is linearly independent if and only if the
-    SLE \begin{equation}\sum_{i=1}^{n}\alpha_i\bv{v}_i=0\end{equation} in the unknowns $\alpha_1,\alpha_2,\cdots,\alpha_n$ has a unique solution
-    $$\alpha_1=\alpha_2=\cdots=\alpha_n=0$$.
+    SLE \begin{equation}\sum_{i=1}^{n}\alpha_i\bv{v}_i=0\label{eq:Linear independence test}\end{equation} in the unknowns
+    $\alpha_1,\alpha_2,\cdots,\alpha_n$ has a unique solution $$\alpha_1=\alpha_2=\cdots=\alpha_n=0$$.
 \end{theorem}
 \begin{example}[Determing the linear independence of a given set $T$]\label{eg:Determining linear independence}
     \begin{align*}
@@ -438,7 +438,7 @@ proves dependence.
         \end{array}
     \end{align*}
     Therefore, the coefficients of the vectors to determine whether the set is linearly independent are equal to zero. Thus,
-    Eq. 1.1 equals zero.
+    Eq. \eqref{eq:Linear independence test} equals zero.
 \end{example}
 An important property of a linearly independent set $T$ is that, a subset or superset of $T$ is also linearly independent.
 This means that if a set $T$ is linearly independent and has $n$ component vectors, then the subset of $T$ containing
@@ -1373,7 +1373,7 @@ can be found to be $\colsp{A}$, and the kernel of a linear transformation $f$ is
         \end{bmatrix}
     \end{align*}
 \end{example}
-Note that, for a matrix of a composition of two linear transformations, the same process outlined in Eq \eqref{eq:Change of basis for output of a linear transformation}
+Note that, for a matrix of a composition of two linear transformations, the same process outlined in Eq. \eqref{eq:Change of basis for output of a linear transformation}
 can be applied and gives the following output,
 \begin{gather}
     \begin{aligned}
@@ -1407,7 +1407,7 @@ Essentially, we want to find a transition matrix $A$ such that,
         [\bv{w}]_C&=A[\bv{w}]_B\\ \Rightarrow [\bv{w}]_B&=A^{-1}[\bv{w}]_C
     \end{aligned} \label{eq:Transition matrix for change of basis}
 \end{equation}
-It is obvious that this is a similar process to Eq \eqref{eq:Change of basis for output of a linear transformation}. So, if we have
+It is obvious that this is a similar process to Eq. \eqref{eq:Change of basis for output of a linear transformation}. So, if we have
 $I:\R{n}\to\R{n}$ such that $I\bv{w}=\bv{w}$ is a linear transformation. Then, we have the following
 \begin{equation}
     \begin{aligned}
@@ -1510,7 +1510,7 @@ $\lambda\in\mathbb{R}$ if
         \end{augma}
     \end{gather*}
     By back substitution we can see that the output vector is a zero vector. Therefore, 2 is not an eigenvalue of $A$
-    because, as stated in Eq \eqref{eq:Eigenvector and eigenvalue condition}, $\bv{v}\ne0$.
+    because, as stated in Eq. \eqref{eq:Eigenvector and eigenvalue condition}, $\bv{v}\ne0$.
 \end{example}
 In order to find all the possible values of $\lambda$ that satisfy this condition we use the following identity,
 \begin{equation}
@@ -1523,7 +1523,7 @@ thus we require that this matrix be \textit{not invertible.} So, by Theorem 3, w
     \varphi_A(\lambda)=\det(A_\lambda)=0. \label{eq:Characteristic equation of the matrix}
 \end{equation}
 This is the \textit{characteristic equation} of the matrix $A$. The output of this equation is a polynomial of degree $n$ in the unknown $\lambda$,
-this is the \textit{characteristic polynomial} of $A$. The solutions to this polynomial are all the possible values of $\lambda$ that satisfy Eq
+this is the \textit{characteristic polynomial} of $A$. The solutions to this polynomial are all the possible values of $\lambda$ that satisfy Eq.
 \eqref{eq:Eigenvector and eigenvalue condition}.
 \begin{example}[Using the characteristic equation to find eigenvalues]\label{eg:Characteristic equation to find eigenvalue}
     \begin{gather*}
@@ -1536,7 +1536,7 @@ this is the \textit{characteristic polynomial} of $A$. The solutions to this pol
         \therefore\;\varphi_A(\lambda)=0\text{ only when }\lambda\in\{-1,3\}
     \end{gather*}
 \end{example}
-For any number $\lambda\in\mathbb{R}$, the solutions to Eq \eqref{eq:Eigenvector and eigenvalue condition} form a subspace. This is the
+For any number $\lambda\in\mathbb{R}$, the solutions to Eq. \eqref{eq:Eigenvector and eigenvalue condition} form a subspace. This is the
 \textbf{eigenspace} of $\lambda$ and is denoted by $E_\lambda$.
 \begin{definition}[Eigenspace]\label{def:Eigenspace}
     Let $\lambda$ be an eigenvalue for $A$. Then the \textit{eigenspace} corresponding to the eigenvalue $\lambda$ is the set
@@ -1698,7 +1698,7 @@ Where $\Lambda$ is a diagonal matrix consisting of entries corresponding to the 
         0&0&\cdots&\lambda_n
     \end{bmatrix}. \label{eq:Diagonal matrix of eigenvalues}
 \end{equation}
-So, from Eq \eqref{eq:Product of eigenvalues}, we can see that
+So, from Eq. \eqref{eq:Product of eigenvalues}, we can see that
 \begin{equation}
     \det(\Lambda)=\det(A). \label{eq:Determinant of a diagonal matrix of eigenvalues}
 \end{equation}
