@@ -682,7 +682,7 @@ a point $a$.
 \begin{definition}[Taylor and Maclaurin series]\label{def:Taylor and maclaurin series}
 	Assume that $f(x)$ has derivatives of all orders on some interval $I$ containing the point $a$ in its interior. Then the power series
 	\begin{equation}
-		T_a(x)=\ssum{n=0}{\infty}{\frac{f^{(n)}(a)}{n!}(x-a)^n}. \label{eq:Taylor series}
+		T_a(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n. \label{eq:Taylor series}
 	\end{equation}
 	Expanded out, we get the following,
 	\begin{equation}
@@ -866,7 +866,7 @@ when its argument is restricted to integer multiples of $\pi$, is equal to the a
     \end{align*}
     So, because of the indentity outlined in Eq. \eqref{eq:Cosine as alternating sequence}, and the fact that $-(-1)^n=(-1)^{n+1}$, we have
     \begin{equation*}
-        FS_f(t)=\ssum{n=1}{\infty}{\frac{2(-1)^{n+1}}{n}\sin(nt)}
+        FS_f(t)=\sum_{n=1}^{\infty}\frac{2(-1)^{n+1}}{n}\sin(nt)
     \end{equation*}
 \end{example}
 \subsection{Functions of an Arbitrary Period}\label{sec:Functions of an arbitrary period}
@@ -919,7 +919,21 @@ general form for \hyperref[thm:Eulers formulae]{Euler's formulae}.
 	\end{align*}
 	Therefore, the Fourier series of the function $f$ is defined as
 	\begin{equation*}
-	    FS_f(t)=\frac32+\frac{1}{\pi}\ssum{n=1}{\infty}{\frac{1-(-1)^n}{n}\sin(n\pi t)}
+	    FS_f(t)=\frac32+\frac{1}{\pi}\sum_{n=1}^{\infty}\frac{1-(-1)^n}{n}\sin(n\pi t)
 	\end{equation*}
 \end{example}
 \subsection{Convergence of Fourier Series}
+Let $$S_Nf(t)=\frac{a_0}2+\sum_{n=1}^N a_n\cos\left(\frac{n\pi t}L\right) + \sum_{n=1}^N b_n\sin\left(\frac{n\pi t}L\right)$$ be the $N$-th partial
+sum of the Fourier series. We would hope that as $N\to\infty$ the partial sums approach $f(t)$, i.e. $$\lim_{N\to\infty}S_Nf(t)=f(t).$$ If this was
+the case, we would be able to approximate the value of $f(t)$ at any given point just by evaluating the partial sums with enough terms in the limit as
+$N$ goes to infinity. We cannot guarantee this though. So, while it might be impossible to prove that the partial sums converege to $f(t)$ at every
+point, we can show that the integral of the squared difference of the partial sums and the function goes to zero.
+\begin{theorem}[Integral of squared difference]\label{thm:Integral of squared difference}
+	Assume $$\int_{-L}^{L}f(t)^2~dt<\infty$$
+\end{theorem}
+
+\begin{fortran}
+	program hello
+	    print *, 'Hello'
+	end program
+\end{fortran}

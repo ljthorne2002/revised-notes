@@ -1,0 +1,12 @@
+\tcbset{
+    codebox/.style = {
+        listing only,
+        boxrule = 0pt,
+        colback = gray!10,
+        sharp corners,
+        left = 2mm, right = 2mm, top = 1mm, bottom = 1mm,
+        breakable
+    }
+}
+
+\newtcblisting{fortran}{codebox, listing options = {language = [90]Fortran}}
