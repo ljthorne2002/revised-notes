@@ -1092,3 +1092,128 @@ So, using our newly defined $\phi(t)$, we can apply the theory of Fourier series
 		(Generally, taking the derivative of a function, odd or even, switches its parity.)
 	\end{enumerate}
 \end{theorem}
+\subsection{Fourier series for odd and even functions}
+Let $f(t)$ be any even function and $g(t)$ be any odd function, where both functions are differentiable for all $t\in\mathbb{R}$, and
+piecewise continuous on $I=(-L,L]$. If we consider \autoref{thm:General Eulers formulae} and \autoref{thm:Odd and even properties}
+with $f(t)$, we see that we have the following results for the coefficients of the Fourier series $FS_f(t)$,
+\begin{gather}
+	\begin{aligned}
+		a_0 &= \frac1L\int_{-L}^Lf(t)~dt = \frac2L\int_0^Lf(t)~dt\\
+		a_n &= \frac1L\int_{-L}^Lf(t)\cos\left(\frac{n\pi t}{L}\right)~dt = \frac2L\int_0^Lf(t)\cos\left(\frac{n\pi t}{L}\right)~dt\\
+		b_n &= \frac1L\int_{-L}^Lf(t)\sin\left(\frac{n\pi t}{L}\right)~dt = 0
+	\end{aligned}\label{eq:Fourier coefficients for even function} \\
+	\Rightarrow FS_f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}a_n\cos\left(\frac{n\pi t}{L}\right) \label{eq:Fourier series for even function}
+\end{gather}
+But, if now consider calculating the Fourier coefficients with $g(t)$, we see that the resulting Fourier series $FS_g(t)$ is,
+\begin{gather}
+	\begin{aligned}
+		a_0 &= \frac1L\int_{-L}^Lf(t)~dt = 0\\
+		a_n &= \frac1L\int_{-L}^Lf(t)\cos\left(\frac{n\pi t}{L}\right)~dt = 0\\
+		b_n &= \frac1L\int_{-L}^Lf(t)\sin\left(\frac{n\pi t}{L}\right)~dt = \frac2L\int_0^Lf(t)\sin\left(\frac{n\pi t}{L}\right)~dt
+	\end{aligned}\label{eq:Fourier coefficients for odd function} \\
+	\Rightarrow FS_g(t) = \sum_{n=1}^{\infty}b_n\sin\left(\frac{n\pi t}{L}\right) \label{eq:Fourier series for odd function}
+\end{gather}
+\subsection{Half-range expansions}
+If we have a function $f(t)$ defined over the interval $[0,L]$, it is possible to use the concepts of Fourier series to create a periodic function
+and thus derive a Fourier series representation of our function. Only, with the function restricted to $[0,L]$, we need to expand the domain of
+definition of the function. In doing so, we create a \textit{half-range expansion} for our function resulting in a \textit{cosine series}
+and \textit{sine series}. This is accomplished by defining two new functions $f_1(t)$ and $f_2(t)$, using the following recipes.
+\begin{definition}[Even half-range expansion]\label{def:Even half range expansion}
+	Let $f(t)$ be a function defined on the finite interval $[0,L]$. Then $f_1(t)$ is an even piecewise defined function on the finite closed interval
+	$[-L,L]$ such that,
+	\begin{equation}
+		f_1(t)=\left\{\begin{aligned}
+			&f(t),&t&\in[0,L]\\
+			&f(-t),&t&\in[-L,0]
+		\end{aligned}\right. \label{eq:Even half range expansion}
+	\end{equation}
+\end{definition}
+\begin{definition}[Odd half-range expansion]\label{def:Odd half range expansion}
+    Let $f(t)$ be a function defined on the finite interval $[0,L]$. Then $f_2(t)$ is an odd piecewise defined function on the finite closed interval
+	$[-L,L]$ such that,
+	\begin{equation}
+		f_2(t)=\left\{\begin{aligned}
+			&f(t),&t&\in(0,L]\\
+			&0,&t&=0\\
+			&-f(-t),&t&\in[-L,0)
+		\end{aligned}\right.\label{eq:Odd half range expansion}
+	\end{equation}
+\end{definition}
+\subsection{Using Fourier series to sum series}\label{sec:Using Fourier series to sum series}
+The 2-periodic extension of the function $f(t)=t^2$ on the interval $t\in[-1,1)$ is
+\begin{equation*}
+	FS_f(t)=\frac13+\frac4{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(n\pi t)
+\end{equation*}
+and the periodic extension is continuous so the series $FS_f(t)$ will equal the function $f(t)$ for all $t$. If we set $t=1$ then we get
+\begin{gather}
+    \begin{aligned}
+	    1&=\frac13+\frac4{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^n(-1)^n}{n^2}&&\because\cos(n\pi)=(-1)^n\\
+		\Rightarrow \left(1-\frac13\right)&=\frac4{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^{2n}}{n^2}&&\because(-1)^n(-1^n)=(-1)^{n+n}\\
+		\Rightarrow \frac{\pi^2}4\left(1-\frac13\right)&=\sum_{n=1}^{\infty}\frac{1}{n^2}&&\because(-1)^{2n}=\left[(-1)^2\right]^n=1
+    \end{aligned}\notag\\
+    \therefore \sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}6 \label{eq:Using Fourier series to solve p-series with p=2}
+\end{gather}
+\subsection{Parseval's theorem}\label{sec:Parsevals theorem}
+There is a relationship between the sum of squares of all of the Fourier coefficients of a function and the integral of the square of the function
+itself over one period.
+\begin{theorem}[Parseval's Theorem]\label{thm:Parsevals theorem}
+	If a $2\pi$-periodic, piecewise continuous on $[-\pi,\pi]$, bounded function $f(t)$ has a Fourier series given by
+	\begin{equation*}
+		FS_f(t)=\frac{a_0}2+\sum_{n=1}^{\infty}a_n\cos(nt)+\sum_{n=1}^{\infty}b_n\sin(nt)
+	\end{equation*}
+	then
+	\begin{equation}
+		\frac1\pi\int_{-\pi}^{\pi}\left[f(t)\right]^2~dt=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}a_n^2+\sum_{n=1}^{\infty}b_n^2. \label{eq:Parsevals theorem}
+	\end{equation}
+\end{theorem}
+\newpage
+\begin{example}[Using Parseval's Theorem]\label{eg:Using Parsevals theorem}
+	Let $f(t)$ be a piecewise continuous function on the interval $t\in(-\pi,\pi]$ with a $2\pi$-periodic extension.
+	\begin{align*}
+	    f(t)&=\left\{
+			\begin{aligned}
+				&1,&t&\in(-\pi,0]\\
+				&-1,&t&\in(0,\pi]
+			\end{aligned}
+		\right.\text{ and }f(t+2\pi)=f(t),\\
+		\Rightarrow P&=2\pi=2L \Rightarrow L=\pi\\\\
+		a_0 &= \frac1\pi\left(\int_{-\pi}^01~dt + \int_{0}^\pi(-1)~dt\right)=0\\\\
+		a_n &= \frac1\pi\left(\int_{-\pi}^0\cos(nt)~dt + \int_{0}^\pi-\cos(nt)~dt\right)=0\\\\
+		b_n &= \frac1\pi\left(\int_{-\pi}^0\sin(nt)~dt + \int_{0}^\pi-\sin(nt)~dt\right)\\
+		    &= \frac1{n\pi}\left[-\cos(nt)\Big|_{-\pi}^0 +
+						          \cos(nt)\Big|_0^\pi\right]\\
+			&= \frac1{n\pi}\left[-\cos(0)+\cos(-n\pi)+\cos(n\pi)-\cos(0)\right]\\
+			&= \frac{2\big(-1+(-1)^n\big)}{n\pi}&&\because\cos(-n\pi)=\cos(n\pi)=(-1)^n\\
+		\therefore b_n &= \left\{\begin{aligned}
+			&-\frac{4}{n\pi}\,,&\text{odd }&n\\
+			&0\,,&\text{even }&n
+		\end{aligned}\right.
+	\end{align*}
+	So, the Fourier series expansion of $f(t)$ is
+	\begin{equation*}
+	    FS_f(t)=\sum_{\text{odd }n=1}^{\infty}-\frac{4}{n\pi}\sin(nt).
+	\end{equation*}
+	Thus, from \autoref{thm:Parsevals theorem}, we have
+	\begin{align*}
+		\frac1\pi\left(\int_{-\pi}^01^2~dt+\int_0^\pi(-1)^2~dt\right)&=\sum_{\text{odd }n=1}^{\infty}\left[-\frac{4}{n\pi}\right]^2\\
+		\frac1\pi\left(\int_{-\pi}^01~dt+\int_0^\pi1~dt\right)&=\sum_{\text{odd }n=1}^{\infty}\frac{16}{n^2\pi^2}\\
+		\frac{\pi}{16}\left(t\Big|_{-\pi}^0+t\Big|_0^\pi\right)&=\sum_{\text{odd }n=1}^{\infty}\frac{1}{n^2}\\
+		\frac{\pi^2}{8}&=\sum_{\text{odd }n=1}^{\infty}\frac{1}{n^2}
+	\end{align*}
+	Note that, because for $n\in\mathbb{Z}^+$ this means that the sum of \{$n$ odd\} and \{$n$ even\} is $\mathbb{Z}^+$,
+	\begin{equation*}
+		\sum_{n=1}^{\infty}\frac{1}{n^2} = \sum_{\text{odd }n=1}^{\infty}\frac{1}{n^2} + \sum_{\text{even }n=1}^{\infty}\frac{1}{n^2},
+	\end{equation*}
+	and
+	\begin{equation*}
+		\sum_{\text{even }n=1}^{\infty}\frac{1}{n^2} = \sum_{k=1}^{\infty}\frac{1}{(2k)^2} = \frac14\sum_{k=1}^{\infty}\frac1{k^2} = \frac14\sum_{n=1}^{\infty}\frac1{n^2}.
+	\end{equation*}
+	So, we can now find the solution to the $p$-series with $p=2$,
+	\begin{align*}
+		\sum_{n=1}^{\infty}\frac{1}{n^2}&=\frac{\pi^2}{8} + \frac14\sum_{n=1}^{\infty}\frac1{n^2}\\
+		&=\frac{\pi^2 + 2\sum_{n=1}^{\infty}\frac{1}{n^2}}{8}\\
+		8\sum_{n=1}^{\infty}\frac{1}{n^2}&=\pi^2 + 2\sum_{n=1}^{\infty}\frac{1}{n^2}\\
+		\sum_{n=1}^{\infty}\frac{1}{n^2}&=\frac{\pi^2}{6}
+	\end{align*}
+\end{example}
+\subsection{Differentiation of Fourier series}
