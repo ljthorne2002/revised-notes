@@ -68,22 +68,22 @@
         &= \frac{1}{3}
     \end{align*}
 \end{example}
-\subsection{Bounded Sequences}\label{sec:Bounded sequences}
+\subsection{Bounded sequences}\label{sec:Bounded sequences}
 \begin{definition}[Bounded sequences]\label{def:Bounded sequences}
     \begin{enumerate}
         \item A sequence $(a_n)$ is \textbf{bounded above} if there exists a number $U$ such that $a_n \le U$ for all $n$ in the index set
-        $\mathbb{N}$. That is,
+        $\mathbb{Z}^+$. That is,
         \begin{equation}
-            a_n \text{ is bounded above if }\;\exists\,U\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{N}\,,\;a_n \le U
+            a_n \text{ is bounded above if }\;\exists\,U\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{Z}^+\,,\;a_n \le U
         \end{equation}
         \item A sequence $(a_n)$ is \textbf{bounded below} if there exists a number $L$ such that $a_n \ge L$ for all $n$ in the index set
-        $\mathbb{N}$. That is,
+        $\mathbb{Z}^+$. That is,
         \begin{equation}
-            a_n \text{ is bounded below if }\;\exists\,L\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{N}\,,\;a_n \ge L
+            a_n \text{ is bounded below if }\;\exists\,L\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{Z}^+\,,\;a_n \ge L
         \end{equation}
         \item A sequence $(a_n)$ is defined as \textbf{bounded} if it has an \textit{upper} and \textit{lower} bound. That is,
         \begin{equation}
-            a_n \text{ is bounded if }\;\exists\,L,U\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{N}\,,\;L \le a_n \le U
+            a_n \text{ is bounded if }\;\exists\,L,U\in\mathbb{R}\;\mid\;\forall\,n\in\mathbb{Z}^+\,,\;L \le a_n \le U
         \end{equation}
     \end{enumerate}
 \end{definition}
@@ -103,8 +103,8 @@ and for a \textbf{monotone decreasing} sequence,
 	A sequence $(a_n)$ is called monotone it is non-decreasing or non-increasing, that is, if either
 	$a_n \le a_{n+1}$ for all $n$ or $a_n \ge a_{n+1}$ for all $n$,
 	\begin{align}
-        (a_n)\text{ is non-decreasing}&\Longleftrightarrow\forall\,n\in\mathbb{N}\,,\;a_n \le a_{n+1}   \label{eq:Monotone increasing sequence}\\
-        (a_n)\text{ is non-increasing}&\Longleftrightarrow\forall\,n\in\mathbb{N}\,,\;a_n \ge a_{n+1}   \label{eq:Monotone decreasing sequence}
+        (a_n)\text{ is non-decreasing}&\Longleftrightarrow\forall\,n\in\mathbb{Z}^+\,,\;a_n \le a_{n+1}   \label{eq:Monotone increasing sequence}\\
+        (a_n)\text{ is non-increasing}&\Longleftrightarrow\forall\,n\in\mathbb{Z}^+\,,\;a_n \ge a_{n+1}   \label{eq:Monotone decreasing sequence}
 	\end{align}
 \end{definition}
 \begin{theorem}[Monotone sequence theorem]\label{thm:Monotone sequence theorem}
@@ -146,7 +146,7 @@ So, we can now list our \hypertarget{list of known limits}{collection of known l
 	\item $\displaystyle \lim_{n\to\infty}\frac{\alpha^n}{n!}=0\,,\;\alpha\in\mathbb{R}$
 	\item $\displaystyle \lim_{n\to\infty}\left(1+\frac{c}{n}\right)^n=\exp{(c)}\,,\;c\in\mathbb{R}$
 \end{enumerate}
-\subsection{Iterative Sequences}\label{sec:Iterative sequences}
+\subsection{Iterative sequences}\label{sec:Iterative sequences}
 An interative sequence is one which is defined using the previous terms as inputs and starts from a known base term. An example of this is the
 Fibonacci Sequence,
 \begin{equation}
@@ -219,7 +219,7 @@ If the sequence of partial sums can be shown to converge to some value $L$ as $n
 \begin{equation}
 	\sum_{i=1}^{\infty}a_i = \lim_{n\to\infty}s_n = L. \label{eq:Convergence of a series}
 \end{equation}
-\subsection{Convergent and Divergent Series}\label{sec:Convergent and divergent series}
+\subsection{Convergent and divergent series}\label{sec:Convergent and divergent series}
 \begin{definition}[Convergent and divergent series]\label{def:Convergent and divergent series}
 	\indent For every $n\ge1$,
 	\begin{equation*}
@@ -331,7 +331,7 @@ then the series $S$ does not exist and diverges to infinity.
 	If either $S$ or $T$ in Eq. \eqref{eq:Sum of series} \textit{diverges}, then the series on the
 	LHS also \textit{diverges}. And if $S$ \textit{diverges}, then so does $k \cdot S$ for $k\ne0$.
 \end{theorem}
-\subsection{The Integral Test}\label{sec:The integral test}
+\subsection{The integral test}\label{sec:The integral test}
 Any series can be associated with \textit{two sequences}, specifically the sequences $(s_n)$ and $(a_n)$, which are the
 sequences of its partial sums and of its terms, respectively. The sequence of its terms $(a_n)$ can be expressed
 as a function whose domain is the set of positive integers $\mathbb{Z}^+$,
@@ -359,7 +359,7 @@ the integral tells us \textit{nothing} about the value of the series.
 \end{example}
 We can use the same integral test to show that the $p$-series is convergent for all values of $p>1$ and diverges for all
 $p\le1$.
-\subsection{Other Tests for Convergence}\label{sec:Other tests for convergence}
+\subsection{Other tests for convergence}\label{sec:Other tests for convergence}
 \begin{theorem}[Comparison test]\label{thm:Comparison test}
 	Suppose that $0 \le a_n \le b_n$ for all \textit{sufficiently large} $n$ and $S=\sum_{n=1}^{\infty}a_n$
 	and $T=\sum_{n=1}^{\infty}b_n$. This means that $0 \le S \le T$. So,
@@ -434,7 +434,7 @@ compare the rates at which the two sequences approach zero.
 	We know that the series $\sum_{n=1}^{\infty}b_n$, where $b_n=n^{-1}$, is divergent so \autoref{thm:Limit comparison test}(i)
 	implies that $S$ is also divergent.
 \end{example}
-\subsection{Alternating Series}\label{sec:Alternating series}
+\subsection{Alternating series}\label{sec:Alternating series}
 \begin{definition}[Alternating sum of a sequence]\label{def:Alternating series}
 	For a sequence $(a_n)$ with $a_n\ge0$ for all $n$, the \textit{alternating sum} of the sequence is an infinite series
 	such that the terms alternate sign, i.e.
@@ -466,7 +466,7 @@ compare the rates at which the two sequences approach zero.
 	\end{align*}
 	This means that, by \autoref{thm:Alternating series test}, the alternating sum of the sequence $a_n$ is convergent.
 \end{example}
-\subsection{Absolute Convergence and the Ratio Test}\label{sec:Abs convergence and ratio test}
+\subsection{Absolute convergence and the ratio test}\label{sec:Abs convergence and ratio test}
 \begin{definition}[Absolute convergence]\label{def:Absolute convergence}
 	An infinite series $S=\sum_{n=1}^{\infty}a_n$ is called \textit{absolutely convergent} if the series
 	\begin{equation}
@@ -587,7 +587,7 @@ that $a_n=b_n(x-a)^n$, which gives the following limit as $n$ approaches infinit
 	=\lim_{n\to\infty}\left|\frac{b_{n+1}(x-a)^{n+1}}{b_n(x-a)^n}\right|
 	=|x-a|\cdot\lim_{n\to\infty}\left|\frac{b_{n+1}}{b_n}\right| \label{eq:Power series ratio test}
 \end{equation}
-\subsection{Radius of Convergence}\label{sec:Radius of convergence}
+\subsection{Radius of convergence}\label{sec:Radius of convergence}
 Let,
 \begin{equation}
 	R=\lim_{n\to\infty}\left|\frac{b_n}{b_{n+1}}\right| \Rightarrow L=\frac{|x-a|}{R}. \label{eq:Radius of convergence}
@@ -671,7 +671,7 @@ A useful property of the power series is that you can differentiate them term-by
 	\end{equation}
 for $|x-a|<R$. And importantly, the radius of convergence for the power series representation of $f'(x)$ is $R$.
 \end{theorem}
-\subsection{Taylor and Maclaurin Series}
+\subsection{Taylor and Maclaurin series}
 \begin{definition}[Power series representation]\label{def:Power series representation}
 	If for a function $f(x)$ we have Eq. \eqref{eq:Power series of f} for all $x$ in some interval $I$ containing $a$, we say that this representation is a
 	\textit{power series representation} for $f$ about $a$ on $I$. When $a=0$ this is simply called a \textit{power series representation} for $f$ on $I$.
@@ -740,7 +740,7 @@ then $0\le\abs{R_{n,a}(x)}\le{S_{n,a}(x)}\to0$, therefore we can use \autoref{th
 	\end{align*}
 	we have $f^{(n)}(x)=\exp(x)$ for all integers $n\in\mathbb{R}^+$, so $f^{(n)}(0)=1$ for all $n$. That is,
 	\begin{equation*}
-		\left[f^{(n)}(x)=\exp(x)\,,\;\forall\,n\in\mathbb{N}\right] \Longrightarrow f^{(n)}(0)=1.
+		\left[f^{(n)}(x)=\exp(x)\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow f^{(n)}(0)=1.
 	\end{equation*}
 	Therefore, the Taylor series for $\exp(x)$ about the point $x=0$ has the form
 	\begin{equation}
@@ -801,7 +801,7 @@ infinity.
     are the \textit{Fourier coefficients}. The various functions defined by $S_Nf(t)$ are the partial sums of the
     Fourier series expansion.
 \end{definition}
-\subsection{Calculation of Fourier Coefficients}\label{sec:Calc fourier coefficients}
+\subsection{Calculation of Fourier coefficients}\label{sec:Calc fourier coefficients}
 Firstly, we want to consider how to find $a_0$. This can be rather trivially using some key properties of sine and cosine,
 namely
 \begin{equation*}
@@ -845,10 +845,10 @@ These expressions for the coefficients of a Fourier series are called \textbf{Eu
 		\item The Fourier coefficient $b_n$ is found by $\displaystyle b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\sin(nt)~dt$
 	\end{enumerate}
 \end{theorem}
-It is important to note that $\sin(n\pi)=0$ and $\cos(n\pi)=(-1)^n$ for $n\in\mathbb{Z}$. That is, the cosine function,
+It is important to note that $\sin(n\pi)=0$ and $\cos(n\pi)=(-1)^n$ for $n\in\mathbb{Z}^+$. That is, the cosine function,
 when its argument is restricted to integer multiples of $\pi$, is equal to the alterating sequence $(-1)^n$. So,
 \begin{equation}
-	\forall\,n\in\mathbb{Z}\,,\;\cos(n\pi)=(-1)^n. \label{eq:Cosine as alternating sequence}
+	\forall\,n\in\mathbb{Z}^+\,,\;\cos(n\pi)=(-1)^n. \label{eq:Cosine as alternating sequence}
 \end{equation}
 \begin{example}[Finding Fourier series for a function]\label{eg:Finding fourier series}
     We have $P=2\pi$ for the function
@@ -869,7 +869,7 @@ when its argument is restricted to integer multiples of $\pi$, is equal to the a
         FS_f(t)=\sum_{n=1}^{\infty}\frac{2(-1)^{n+1}}{n}\sin(nt)
     \end{equation*}
 \end{example}
-\subsection{Functions of an Arbitrary Period}\label{sec:Functions of an arbitrary period}
+\subsection{Functions of an arbitrary period}\label{sec:Functions of an arbitrary period}
 The analysis of periodic functions outlined in \S\ref{sec:Calc fourier coefficients} can be extended to functions of an
 \textit{arbitrary period} $2L$, rather than the special value of $P=2\pi$ that was used earlier. In this case, we get a
 general form for \hyperref[thm:Eulers formulae]{Euler's formulae}.
@@ -922,18 +922,173 @@ general form for \hyperref[thm:Eulers formulae]{Euler's formulae}.
 	    FS_f(t)=\frac32+\frac{1}{\pi}\sum_{n=1}^{\infty}\frac{1-(-1)^n}{n}\sin(n\pi t)
 	\end{equation*}
 \end{example}
-\subsection{Convergence of Fourier Series}
+\subsection{Convergence of Fourier series}
 Let $$S_Nf(t)=\frac{a_0}2+\sum_{n=1}^N a_n\cos\left(\frac{n\pi t}L\right) + \sum_{n=1}^N b_n\sin\left(\frac{n\pi t}L\right)$$ be the $N$-th partial
 sum of the Fourier series. We would hope that as $N\to\infty$ the partial sums approach $f(t)$, i.e. $$\lim_{N\to\infty}S_Nf(t)=f(t).$$ If this was
 the case, we would be able to approximate the value of $f(t)$ at any given point just by evaluating the partial sums with enough terms in the limit as
 $N$ goes to infinity. We cannot guarantee this though. So, while it might be impossible to prove that the partial sums converege to $f(t)$ at every
 point, we can show that the integral of the squared difference of the partial sums and the function goes to zero.
 \begin{theorem}[Integral of squared difference]\label{thm:Integral of squared difference}
-	Assume $$\int_{-L}^{L}f(t)^2~dt<\infty$$
+	Assume $$\int_{-L}^{L}f(t)^2~dt<\infty.$$ Then
+	\begin{equation}
+		\lim_{N\to\infty}\int_{-L}^{L}[S_Nf(t)-f(t)]^2~dt=0. \label{eq:Integral of squared difference for Fourier series}
+	\end{equation}
+	This means that, for the partial sums of the function $f(t)$, there is now way to be sure of their behaviour at a single given point. However,
+	we can state with certainty that the integral of the squared difference does approach zero as $N$ goes to infinity. So, consequentially, even if
+	we have $FS_f(t)=f(t)$ at all points, there might exist a \textbf{finite} number of points in the interval $[-L,L]$ where $FS_f(t)\ne f(t).$
 \end{theorem}
-
-\begin{fortran}
-	program hello
-	    print *, 'Hello'
-	end program hello
-\end{fortran}
+\begin{theorem}[Average convergence for discontinuity]\label{thm:Average convergence for discontinuity}
+	For a periodic function $f(t)$ that contains a point of discontinuity $c$, provided that $f(t)$ and $f'(t)$ are bounded and piecwise continuous
+	on the interval $[-L,L]$, the Fourier series will converge to $f(t)$ \textbf{except at} $c$, where it will converge to the average of the
+	right-hand and left-hand limits of $f(t)$ at that point. That is,
+	\begin{equation}
+		\frac{f(t^+)+f(t^-)}{2}, \label{eq:Average convergence for discontinuity in Fourier series}
+	\end{equation}
+	where $\displaystyle f(t^+)=\lim_{t\to c^+}f(t)$ and $\displaystyle f(t^-)=\lim_{t\to c^-}f(t)$ and $\displaystyle f'(t)=\dv{f}{t}$.
+\end{theorem}
+\begin{example}[Convergence of a Fourier series]\label{eg:Convergence of Fourier series}
+    We have the following piecewise definition for $f$,
+    \begin{align*}
+		f(t)=\left\{
+           \begin{aligned}
+               &0,&t&\in(-\pi,0]\\
+               &\pi-t,&t&\in(0,\pi]
+		\end{aligned}
+		\right.\text{ and }f(t+2\pi)=f(t).
+	\end{align*}
+	We can see that $f(t)$ and $f'(t)$ are both piecewise continuous and $f$ has a Fourier series equal to
+	\begin{equation*}
+		FS_f(t)=\frac{\pi}{4}+\frac{1}{\pi}\sum_{n=1}^{\infty}\frac{1-(-1)^n}{n^2}\cos(nt)+\sum_{n=1}^{\infty}\frac{\sin(nt)}{n}.
+	\end{equation*}
+	The only point of discontinuity, which can be seen in the graph below, is at 0. And from this we can see that $f(t^+)=0$ and $f(t^-)=\pi$. So,
+	by \autoref{thm:Average convergence for discontinuity}, $FS_f(t)$ converges to $\pi/2$ at $t=\pm n\pi$ where $n$ is even.
+    \begin{figure}[H]
+        \centering
+        \input{Chapter 3 - Sequences and Series/fourier-convergence.tex}
+        \label{fig:fourier convergence}
+    \end{figure}
+\end{example}
+\subsection{Functions defined over a finite interval}\label{sec:Functions defined over a finite interval}
+The convenience of the Fourier series is not limited to functions that are strictly periodic, we can \textit{extend} the ideas of Fourier series and
+apply them to functions defined over some finite interval $I$ and may not appear to have intrinsic periodic properties. If we consider a function $f(t)$
+which is defined on an interval $I$ of some finite length $2L$, given by $t\in(-L,L]$, assuming that the interval is centred around $t=0$ restricts the
+scope quite a lot. If we instead apply a translation to the function and consider it in terms a new co-ordinate $t'$ which is centred at $t'=0$. So,
+we can now \textit{extend} $f(t)$ to all real values of $t$ by defining the \textbf{periodic extension} of $f(t)$.
+\begin{theorem}[Periodic extension of a function]
+	Let $f(t)$ be a function defined on the interval $(-L,L]$. The \textit{periodic extension} of $f(t)$ is the function $\phi(t)$ defined by
+	\begin{equation}
+	    \phi(t)=f(t)\,,\;t\in(-L,L]\,,\;\text{and }\phi(t+2L)=\phi(t)\;\forall\,t
+	\end{equation}
+\end{theorem}
+So, using our newly defined $\phi(t)$, we can apply the theory of Fourier series to the periodic extension of practically any single-variable function.
+\subsection{Even and odd functions}\label{sec:Even and odd functions}
+\begin{definition}[Even function]\label{def:Even function}
+	A function $f(t)$ is defined as \textit{even} if and only if $f(-t)=f(t)$ for all $t\in\mathbb{R}$. That is,
+	\begin{equation}
+		f(t)\text{ is even} \Longleftrightarrow f(-t)=f(t)\,,\;\forall\,t\in\mathbb{R}. \label{eq:Even function definition}
+	\end{equation}
+	The graph of an even function is symmetrical about the vertical axis.
+	\begin{figure}[H]
+		\centering
+		\input{Chapter 3 - Sequences and Series/even-function.tex}
+		\caption{Showing $\cos(x)$ as an even function}
+		\label{fig:even function}
+	\end{figure}
+	Note that $f(t)=1$ and all the \textbf{even} power functions $f(t)=t^{2n}$ are even.
+\end{definition}
+\begin{definition}[Odd function]\label{def:Odd function}
+    A function $f(t)$ is defined as \textit{odd} if and only if $f(-t)=-f(t)$ for all $t\in\mathbb{R}$. That is,
+	\begin{equation}
+		f(t)\text{ is odd} \Longleftrightarrow f(-t)=-f(t)\,,\;\forall\,t\in\mathbb{R}. \label{eq:Odd function definition}
+	\end{equation}
+	The graph of an odd function is rotationally symmetric about the origin by $\pi$ radians.
+	\begin{figure}[H]
+		\centering
+		\input{Chapter 3 - Sequences and Series/odd-function.tex}
+		\caption{Showing $\sin(x)$ as an odd function}
+		\label{fig:odd function}
+	\end{figure}
+	Note that all the \textbf{odd} power functions $f(t)=t^{2n+1}$ are odd.
+\end{definition}
+\begin{theorem}[Properties of odd and even functions]\label{thm:Odd and even properties}
+	Let $f_n(t)$ be any even function and $g_n(t)$ be any odd function, where both functions are differentiable for all $t\in\mathbb{R}$, and
+	piecewise continuous on $I=(-L,L]$.
+	\begin{enumerate}
+	    \item Sums:
+		\begin{enumerate}
+    		\item[(a)] The sum of even functions is even. That is,
+    		\begin{equation}
+    			\left[f_n(t)\text{ is even}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow \sum_{n=1}^{\infty}f_n(-t)=\sum_{n=1}^{\infty}f_n(t). \label{eq:Sum of even functions}
+    		\end{equation}
+    		\item[(b)] The sum of odd functions is odd. That is,
+    		\begin{equation}
+    			\left[g_n(t)\text{ is odd}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow \sum_{n=1}^{\infty}g_n(-t)=\sum_{n=1}^{\infty}-g_n(t). \label{eq:Sum of odd functions}
+    		\end{equation}
+		\end{enumerate}
+		\item Products:
+		\begin{enumerate}
+    		\item[(a)] The product of even functions is even. That is,
+    		\begin{equation}
+    			\left[f_n(t)\text{ is even}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow \prod_{n=1}^{\infty}f_n(-t)=\prod_{n=1}^{\infty}f_n(t). \label{eq:Product of even functions}
+    		\end{equation}
+    		\item[(b)] The product of odd functions is even. That is,
+    		\begin{equation}
+    			\left[g_n(t)\text{ is odd}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow \prod_{n=1}^{\infty}g_n(-t)=\prod_{n=1}^{\infty}g_n(t). \label{eq:Product of odd functions}
+    		\end{equation}
+    		\item[(c)] The product of an odd and even function is odd. That is,
+    		\begin{equation}
+            	\left[\forall\,n\in\mathbb{Z}^+\,,\;
+            	\left\{\begin{aligned}
+            		&f_n(t)\text{ is even}\\
+            		&g_n(t)\text{ is odd}
+            	\end{aligned}\right.\right] \Rightarrow \prod_{n=1}^{\infty}f_n(-t)g_n(-t)=\prod_{n=1}^{\infty}-f_n(t)g_n(t). \label{eq:Product of odd and even functions}
+    		\end{equation}
+		\end{enumerate}
+		\item Integrals:
+		\begin{enumerate}
+    		\item[(a)] The integral of an even function over the finite interval $I$ is twice the integral of the function from zero to $L$. That is,
+    		\begin{equation}
+    			\left[f_n(t)\text{ is even}\,,\;\forall\,n\in\mathbb{Z}^+\right]\Longrightarrow\int_{-L}^{L}f_n(t)~dt = 2\int_0^Lf_n(t)~dt. \label{eq:Integral of an even function}
+    		\end{equation}
+    		\item[(b)] The integral of an odd function over the finite interval $I$ is equal to zero. That is,
+    		\begin{equation}
+    			\left[g_n(t)\text{ is odd}\,,\;\forall\,n\in\mathbb{Z}^+\right]\Longrightarrow\int_{-L}^{L}g_n(t)~dt=0. \label{eq:Integral of an odd function}
+    		\end{equation}
+		\end{enumerate}
+		\item Composite functions:
+		\begin{enumerate}
+			\item[(a)] If either the inner function or outer function is even, then the composition is always even. That is,
+			\begin{equation}
+    			\left[\forall\,n\in\mathbb{Z}^+\,,\;
+            	\left\{\begin{aligned}
+            		&f_n(t)\text{ is even}\\
+            		&g_n(t)\text{ is odd}
+            	\end{aligned}\right.\right] \Rightarrow \left\{\begin{aligned}
+                    &g_n(f_n(-t))=g_n(f_n(t))\\
+                    &f_n(g_n(-t))=f_n(-g_n(t))=f_n(g_n(t))
+                \end{aligned}\right. \label{eq:Compostion of an odd and even function}
+			\end{equation}
+			\item[(b)] If both functions are odd, then the composition is always odd. That is,
+			\begin{equation}
+			    \left[g_n(t)\text{ is odd}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow g_n(g_n(-t))=-g_n(g_n(t)). \label{eq:Composition of odd functions}
+			\end{equation}
+			\item[(c)] If both functions are even, then the composition is always even. That is,
+			\begin{equation}
+				\left[f_n(t)\text{ is even}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow f_n(f_n(-t))=f_n(f_n(t)). \label{eq:Composition of even functions}
+			\end{equation}
+		\end{enumerate}
+		\newpage
+		\item Derivatives:
+		\begin{enumerate}
+			\item[(a)] The derivative of an even function is always odd. That is,
+			\begin{equation}
+				\left[f_n(t)\text{ is even}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow \frac{d}{dt}f_n(-t)=-\frac{d}{dt}f_n(t)
+			\end{equation}
+			\item[(b)] The derivative of an odd function is always even. That is,
+			\begin{equation}
+			    \left[g_n(t)\text{ is odd}\,,\;\forall\,n\in\mathbb{Z}^+\right] \Longrightarrow \frac{d}{dt}g_n(-t)=\frac{d}{dt}g_n(t)
+			\end{equation}
+		\end{enumerate}
+		(Generally, taking the derivative of a function, odd or even, switches its parity.)
+	\end{enumerate}
+\end{theorem}

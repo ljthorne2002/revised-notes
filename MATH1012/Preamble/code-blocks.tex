@@ -8,11 +8,21 @@
         breakable,
     }
 }
-
-\lstset{
-    showtabs = false,
-    showspaces = false,
-    tabsize = 4
+\definecolor{codeblue}{HTML}{0055ff}
+\definecolor{codegreen}{HTML}{32c956}
+\definecolor{codepink}{HTML}{ca5fa3}
+\definecolor{codegrey}{HTML}{adadad}
+\newtcblisting{fortran}{
+    codebox,
+    listing options = {
+        language = {[90]Fortran},
+        showtabs = false,
+        showspaces = false,
+        tabsize = 4,
+        basicstyle = \ttfamily,
+        keywordstyle=\color{codepink}\bfseries,
+        stringstyle=\color{codegreen},
+        commentstyle=\color{codegrey}\itshape,
+        numberstyle=\tiny\color{codeblue}
+    }
 }
-
-\newtcblisting{fortran}{codebox, listing options = {language = {[90]Fortran}}}

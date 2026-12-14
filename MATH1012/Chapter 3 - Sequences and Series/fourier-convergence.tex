@@ -1,0 +1,44 @@
+\begin{tikzpicture}
+    \begin{axis}[
+        axis lines=middle,
+        xmin=-3*pi, xmax=3*pi,
+        ymin=-1, ymax=4,
+        xtick={-3*pi,-2*pi,-pi,0,pi,2*pi,3*pi},
+        xticklabels={$ $,$-2\pi$,$-\pi$,$0$,$\pi$,$2\pi$,$ $},
+        ytick={-1,0,1,2,3,4},
+        yticklabels={$ $,$0$,$1$,$2$,$3$,$ $},
+        xlabel={$t$},
+        ylabel={$f(t)$},
+        xlabel style={at={(axis description cs:0.5,-0.12)}},
+        ylabel style={at={(axis description cs:-0.1,0.5)}},
+        grid=major,
+        width=10cm,
+        height=8cm,
+        clip=false,
+        samples=100,
+    ]
+
+    % Zero-valued sections
+    \addplot[red!80!orange, thick, domain=-3*pi:-2*pi] {0};
+    \addplot[red!80!orange, thick, domain=-pi:0] {0};
+    \addplot[red!80!orange, thick, domain=pi:2*pi] {0};
+
+    % Linearly decreasing sections
+    \addplot[red!80!orange, thick, domain=-2*pi:-pi] {-x-pi};
+    \addplot[red!80!orange, thick, domain=0:pi] {pi-x};
+    \addplot[red!80!orange, thick, domain=2*pi:3*pi] {3*pi-x};
+
+    % Isolated points
+    \addplot[
+        only marks,
+        mark=*,
+        mark size=2.5pt,
+        red!80!orange
+    ] coordinates {
+        (-2*pi,pi/2)
+        (0,pi/2)
+        (2*pi,pi/2)
+    };
+
+    \end{axis}
+\end{tikzpicture}
