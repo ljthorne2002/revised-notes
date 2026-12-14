@@ -5,8 +5,14 @@
         colback = gray!10,
         sharp corners,
         left = 2mm, right = 2mm, top = 1mm, bottom = 1mm,
-        breakable
+        breakable,
     }
 }
 
-\newtcblisting{fortran}{codebox, listing options = {language = [90]Fortran}}
+\lstset{
+    showtabs = false,
+    showspaces = false,
+    tabsize = 4
+}
+
+\newtcblisting{fortran}{codebox, listing options = {language = {[90]Fortran}}}
